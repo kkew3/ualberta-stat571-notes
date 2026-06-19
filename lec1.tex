@@ -1,0 +1,132 @@
+%!TEX root = notes.tex
+\section{What is a measure?}
+Examples: length of intervals in $\mathbb R$, area of rectangles in $\mathbb R^2$, etc.
+For intervals $[a, b]$, the measure would be the length $b-a$.
+For two disjoint intervals, their lengths can be added together to get the total length.
+If we assign a probability, e.g.\@ a bell curve, to the real line, we could also say the measure of the interval $[a, b]$ is $\Phi(b) - \Phi(a)$, where $\Phi$ is the CDF of the probability distribution.
+This means there could be multiple ways in which to define measures, not limited to lengths or areas.
+
+\subsection{Notations}
+See Table~\ref{tab:symbols}.
+
+\begin{table}[h]
+    \centering
+    \caption{Symbols and their meanings}
+    \begin{tabular}{cp{9cm}}
+        \toprule
+        \textbf{Symbol} & \textbf{Meaning} \\
+        \midrule
+        $\mathbb N$ & The natural numbers $\{1, 2, \dots\}$. \\
+        $\mathbb R^+$ & The nonnegative real numbers. \\
+        $\Omega$ & The whole space. For example, if we are working with intervals, this would be the real line. \\
+        $\emptyset$ & The empty or null set. \\
+        $A^\complement$ & The complement of set $A$ in terms of $\Omega$, i.e.\@ $A^\complement = \Omega \setminus A$. \\
+        $\indicatorfunc[\cdot \in A]$, or $\indicatorfunc_A$ & The indicator function in terms of the set $A$. \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:symbols}
+\end{table}
+
+\subsection{\texorpdfstring{$\sigma$-Field}{sigma-Field}}
+The basic idea is: what sets (subsets of $\Omega$) am I allowed to measure?
+
+\begin{definition}[$\sigma$-field]\label{def:sigmafield}
+    For some set $\Omega$, a $\sigma$-field $\mathcal F$ is a collection of sets $A \subseteq \Omega$ such that:
+    \begin{enumerate*}[label=(\arabic*)]
+        \item $\emptyset, \Omega \in \mathcal F$;
+        \item if $A \in \mathcal F$, then $A^\complement \in \mathcal F$;
+        \item for a countable collection of sets $\{A_i\}_{i=1}^\infty$ where $A_i \in \mathcal F$, $\forall i \in \mathbb N$, we require $\bigcup_{i=1}^\infty A_i \in \mathcal F$.
+    \end{enumerate*}
+\end{definition}
+
+\begin{proposition}\label{thm:sigmafield-closed-countable-intersection}
+    For a $\sigma$-field $\mathcal F$ and a countable collection of sets $\{A_i\}_{i=1}^\infty$ where $A_i \in \mathcal F$, the countable intersection $\bigcap_{i=1}^\infty A_i \in \mathcal F$.
+\end{proposition}
+\begin{proof}
+    Since $A_i \in \mathcal F$, so are their complements.
+    Then by De Morgan's law, $\bigcup_{i=1}^\infty A_i^\complement = (\bigcap_{i=1}^\infty A_i)^\complement$.
+    Finally, we take the complement of the right hand side, and reach that $\bigcap_{i=1}^\infty A_i \in \mathcal F$.
+\end{proof}
+
+\begin{proposition}\label{thm:sigmafield-closed-setminus}
+    For a $\sigma$-field $\mathcal F$, $\forall A, B \in \mathcal F$, $A \setminus B \in \mathcal F$.
+\end{proposition}
+\begin{proof}
+    Firstly, $A \setminus B = B^\complement \cap A$.
+    By definition, $B^\complement \in \mathcal F$.
+    Then from Proposition~\ref{thm:sigmafield-closed-countable-intersection}, $B^\complement \cap A \in \mathcal F$.
+\end{proof}
+
+\begin{proposition}[smallest $\sigma$-field]
+    $\{\emptyset, \Omega\}$ is the smallest $\sigma$-field.
+\end{proposition}
+\begin{proof}
+    First, notice that $\{\emptyset, \Omega\}$ is a $\sigma$-field.
+    Then, for any $\sigma$-field $\mathcal F$ defined on $\Omega$, we have $\{\emptyset, \Omega\} \subseteq \mathcal F$.
+    Therefore, it's the smallest one.
+\end{proof}
+
+\begin{definition}[measurable space]
+    The set $\Omega$ paired with a $\sigma$-field, i.e.\@ the tuple $(\Omega, \mathcal F)$, is called a measurable space.
+\end{definition}
+
+\begin{definition}[measure]
+    Given a measurable space $(\Omega, \mathcal F)$, a measure is a function $\mu: \mathcal F \rightarrow \mathbb R^+$ that admits properties:
+    \begin{enumerate*}[label=(\arabic*)]
+        \item $\mu(\emptyset) = 0$;
+        \item $\mu$ is countably additive, which means that for a pairwise disjoint collection $\{A_i\}_{i=1}^\infty$, then $\mu(\bigcup_{i=1}^\infty A_i) = \sum_{i=1}^\infty \mu(A_i)$.
+    \end{enumerate*}
+\end{definition}
+
+The measure, intuitively, is telling us how ``big'' each set in our $\sigma$-field is.
+There are also signed measures that return $\mathbb R$, but we won't go into that right now.
+
+\begin{definition}[measure space]
+    A measurable space $(\Omega, \mathcal F)$ paired with a measure $\mu$, i.e.\@ $(\Omega, \mathcal F, \mu)$, is called a measure space.
+\end{definition}
+
+\begin{definition}[probability space \& probability measure]
+    If for a measure space $(\Omega, \mathcal F, \mu)$, $\mu(\Omega) = 1$, then we say $(\Omega, \mathcal F, \mu)$ is a probability space, and $\mu$ is a probability measure.
+\end{definition}
+
+\begin{definition}[finite measure]
+    If for a measure space $(\Omega, \mathcal F, \mu)$, $\mu(\Omega)$ is finite, then we say $\mu$ is a finite measure.
+\end{definition}
+
+\begin{proposition}
+    Any finite measure can be turned into a probability measure by normalizing it.
+\end{proposition}
+\begin{proof}
+    For a measurable space $(\Omega, \mathcal F)$, take a finite measure $\mu$,
+    For any $A \in \mathcal F$, let $\nu(A) \coloneqq \mu(A) / \mu(\Omega)$.
+    It's straightforward to see that $\nu$ is a probability measure.
+\end{proof}
+
+\begin{definition}[$\sigma$-finite measure]
+    If for a measure space $(\Omega, \mathcal F, \mu)$, $\Omega = \bigcup_{i=1}^\infty A_i$ such that every $\mu(A_i)$ is finite, then $\mu$ is a $\sigma$-finite measure.
+\end{definition}
+
+For example, $\mathbb R$ can be covered by countably many unit intervals.
+If we define a measure $\mu$ as the length of the interval, then $\mu$ in this case is called to be $\sigma$-finite.
+
+\begin{definition}[power set]\label{def:power-set}
+    Given set $\Omega$, $\mathcal P(\Omega)$ is called the power set of $\Omega$, which is a set of all subsets of $\Omega$.
+\end{definition}
+
+\begin{proposition}[largest $\sigma$-field]\label{thm:powerset-is-sigma-field}
+    A power set $\mathcal P(\Omega)$ is the largest $\sigma$-field, in that for any $\sigma$-field $\mathcal F$ defined on $\Omega$, $\mathcal F \subseteq \mathcal P(\Omega)$.
+\end{proposition}
+\begin{proof}
+    Since a power set of $\Omega$ contains all its subsets, $\Omega \in \mathcal P(\Omega)$, and it's trivially closed under complementation and countable union; and thus, it's a $\sigma$-field.
+    Since for any set of subsets $\mathcal A$, which may or may not be a $\sigma$-field, $\mathcal A \subseteq \mathcal P(\Omega)$; hence, it's the largest one.
+\end{proof}
+
+Note: $\mathcal P(\Omega)$ is often too big to be useful.
+
+\subsection{Example: counting measure}
+Let $\Omega = \{1, 2, \dots, n\}$.
+Let $\mu(A) = |A|$, e.g.\@ $\mu(\{1, 3\}) = 2$, $\mu(\Omega) = n$.
+Normalizing $\mu$ into $\nu$, and we get $\nu$ a uniform distribution.
+
+Another way to assign mass to each point is using a binomial distribution, where $\mu(\{i\}) = \binom{n}{i} p^i (1-p)^{n-i}$, for some $p \in (0, 1)$.
+Then, by countably additivity, $\mu(\{1, 3\}) = \binom{n}{1} p^1 (1-p)^{n-1} + \binom{n}{3} p^3 (1-p)^{n-3}$.

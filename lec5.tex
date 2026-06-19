@@ -1,0 +1,265 @@
+%!TEX root = notes.tex
+\section{Measurable Functions}
+
+\subsection{Simple functions}
+Let $(\Omega, \mathcal F, p)$ be a probability space, a measure space for which $p(\Omega) = 1$.
+We start with a simple random variable, a.k.a.\@ a simple function, $X: \Omega \rightarrow \mathbb R$.
+It's simple in that for any $\omega \in \Omega$, $X(\omega)$ takes only finite values $\{x_1,\dots,x_p\}$, and that for any $1 \le i \le p$, $A_i \triangleq \{\omega \in \Omega: X(\omega) = x_i\} \in \mathcal F$.
+The latter requirement is to make sure we can assign a probability measure $p$ to the set $A_i$.
+We may formalize the definition of $X$, in some sense a step function, as:
+
+\begin{equation*}
+    X(\omega) = \sum_{i=1}^p x_i \indicatorfunc[\omega \in A_i]\,.
+\end{equation*}
+
+\noindent
+For simplicity, here we assume that $\{A_i\}_{i=1}^p$ is a disjoint partition of $\Omega$:
+for any $i \ne j$, $A_i \cap A_j = \emptyset$ and $\bigcup_{i=1}^p A_i = \Omega$.
+So for example, if $\Omega = \mathbb R$, then $A_i$ can just be intervals that cover $\mathbb R$.
+We can then say that the probability that $X$ is equal to $x_i$ is notationally $p(X=x_i)$, which is under the hood $p(\{\omega \in \Omega: X(\omega)=x_i\}) = p(A_i)$.
+In summary, a random variable is not random; it's just a measurable function from some measure space into the reals, or could be into some other space as well, leading to multivariate random variables, random functions, etc.
+But for now we will only consider $\mathbb R$.
+
+With this notation, we can also define the expectation of $X$, a simple random variable, to be $\mathbb E X = \sum_{i=1}^p x_i p(X=x_i)$.
+
+\begin{example}\label{example:binary-step}
+    For a probability space $(\Omega, \mathcal F, p)$, let $\Omega = (0, 1]$; let $A_i = ((i-1)/4, i/4]$; let $x_i = (i-1)/4$; let $p$ be the Lebesgue measure, then $\mathbb E X = 0.375$.
+    We can see $X$ as a discrete approximation to a uniform distribution on the unit interval.
+    Here we partition $\Omega$ to four pieces.
+    If we partitioned it similarly into $2^n$ pieces and let $n \rightarrow \infty$, $X$ would converge to a uniform distribution.
+    How the convergence happens is a bit ahead of our progress.
+    See Figure~\ref{fig:binary-step-example} for illustration.
+\end{example}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[xscale=5, yscale=2] % {{{
+
+        % Axes
+        \draw[->] (0,0) -- (1.2,0) node[anchor=north west] {$x$};
+        \draw[->] (0,0) -- (0,1.2) node[anchor=south east] {$y$};
+
+        % X-axis divisions and labels
+        \foreach \x/\xtext in {0/0, 0.25/$\frac{1}{4}$, 0.5/$\frac{1}{2}$, 0.75/$\frac{3}{4}$, 1/1} {
+            \draw (\x,-0.02) -- (\x,0.02);
+            \node[below] at (\x,0) {\xtext};
+        }
+
+        % Labeling intervals A1, A2, A3, A4
+        \node[below] at (0.125,0) {$A_1$};
+        \node[below] at (0.375,0) {$A_2$};
+        \node[below] at (0.625,0) {$A_3$};
+        \node[below] at (0.875,0) {$A_4$};
+
+        % Y-axis divisions and labels
+        \foreach \y/\ytext in {0/0, 0.25/{$1/4$}, 0.5/{$1/2$}, 0.75/{$3/4$}, 1/1} {
+            \draw (-0.02,\y) -- (0.02,\y);
+            \node[left] at (0,\y) {\ytext};
+        }
+
+        % Light blue diagonal line (f(x) = x)
+        \draw[dashed,blue!50] (0,0) -- (1,1);
+
+        % Green horizontal segments - Stepwise approximation
+        \draw[thick,green] (0,0) -- (0.25,0);
+        \draw[thick,green] (0.25,0.25) -- (0.5,0.25);
+        \draw[thick,green] (0.5,0.5) -- (0.75,0.5);
+        \draw[thick,green] (0.75,0.75) -- (1,0.75);
+    \end{tikzpicture}
+    % }}}
+    \caption{The simple function in Example~\ref{example:binary-step}. The green step function will converge to the dashed blue line as we partition the unit interval to infinity. Note that the dashed blue line is \emph{not} a simple function.}
+    \label{fig:binary-step-example}
+\end{figure}
+
+We may extend the definition of simple function to a general measure space.
+Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+Define $f: \Omega \rightarrow \mathbb R$ is such that $f(\omega) = \sum_{i=1}^p x_i \mathbbm 1[\omega \in B_i]$ where $B_i \in \mathcal F$.
+Note that we don't generally require $\{B_i\}$ to be disjoint, although defining them to be disjoint tends to make things a bit cleaner.
+Then, we define the integral of a simple function to be:
+
+\begin{equation*}
+    \int f \,\mathrm d\mu \triangleq \sum_{i=1}^p x_i \mu(B_i)\,.
+\end{equation*}
+
+\begin{proposition}
+    If $f$ and $g$ are simple functions, then so are:
+    $h_1(\omega) = f(\omega) + g(\omega)$,
+    $h_2(\omega) = f(\omega) g(\omega)$,
+    $h_3(\omega) = \max\{f(\omega), g(\omega)\}$, and
+    $h_4(\omega) = \min\{f(\omega), g(\omega)\}$.
+\end{proposition}
+\begin{proof}
+    Let $f(\omega) = \sum_{i=1}^p x_i \mathbbm 1[\omega \in A_i]$ and $g(\omega) = \sum_{j=1}^q y_j \mathbbm 1[\omega \in B_j]$.
+    Our goal is to show for each $i$, $h_i(\omega)$ can be written as a sum indicators weighted by some real constants.
+
+    First, $h_1(\omega) = \sum_{i=1}^p x_i \mathbbm 1[\omega \in A_i] + \sum_{j=1}^q y_j \mathbbm 1[\omega \in B_j]$ matches the desired form, as the sum of two sums is still a sum.
+    Second, $h_2(\omega) = (\sum_{i=1}^p x_i \mathbbm 1[\omega \in A_i])(\sum_{j=1}^q \mathbbm 1[\omega \in B_j]) = \sum_{i=1}^p \sum_{j=1}^q x_i y_j \mathbbm 1[\omega \in A_i \cap B_j]$.
+    Third, $h_3(\omega) = f(\omega) \mathbbm 1[f(\omega) > g(\omega)] + g(\omega) \mathbbm 1[f(\omega) \le g(\omega)]$.
+    Note that this is indeed a weighted sum of indicators.
+    Likewise, $h_4(\omega) = f(\omega) \mathbbm 1[f(\omega) \le g(\omega)] + g(\omega) \mathbbm 1[f(\omega) > g(\omega)]$.
+\end{proof}
+
+\begin{proposition}
+    The integral of a simple function is a linear operation.
+\end{proposition}
+\begin{proof}
+    Let $f(\omega) = \sum_{i=1}^p x_i \mathbbm 1[\omega \in A_i]$ and $g(\omega) = \sum_{j=1}^q y_j \mathbbm 1[\omega \in B_j]$.
+    First, $(f+g)(\omega) = \sum_{i=1}^p x_i \mathbbm 1[\omega \in A_i] + \sum_{j=1}^q y_j \mathbbm 1[\omega \in B_j]$.
+    Thus, $\int (f+g) \,\mathrm d\mu = \sum_{i=1}^p x_i \mu(A_i) + \sum_{j=1}^q y_j \mu(B_j) = \int f \,\mathrm d\mu + \int g \,\mathrm d\mu$.
+    Second, similarly, $\int (cf) \,\mathrm d\mu = \sum_{i=1}^p (c x_i) \mathbbm 1[\omega \in A_i] = c \sum_{i=1}^p \mathbbm 1[\omega \in A_i] = c \int f \,\mathrm d\mu$.
+\end{proof}
+
+\subsection{Measurable functions and random variables}\label{sec:measurable-func-and-rv}
+We start with two measurable spaces $(\mathbb X, \mathcal X)$ and $(\mathbb Y, \mathcal Y)$.
+Let $f: \mathbb X \rightarrow \mathbb Y$, $A \subset \mathbb X$ and $B \subset \mathbb Y$.
+We denote $f(A) = \{y \in \mathbb Y: \exists x \in A \text{ s.t. } f(x) = y\}$ and $f^{-1}(B) = \{x \in \mathbb X: \exists y \in B \text{ s.t. } f(x) = y\}$.
+
+\begin{definition}[measurable function]
+    A function $f: \mathbb X \rightarrow \mathbb Y$ is said to be measurable w.r.t.\@ $(\mathcal X/\mathcal Y)$\footnote{A function that is measurable w.r.t.\@ certain $\sigma$-fields may not be measurable w.r.t.\@ other $\sigma$-fields.} if $f^{-1}(B) \in \mathcal X$ for any $B \in \mathcal Y$.
+\end{definition}
+
+This definition makes sense if we compare it with the definition of simple functions in the beginning of this lecture, where we required that $A_i \triangleq \{\omega \in \Omega: X(\omega) = x_i\} \in \mathcal F$.
+Since $\{x_i\} \in \mathcal B(\mathbb R)$, that requirement reads $X^{-1}(\{x_i\}) \in \mathcal F$, coinciding with the definition here.
+Later, we will show that simple functions are measurable functions in Proposition~\ref{thm:simple-func-are-measurable}.
+
+Often, we are working with the Borel $\sigma$-field\footnote{A topology on $\mathbb X$ is the collection of open sets $\mathcal T$, then $\mathcal B = \sigma(\mathcal T)$.} $(\mathbb X, \mathcal B(\mathbb X))$.
+Secondly, the target space $(\mathbb Y, \mathcal Y)$ is often $(\mathbb R, \mathcal B(\mathbb R))$, and sometimes $(\mathbb R^+, \mathcal B(\mathbb R^+))$ to avoid handling cases like $\infty - \infty$.
+In this case, we'd say that $f$ is Borel-measurable.
+
+Similarly, we can replace $\mathcal B(\mathbb R)$ with $\mathcal M_\lambda(\mathbb R)$, the Lebesgue-measurable sets, to get Lebesgue-measurable functions.
+Recall from Section~\ref{sec:lebesgue-measure} that $\mathcal B(\mathbb R) \subset \mathcal M_\lambda(\mathbb R)$.
+
+\begin{proposition}\label{thm:set-func-preserve-set-op}
+    Inverse images of set functions\footnote{Here we refer to the notation introduced at the beginning of Section~\ref{sec:measurable-func-and-rv} rather than Definition~\ref{def:set-func}.} preserve set operations, i.e.\@ for $f: \mathbb X \rightarrow \mathbb Y$, and $A, A_i \subset \mathbb Y$ where $i \in \mathcal I$, a countable index set, then $f^{-1}(\bigcup_{i \in \mathcal I} A_i) = \bigcup_{i \in \mathcal I} f^{-1}(A_i)$ and $f^{-1}(\mathbb Y \setminus A) = \mathbb X \setminus f^{-1}(A)$.
+\end{proposition}
+\begin{proof}
+    The proof immediately follows the definition of $f^{-1}(B)$ for $B \subset \mathbb Y$ above.
+\end{proof}
+
+\begin{corollary}[$\sigma$-field generated by $f^{-1}$]\label{thm:image-of-measurable-func-is-sigma-field}
+    For a measurable function $f$ w.r.t.\@ $(\mathcal X/\mathcal Y)$, $\{f^{-1}(B): B \in \mathcal Y\}$ is a $\sigma$-field contained in $\mathcal X$.
+\end{corollary}
+\begin{proof}
+    Denote by $\mathcal F$ the set $\{f^{-1}(B): B \in \mathcal Y\}$.
+    First, by definition of set functions, $f^{-1}(\emptyset) = \emptyset$.
+    Thus, $\emptyset \in \mathcal F$.
+    Second, for $A = f^{-1}(B) \in \mathcal F$, $\mathbb X \setminus A = f^{-1}(\mathbb Y \setminus B) \in \mathcal F$ as $\mathcal Y$ is closed under complementation.
+    Third, for a countable collection of $A_i = f^{-1}(B_i) \in \mathcal F$, $\bigcup_i A_i = \bigcup_i f^{-1}(B_i) = f^{-1}(\bigcup_i B_i) \in \mathcal F$ as $\mathcal Y$ is closed under countable union.
+    Hence, $\mathcal F$ is a $\sigma$-field.
+    Finally, by definition of measurable function, for any $A \in \mathcal F$, $A \in \mathcal X$, and thus $\mathcal F \subseteq \mathcal X$.
+\end{proof}
+
+\begin{corollary}\label{thm:func-measurable-if-preimage-measurable-on-generating-set}
+    A function $f: \mathbb X \rightarrow \mathbb Y$ is measurable w.r.t.\@ $(\mathcal X/\mathcal Y)$ if $f^{-1}(B) \in \mathcal X$ for any $B \in \mathcal A$ where $\sigma(\mathcal A) = \mathcal Y$.
+\end{corollary}
+\begin{proof}[Proof sketch]
+    First, by definition of set functions, $f^{-1}(\emptyset) = \emptyset \in \mathcal X$.
+    Second, since $f^{-1}$ preserves set operation, for $A \in \mathcal A$ and a countable collection of $A_i \in \mathcal A$, it follows that $f^{-1}(A^\complement) \in \mathcal X$ and $f^{-1}(\bigcup_i A_i) \in \mathcal X$.
+    Therefore, $f$ is measurable w.r.t. $(\mathcal X/\sigma(\mathcal A))$.
+\end{proof}
+
+For example, let $A_t = (-\infty, t]$ for $t \in \mathbb R$; these sets $\{A_t\}$ generate $\mathcal B(\mathbb R)$.
+Then $f$ is measurable as long as the sets $f^{-1}(A_t) = \{x: f(x) \le t\}$ are measurable (i.e.\@ as long as $f^{-1}(A_t) \in \mathcal X$ for all $t \in \mathbb R$).
+
+\begin{proposition}\label{thm:simple-func-are-measurable}
+    Simple functions are Borel-measurable.
+\end{proposition}
+\begin{proof}
+    Given measurable space $(\Omega, \mathcal F)$, consider simple function $f: \omega \in \Omega \mapsto \sum_{i=1}^n x_i \indicatorfunc[\omega \in B_i]$ for $B_i \in \mathcal F$.
+    Since $\{B_i\}$ may not be disjoint, we first rewrite $f(\omega)$ as $\sum_{j=1}^q x_j' \indicatorfunc[\omega \in A_j]$ such that $\{A_j\}$ is a disjoint collection of sets, where each $A_j$ is an intersection of one or more $B_i$'s and $x_j'$ is the sum of the corresponding $x_i$'s.
+    Then, for any open set $(a, b)$, the preimage $f^{-1}((a, b)) = \{\omega \in \Omega: \exists x \in (a,b), f(\omega) = x\} = \bigcup_{j \in \{j: x_j' \in (a,b)\}} A_j \in \mathcal F$, as each $A_j \in \mathcal F$.
+    Finally, the fact that open sets generate $\mathcal B(\mathbb R)$ concludes the proof.
+\end{proof}
+
+For example, for any $A \in \mathcal X$, $f(x) = \indicatorfunc[x \in A]$ is measurable.
+The $\sigma$-field generated by $f^{-1}$ is $\{\emptyset, A, A^\complement, \Omega\}$.
+
+\begin{proposition}\label{thm:borel-measurable-closed-under-add-mul}
+    For Borel-measurable functions $f, g: \mathbb X \rightarrow \mathbb R$, $h_1(x) = f(x) + g(x)$ and $h_2(x) = f(x) g(x)$ are both Borel-measurable.
+\end{proposition}
+
+\noindent
+We will talk about the proof later with product measures.
+
+\begin{proposition}\label{thm:operators-preserve-measurability-of-func}
+    For a countable collection of measurable functions $f_i: \mathbb X \rightarrow \mathbb R$, then the following are also measurable:
+    $h_1(x) = \sup_i f_i(x)$,
+    $h_2(x) = \inf_i f_i(x)$,
+    $h_3(x) = \limsup_{i \rightarrow \infty} f_i(x)$,
+    $h_4(x) = \liminf_{i \rightarrow \infty} f_i(x)$, and
+    $h_5(x) = \lim_{i \rightarrow \infty} f_i(x)$ if it exists.
+\end{proposition}
+\begin{proof}
+    Let $A_t \triangleq (-\infty, t]$ for $t \in \mathbb R$.
+    First, $h_1^{-1}(A_t) = \{x: \sup_i f_i(x) \le t\} = \bigcap_{i=1}^\infty \{x: f_i(x) \le t\} = \bigcap_{i=1}^\infty f_i^{-1}(A_t)$.
+    But $f_i^{-1}(A_t) \in \mathcal X$; thus, $\bigcap_{i=1}^\infty f_i^{-1}(A_t) \in \mathcal X$.
+    Since $\{A_t: t \in \mathbb R\}$ generates $\mathcal B(\mathbb R)$, we know that $\sup_i f_i$ is measurable.
+
+    Second, similarly, $h_2^{-1}(A_t) = \{x: \inf_i f_i(x) \le t\} = \bigcup_{i=1}^\infty \{x: f_i(x) \le t\} = \bigcup_{i=1}^\infty f_i^{-1}(A_t) \in \mathcal X$.
+    Thus, $\inf_i f_i$ is measurable.
+
+    Third, recall that $\limsup_{i \rightarrow \infty} f_i(x) = \lim_{i \rightarrow \infty} \sup_{j \ge i} f_j(x)$.
+    Since the collection $\{\sup_{j \ge i}  f_j(x)\}_{i=1}^\infty$ is non-increasing, $\limsup_{i \rightarrow \infty} f_i(x) = \inf_i \sup_{j \ge i} f_j(x)$ .
+    But we have proved that $\sup_i f_i$ and $\inf_i f_i$ are measurable.
+    Thus, so is $\inf_i \sup_{j \ge i} f_j$.
+    Fourth, the same applies to $h_4$, where $\liminf_{i \rightarrow \infty} f_i = \sup_i \inf_{j \ge i} f_j$.
+
+    Lastly, if $\lim_{i \rightarrow \infty} f_i$ exists, then $\lim_{i \rightarrow \infty} f_i = \limsup_{i \rightarrow \infty} f_i = \liminf_{i \rightarrow \infty} f_i$ is measurable.
+\end{proof}
+
+\begin{proposition}\label{thm:continuous-func-is-borel-measurable}
+    Let $f: \mathbb X \rightarrow \mathbb R$ be continuous, then it is Borel-measurable.
+\end{proposition}
+
+\noindent
+Note that we say a function between two topological spaces is continuous if the inverse image of an open set is open.
+In this context, it means if $U \in \mathbb R$ is open, then $f^{-1}(U)$ is open in $\mathbb X$.
+
+\begin{proof}[Proof of Proposition~\ref{thm:continuous-func-is-borel-measurable}]
+    For any open set $U$, since $f^{-1}(U)$ is open, it's Borel measurable.
+    Since, again, open sets generate $\mathcal B(\mathbb R)$, we know that $f$ is Borel-measurable.\footnote{In the lecture, the professor wrote ``since open sets generate $\mathcal B(\mathbb X)$'', but I think it's a typo.}
+\end{proof}
+
+\begin{proposition}
+    Given a collection of functions $f_i: \mathbb X \rightarrow \mathbb Y$ for $i \in \mathcal I$, we can ``make'' them measurable by constructing a measurable space $(\mathbb X, \mathcal X)$ where $\sigma(\{f_i\}_{i \in \mathcal I}) \subseteq \mathcal X$.
+    Here, we have denoted by $\sigma(\{f_i\}_{i \in \mathcal I})$ the $\sigma$-field generated by $\{f_i^{-1}(B)\}$ for all $i \in \mathcal I$ and $B \in \mathcal Y$.
+\end{proposition}
+\begin{proof}
+    Denote $\mathcal F \triangleq \bigcup_{i \in \mathcal I} \{f_i^{-1}(B): B \in \mathcal Y\}$, the union of $\sigma$-fields generated by each $f_i^{-1}$.
+    First, notice that $\sigma(\{f_i\}_{i \in \mathcal I}) = \mathcal F$.
+    This can be easily verified by checking that:
+    (1) $\emptyset \in \mathcal F$,
+    (2) $\mathbb X \setminus f_i^{-1}(B) \in \mathcal F$ for $f_i^{-1}(B) \in \mathcal F$, and
+    (3) $\bigcup_{i,j} f_i^{-1}(B_j) \in \mathcal F$ for $f_i^{-1}(B_j) \in \mathcal F$.
+    Then, following $\sigma(\{f_i\}_{i \in \mathcal I}) \subseteq \mathcal F$ since it's generated from $\mathcal F$, and $\mathcal F \in \sigma(\{f_i\}_{i \in \mathcal I})$ since the latter is the smallest $\sigma$-field containing all $f_i^{-1}(B)$, we have $\sigma(\{f_i\}_{i \in \mathcal I}) = \mathcal F$.
+    Second, for any $i \in \mathcal I$, for any $B \in \mathcal Y$, $f_i^{-1}(B) \in \sigma(\{f_i\}_{i \in \mathcal I}) \subseteq \mathcal X$.
+    Hence, $f_i$ is measurable w.r.t. $(\mathcal X/\mathcal Y)$.
+\end{proof}
+
+\begin{definition}[almost everywhere (a.e.)/almost surely (a.s.)/with probability 1 (w.p.1)]
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+    For $f,g: \Omega \rightarrow \mathbb R$, we say that $f = g$ a.e.\@ when the set $N = \{x: f(x) \ne g(x)\}$ has measure zero, i.e.\@ $\mu(N) = 0$.
+    In probability theory, we say ``a.s.'' or ``w.p.1'' instead.
+\end{definition}
+
+\begin{example}[Two functions being equal a.e.]\label{exp:rational-set-measure-zero}
+    Let $((0, 1], \mathcal B, \lambda)$ be a measure space.
+    Define:
+
+    \begin{equation*}
+        f(t) = 0\quad \forall t \in (0, 1]\,,\quad\quad
+        g(t) =
+        \begin{cases}
+            0\quad \forall t \in (0, 1] \setminus \mathbb Q\\
+            1\quad \forall t \in (0, 1] \cap \mathbb Q\\
+        \end{cases}\,.
+    \end{equation*}
+    
+    \noindent
+    We claim that $f = g$ a.e.
+    To prove this claim, since $\lambda((0, 1] \cap \mathbb Q)) \le \lambda(\mathbb Q)$, we need only to show that $\lambda(\mathbb Q) = 0$.
+    Let $\{q_m\}_{m=1}^\infty$ be the collection of rationals.\footnote{Here, we take for granted that rational numbers are countably infinite.}
+    We surround each by an interval $(q_m - \epsilon 2^{-m-1}, q_m + \epsilon 2^{-m-1})$ such that by monotonicity, $\lambda(\mathbb Q) \le \lambda(\bigcup_{m=1}^\infty (q_m - \epsilon 2^{-m-1}, q_m + \epsilon 2^{-m-1}))$ for any $\epsilon > 0$.
+    Then by sub-additivity, $\lambda(\bigcup_{m=1}^\infty (q_m - \epsilon 2^{-m-1}, q_m + \epsilon 2^{-m-1})) \le \sum_{m=1}^\infty \epsilon 2^{-m} = \epsilon$.
+    Taking $\epsilon \rightarrow 0$ concludes the proof.
+\end{example}

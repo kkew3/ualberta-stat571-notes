@@ -1,0 +1,422 @@
+%!TEX root = notes.tex
+\section{Central Limit Theorem}
+The idea is that if we sum up a bunch of things and normalize in just the right way, we get a Gaussian.
+We see the bell curve showing up almost everywhere in nature, and it's quite fascinating that it should.
+
+\begin{definition}[Uniform tightness]\label{def:uniform-tightness}
+    A collection of probability measures $\{\mu_i\}$ indexed by $i \in \mathcal{I}$ in a metric space is said to be uniformly tight if $\forall \epsilon > 0$, there exists a compact set $K_\epsilon$ such that $\forall i \in \mathcal{I}$, $\mu_i(K_\epsilon) > 1 - \epsilon$.
+\end{definition}
+
+For example, for a collection of Gaussians whose means and variances are bounded, we can find a compact interval big enough that covers most of the probability, at least $1 - \epsilon$, for all such Gaussians.
+
+\begin{theorem}[Prohorov]\label{thm:prohorov}
+    For a sequence of probability measures $\{\mu_i\}_{i=1}^\infty$, if the sequence is uniformly tight, then it's relatively compact (a.k.a.\@ sequentially compact).
+    That is, for all subsequences $\mu_{i_k}$, there exists a subsubsequence $\mu_{i_{k_r}}$ that weakly converges to $\mu$ for some $\mu$ depending on the subsequence.
+\end{theorem}
+
+Prohorov theorem could have been stated as ``for all uniformly tight sequence of probability measures, there exists a weakly converging subsequence'', but since for a uniformly tight sequence of probability measures, all its subsequences are also uniformly tight, it was stated as above.
+By nesting one layer deeper, we are able to deduce the convergence of the original sequence, which will be useful in the proof of the central limit theorem:
+
+\begin{proposition}\label{thm:subsubconv-imply-conv}
+    If $\{\mu_i\}_{i=1}^\infty$ is relatively compact, and all those subsubsequences weakly converge to the same $\mu$, then the original sequence weakly converges to that $\mu$.
+\end{proposition}
+
+Before the proof, we need to recap some conclusions on the convergence of real sequences.
+
+\begin{definition}[Convergence of real sequence]\label{def:conv-of-real-seq}
+    Let $\{a_i\}_{i=1}^\infty$ be a sequence of real numbers.
+    We denote by $a_i \rightarrow a$ for some $a \in \mathbb{R}$ if $\forall \epsilon > 0$, $\exists n \in \mathbb{N}$, such that $\forall j > n$, $|a_j - a| < \epsilon$.
+    Conversly, if $\exists \epsilon > 0$, $\forall n \in \mathbb{N}$, $\exists j > n$, $|a_j - a| \ge \epsilon$, then we say $a_i \nrightarrow a$.
+\end{definition}
+
+\begin{proposition}\label{thm:nonconv-seq-imply-nonconv-subseq-everywhere}
+    Let $\{a_i\}_{i=1}^\infty$ be a sequence of real numbers.
+    If $\forall a \in \mathbb{R}$, $a_i \nrightarrow a$, then for any such $a$, there exists $\epsilon > 0$ and a subsequence $\{a_{i_k}\}_{k=1}^\infty$, such that $\forall k$, $|a_{i_k} - a| \ge \epsilon$.
+\end{proposition}
+\begin{proof}
+    Fix a real $a$ and the corresponding $\epsilon > 0$.
+    Since $a_i \nrightarrow a$, we have $\forall n \in \mathbb{N}$, $\exists j > n$, $|a_j - a| \ge \epsilon$.
+    We form the subsequence by:\@
+    (1) let $i_1$ be the smallest $j > 1$ s.t.\@ $|a_j - a| \ge \epsilon$;
+    (2) let $i_2$ be the smallest $j > i_1$ s.t.\@ $|a_j - a| \ge \epsilon$;
+    etc.
+\end{proof}
+
+Now we're ready for a proof:
+
+\begin{proof}[Proof of Proposition~\ref{thm:subsubconv-imply-conv}]
+    Assume $\mu_i \nRightarrow \mu$, then by Definition~\ref{def:weak-convergence-of-measure}, there exists a continuous bounded function $f$ s.t.\@ $\int f\,\mathrm{d}\mu_i \nrightarrow \int f\,\mathrm{d}\mu$.
+    Notice that we are essentially dealing with convergence of real sequences.
+    By Proposition~\ref{thm:nonconv-seq-imply-nonconv-subseq-everywhere}, we know there exists $\epsilon > 0$ and a subsequence $\{\mu_{i_k}\}_k$ s.t.\@ $|\int f\,\mathrm{d}\mu_{i_k} - \int f\,\mathrm{d}\mu| \ge \epsilon$ for \emph{all} $k$.
+    But by Theorem~\ref{thm:prohorov}, there must exist a subsubsequence $\{\mu_{i_{k_r}}\}_r$ s.t.\@ $\mu_{i_{k_r}} \Rightarrow \mu$; or in other words, for this specific $f$, $\int f\,\mathrm{d}\mu_{i_{i_r}} \rightarrow \int f\,\mathrm{d}\mu$, which leads to a contradiction after applying Definition~\ref{def:conv-of-real-seq}.
+\end{proof}
+
+To better understand the Prohorov theorem above, it might be worthy mentioning its counterpart conclusion in real sequence:
+
+\begin{proposition}
+    For any bounded real sequences $\{a_i\}_{i=1}^\infty$, there exists a subsequence $\{a_{i_k}\}$ such that $a_{i_k} \rightarrow a$ as $k \rightarrow \infty$.
+\end{proposition}
+\begin{proof}
+    Without loss of generality, let $a_i \in [0, 1)$.
+    Denote $I_1 \triangleq [0, 1)$.
+    We construct the subsequence as follows:
+    (1) pick $a_{i_1} \coloneqq a_1 \in I_1$;
+    (2) for two halves $[0, 1/2)$ and $[1/2, 1)$, at least one of them must contain infinite number of numbers, and denote the first such halve as $I_2$;
+    (3) pick $a_{i_2} \coloneqq a_n$ such that $n > 1$ and $a_n \in I_2$;
+    (4) repeat (2--3) and pick $a_{i_k} \coloneqq a_n$ such that $n > i_{k-1}$ and $a_n \in I_n$.
+    It turns out that $I_1 \supset I_2 \supset \cdots I_n \supset \cdots$ and the subsequence $\{a_{i_k}\}$ converges to the real number that is contained in $\bigcap_{n=1}^\infty I_n$.
+\end{proof}
+
+\begin{definition}[Gaussian measure]
+    A Borel measure $\gamma$ on $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$ is said to be Gaussian with mean $m$ and variance $\sigma^2$ if the measure of half-open intervals is:
+
+    \begin{equation*}
+        \gamma((a,b]) = \frac{1}{\sigma \sqrt{2\pi}} \int_a^b \exp\left[-\frac{1}{2\sigma^2}(x - m)^2\right]\,\mathrm{d} \lambda(x)\,,
+    \end{equation*}
+    
+    \noindent
+    where $\lambda$ denotes the Lebesgue measure.
+    Also, for $\sigma = 0$, $\gamma = \delta_m$, the Dirac measure, a point mass at $m$; we say $\gamma$ is a degenerate Gaussian measure in this case.
+\end{definition}
+
+\begin{definition}[Gaussian measure in $\mathbb{R}^d$]\label{def:multivariate-gaussian}
+    A Borel measure $\gamma$ on $(\mathbb{R}^d, \mathcal{B}(\mathbb{R}^d))$ is said to be Gaussian if for any linear function $f: \mathbb{R}^d \rightarrow \mathbb{R}$ the induced measure $\gamma \circ f^{-1}$ on $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$ is Gaussian.
+\end{definition}
+
+This definition tells us that for a joint Gaussian, \emph{any} linear combination of its components is also a (univariate) Gaussian.
+Note that this is a stronger notion than saying ``its components are all Gaussian'', which does not guarantee the joint is still Gaussian.
+
+\begin{definition}[Gaussian random variable]
+    A random variable $Z$ from $(\Omega, \mathcal{F}, \mu)$ to $(\mathbb{R}^d, \mathcal{B})$ is Gaussian if $\gamma \coloneqq \mu \circ Z^{-1}$ is a Gaussian measure.
+\end{definition}
+
+In context of the definition of Gaussian random variable, we can restate Definition~\ref{def:multivariate-gaussian} like following: for a random variable $X: \Omega \rightarrow \mathbb{R}^d$, if $\forall \boldsymbol{\theta} \in \mathbb{R}^d$, $\boldsymbol{\theta}^\T X$ is a (univariate) Gaussian random variable, then $X$ is a (multivariate) Gaussian random variable.
+
+We will denote the Euclidean inner product between $\boldsymbol{u}, \boldsymbol{v} \in \mathbb{R}^d$ to be $\langle \boldsymbol{u}, \boldsymbol{v} \rangle \coloneqq \sum_{j=1}^d u_j v_j$, and denote the squared Euclidean norm $|\boldsymbol{u}|^2 \coloneqq \langle \boldsymbol{u}, \boldsymbol{u} \rangle$, to differentiate from $L^p$ norms.
+We will conventionally use $\mathrm{i}$ for $\sqrt{-1}$.
+
+There are many ways to prove the Central Limit Theorem.
+We will in this lecture adopt a most popular approach, via the use of characteristic functions.
+
+\begin{definition}[Characteristic function]
+    For a probability measure $\mu$ on $(\mathbb{R}^d, \mathcal{B})$, the characteristic function (i.e.\@ the Fourier transform) $\tilde{\mu}: \mathbb{R}^d \rightarrow \mathbb{C}$ is, up to scaling:
+
+    \begin{equation*}
+        \tilde{\mu}(\boldsymbol{v}) \coloneqq \int \exp\{\mathrm{i} \langle \boldsymbol{x}, \boldsymbol{v} \rangle\}\,\mathrm{d} \mu(\boldsymbol{x})\,.
+    \end{equation*}
+    
+    \noindent
+    If $\tilde{\mu}$ is integrable w.r.t.\@ $\lambda$ on $\mathbb{R}^d$, the inverse transform is:
+
+    \begin{equation*}
+        p(\boldsymbol{x}) = \frac{1}{(2\pi)^d} \int \tilde{\mu}(\boldsymbol{v}) \exp\{-\mathrm{i} \langle \boldsymbol{x}, \boldsymbol{v} \rangle\}\,\mathrm{d} \lambda(\boldsymbol{v})\,,
+    \end{equation*}
+    
+    \noindent
+    where $p(\boldsymbol{x})$ is the probability density function for $\mu$.
+    That is, for any integrable function $f$, $\int f\,\mathrm{d}\mu = \int f \cdot p\,\mathrm{d} \lambda$.
+\end{definition}
+
+The point is we can get the Fourier transform of a measure and get something called the characteristic function.
+We will use the convergence of the characteristic functions to show the weak convergence of measures.
+
+\begin{definition}[Convolution]
+    For two measures $\mu$ and $\nu$ on $(\mathbb{R}^d, \mathcal{B})$, the convolution measure is, $\forall B \in \mathcal{B}$:
+
+    \begin{equation*}
+        (\mu \ast \nu)(B) \coloneqq \int \nu(B - \boldsymbol{x}) \,\mathrm{d}\mu(\boldsymbol{x})\,,
+    \end{equation*}
+    
+    \noindent
+    where $B - \boldsymbol{x} = \{\boldsymbol{y} \in \mathbb{R}^d: \boldsymbol{x} + \boldsymbol{y} \in B\}$, the Borel set $B$ shifted by $\boldsymbol{x}$.
+\end{definition}
+
+In some sense we are shifting the set $B$ all over the place and measure it with $\nu$, then integrate the whole thing w.r.t.\@ $\mu$.
+
+\begin{proposition}\label{thm:convolution-is-product-with-addition-pushforward}
+    For a measurable function $f$ and a measure $\mu$, denote $\mu_f \coloneqq \mu \circ f^{-1}$.
+    Denote by $+$ the addition function.
+    Then $\mu \ast \nu = (\mu \times \nu)_+$, where $\mu \times \nu$ is the product measure.
+\end{proposition}
+
+This proposition justifies the use of $\ast$ as the convolution operator---the superposition of product and addition.
+
+\begin{proof}[Proof of Proposition~\ref{thm:convolution-is-product-with-addition-pushforward}]
+    \[
+        \begin{aligned}
+            (\mu \ast \nu)(B)
+            &= \int \nu(B - x)\,\mathrm{d}\mu(x) &&\text{\scriptsize{Definition of convolution}}\\
+            &= \iint \indicatorfunc_B(x+y)\,\mathrm{d}\nu(y)\,\mathrm{d}\mu(x)\\
+            &= \iint \indicatorfunc_B(+(x,y))\,\mathrm{d}(\nu \times \mu)(y,x) &&\text{\scriptsize{Product measure}}\\
+            &= \iint \indicatorfunc_B(+(x,y))\,\mathrm{d}(\mu \times \nu)(x,y) &&\text{\scriptsize{Fubini-Tonelli}}\\
+            &= \int \indicatorfunc_B(z)\,\mathrm{d}(\mu \times \nu)_+(z) &&\text{\scriptsize{Change-of-variable}}\\
+            &= (\mu \times \nu)_+(B)\,.
+        \end{aligned}
+    \]
+\end{proof}
+
+\begin{proposition}
+    The convolution operator $\ast$ is commutative.
+\end{proposition}
+\begin{proof}
+    \begin{multline*}
+        (\mu \ast \nu)(B) = \int \nu(B-x)\,\mathrm{d}\mu(x) = \iint \indicatorfunc_B(x+y)\,\mathrm{d}\nu(y)\,\mathrm{d}\mu(x)\\
+        = \iint \indicatorfunc_B(x+y)\,\mathrm{d}\mu(x)\,\mathrm{d}\nu(y) = \int \mu(B-y)\,\mathrm{d}\nu(y) = (\nu \ast \mu)(B)
+    \end{multline*}
+
+    \noindent
+    An even simpler approach is to apply Proposition~\ref{thm:convolution-is-product-with-addition-pushforward}, in one line:
+
+    \[
+        (\mu \ast \nu)(B) = (\mu \times \nu)_+(B) = (\nu \times \mu)_+(B) = (\nu \ast \mu)(B)\,.
+    \]
+\end{proof}
+
+\begin{proposition}
+    The convolution operator $\ast$ is associative.
+\end{proposition}
+\begin{proof}
+    First,
+
+    \begin{multline*}
+        (\mu \ast (\nu \ast \pi))(B)
+        = \int (\nu \ast \pi)(B-x)\,\mathrm{d}\mu(x)\\
+        = \iint \pi(B-x-y)\,\mathrm{d}\nu(y)\,\mathrm{d}\mu(x)\\
+        = \iiint \indicatorfunc_B(x+y+z)\,\mathrm{d}\pi(z)\,\mathrm{d}\nu(y)\,\mathrm{d}\mu(x)
+    \end{multline*}
+    
+    \noindent
+    Then,
+
+    \[
+        \begin{aligned}
+            \MoveEqLeft ((\mu \ast \nu) \ast \pi)(B)\\
+            &= \int \pi(B-x)\,\mathrm{d}(\mu \ast \nu)(x)\\
+            &= \iint \indicatorfunc_B(x+z)\,\mathrm{d}\pi(z)\,\mathrm{d}(\mu \ast \nu)(x)\\
+            &= \iint \indicatorfunc_B(x+z)\,\mathrm{d}(\mu \ast \nu)(x)\,\mathrm{d}\pi(z)\\
+            &= \int (\mu \ast \nu)(B-z)\,\mathrm{d}\pi(z)\\
+            &= \iint \nu(B-z-x)\,\mathrm{d}\mu(x)\,\mathrm{d}\pi(z)\\
+            &= \iiint \indicatorfunc_B(x+y+z)\,\mathrm{d}\nu(y)\,\mathrm{d}\mu(x)\,\mathrm{d}\pi(z)
+        \end{aligned}
+    \]
+    
+    \noindent
+    Finally, it's trivial to show the equality by swapping the integrals.
+\end{proof}
+
+\begin{proposition}\label{thm:characteristic-of-convolution}
+    Let $\pi = \mu \ast \nu$, then $\tilde{\pi} = \tilde{\mu} \cdot \tilde{\nu}$.
+\end{proposition}
+\begin{proof}
+    First, we write complex-valued functions as real part plus $\mathrm{i}$ times the imaginary part.
+    By applying monotone convergence theorem respectively to the real and the imaginary parts and assume convergence, we may extend the montone convergence and Fubini-Tonelli to complex domain.\footnote{The professor didn't mention this in lecture, and is conjectured by myself.}
+    Then,
+
+    \[
+        \begin{aligned}
+            \tilde{\pi}(v)
+            &= \int \exp\{\mathrm{i} \langle z,v \rangle\} \,\mathrm{d}(\mu \ast \nu)(z)\\
+            &= \int \exp\{\mathrm{i} \langle z,v \rangle\} \,\mathrm{d}(\mu \times \nu)_+(z) &&\text{\scriptsize{Proposition~\ref{thm:convolution-is-product-with-addition-pushforward}}}\\
+            &= \int \exp\{\mathrm{i} \langle x+y,v \rangle\} \,\mathrm{d}(\mu \times \nu)(x,y) &&\text{\scriptsize{Change-of-variable}}\\
+            &= \iint \exp\{\mathrm{i} \langle x,v \rangle\} \exp\{\mathrm{i} \langle y,v \rangle\} \,\mathrm{d}\mu(x)\,\mathrm{d}\nu(y) &&\text{\scriptsize{Linearity}}\\
+            &= \left(\int \exp\{\mathrm{i} \langle x,v \rangle\}\,\mathrm{d}\mu(x)\right) \left(\int \exp\{\mathrm{i} \langle y,v \rangle\}\,\mathrm{d}\nu(y)\right)\\
+            &= \tilde{\mu}(v) \tilde{\nu}(v)
+        \end{aligned}
+    \]
+\end{proof}
+
+\begin{proposition}\label{thm:adding-indep-rv-is-convolution}
+    For independent random variables $X$ and $Y$ and their induced measures $\mu$ and $\nu$, the induced measure of $X + Y$ is $\mu \ast \nu$.
+\end{proposition}
+\begin{proof}
+    Denote $P_X \coloneqq \mu$ and $P_Y \coloneqq \nu$.
+
+    \[
+        \begin{aligned}
+            (P_X \ast P_Y)(B)
+            &= (P_X \times P_Y)_+(B) &&\text{\scriptsize{Proposition~\ref{thm:convolution-is-product-with-addition-pushforward}}}\\
+            &= (P_{(X,Y)})_+(B) &&\text{\scriptsize{Proposition~\ref{thm:joint-law-of-independent-rv-is-product}}}\\
+            &= P_{X+Y}(B)
+        \end{aligned}
+    \]
+\end{proof}
+
+Proposition~\ref{thm:characteristic-of-convolution} and~\ref{thm:adding-indep-rv-is-convolution} are the key reasons why we prove convergence using characteristic function.
+Much like the Law of Large Numbers (LLN), in Central Limit Theorem (CLT) we add up a bunch of stuff together.
+But unlike the LLN where we have everything go to zero almost surly ($S_n/n \stackrel{\mathrm{a.s.}}{\rightarrow} 0$ for $\mathbb{E}X_i = 0$), in CLT case we are converging in measures---the convolution of convolution of convolution etc.\@ will converge to something.
+Since working with convolution is a headache, we convert convolution to multiplication using characteristic functions, and show convergence in multiplications.
+
+\begin{theorem}[Uniqueness of characteristic function]\label{thm:uniq-of-char}
+    Let $\mu$ and $\nu$ be probability measures.
+    If $\tilde{\mu} = \tilde{\nu}$, then $\mu = \nu$.
+\end{theorem}
+\begin{proof}
+    Let $\gamma_\sigma$ be a zero-mean isotropic Gaussian measure on $\mathbb{R}^d$ with variance $\sigma^2$ (i.e.\@ a Gaussian with covariance $\sigma^2 \mathbf{I}_d$).
+    Let $\mu^{(\sigma)} \coloneqq \mu \ast \gamma_\sigma$, $\nu^{(\sigma)} \coloneqq \nu \ast \gamma_\sigma$.
+
+    Since $\gamma_\sigma$ admits a density function, so will be $\mu^{(\sigma)}$ and $\nu^{(\sigma)}$.
+    To see this, let $p_\sigma(x)$ be $\gamma_\sigma$'s density.
+    Then for any measurable $A$ and $\sigma > 0$,
+
+    \[
+        \begin{aligned}
+            \mu^{(\sigma)}(A)
+            &= \iint \indicatorfunc_A(x+y)\,\mathrm{d}\mu(x)\,\mathrm{d}\gamma_\sigma(y) &&\text{\scriptsize{Convolution}}\\
+            &= \iint \indicatorfunc_A(x+y) p_\sigma(y)\,\mathrm{d}\mu(x) \,\mathrm{d}\lambda(y) &&\text{\scriptsize{Density definition}}\\
+            &= \iint \indicatorfunc_A(z) p_\sigma(z-x)\,\mathrm{d}\mu(x) \,\mathrm{d}\lambda(z) &&\text{\scriptsize{$\lambda$'s translation invariance}}\\
+            &= \int_A \left[\int p_\sigma(z-x)\,\mathrm{d}\mu(x)\right]\,\mathrm{d}\lambda(z) &&\text{\scriptsize{$\mu^{(\sigma)}$'s density in square bracket}}\\
+        \end{aligned}
+    \]
+
+    Since the densities of $\mu^{(\sigma)}$ and $\nu^{(\sigma)}$ exist, they can be found by the inverse Fourier transform of $\tilde{\mu}\tilde{\gamma}_\sigma$ and $\tilde{\nu}\tilde{\gamma}_\sigma$.
+    Since $\tilde{\mu} = \tilde{\gamma}$, the two densities must agree, and thus $\mu^{(\sigma)} = \nu^{(\sigma)}$ on any measurable set.
+
+    Let $\mu$ be the induced measure of the random variable $X$, and $\gamma_\sigma$ be that of random variable $Z$.
+    Then $\mu^{(\sigma)}$ corresponds to $X + \sigma Z$.
+    Hence, $X(\omega) + \sigma Z(\omega) \stackrel{\mathrm{a.s.}}{\rightarrow} X(\omega)$ as $\sigma \downarrow 0$.
+    This implies that $X + \sigma Z \stackrel{\mathrm{d}}{\rightarrow} X$, or in other words, $\mu^{(\sigma)} \Rightarrow \mu$.
+    Similarly $\nu^{(\sigma)} \Rightarrow \nu$.
+    But since $\mu^{(\sigma)} = \nu^{(\sigma)}$, we have $\mu = \nu$.
+\end{proof}
+
+\begin{theorem}[Central Limit Theorem (CLT)]\label{thm:clt}
+    Let $(\Omega, \mathcal{F}, P)$ be a probability space.
+    $\{X_n\}_{n=1}^\infty$ is a sequence of i.i.d.\@ random variables on $(\mathbb{R}^d, \mathcal{B})$ s.t.\@ $\mathbb{E}X_n = 0$ and $\mathbb{E}|X_n|^2 < \infty$.
+    Let $S_n = \sum_{j=1}^n X_j$.
+    Then $n^{-1/2} S_n \stackrel{\mathrm{d}}{\rightarrow} Z$, where $Z$ is a Gaussian random variable with zero mean and covariance element $\Sigma_{jk} = \mathbb{E}[X_{nj} X_{nk}]$.\footnote{$X_{nj}$ denotes the $j$th component of $X_n$.}
+\end{theorem}
+
+Before the proof, we need a lemma.
+
+\begin{proposition}[Subsequence convergence of real/complex sequence]
+    If a real/complex sequence $a_i \rightarrow a$, then any of its subsequence $a_{i_k} \rightarrow a$.
+\end{proposition}
+\begin{proof}
+    By Definition~\ref{def:conv-of-real-seq}, $\forall i > n(\epsilon)$, $|a_i - a| < \epsilon$.
+    Thus, for $|a_{i_k} - a| < \epsilon$, we need only to let $k$ be large enough such that $i_k > n(\epsilon)$.
+\end{proof}
+
+\begin{proposition}[Characteristics function and weak convergence]\label{thm:char-and-weak-conv}
+    For a sequence of weakly converging probability measures $\mu_i \Rightarrow \mu$, if $\tilde{\mu}_i \rightarrow a$, then $a = \tilde{\mu}$.
+\end{proposition}
+\begin{proof}
+    By Definition~\ref{def:weak-convergence-of-measure}, $\int f\,\mathrm{d}\mu_i \rightarrow \int f\,\mathrm{d}\mu$ for any continuously bounded $f$.
+    Now we know $\tilde{\mu}_i(v) = \int \exp(\mathrm{i}\langle v,x \rangle)\,\mathrm{d} \mu_i(x) \rightarrow a$.
+    Since $\exp(\mathrm{i}\langle v,x \rangle)$ is continuously bounded for any $v$,\footnote{Notice that we've extended the continuous boundedness to complex domain.} it must occur that $a = \int \exp(\mathrm{i}\langle v,x \rangle)\,\mathrm{d}\mu = \tilde{\mu}$.
+\end{proof}
+
+\begin{lemma}\label{thm:convergence-of-charfunc-imply-weak-convergence}
+    For a uniformly tight sequence of probability measures $\{\mu_i\}$ on $\mathbb{R}^d$, if $\forall v \in \mathbb{R}^d$, $\tilde{\mu}_i(v) \rightarrow \tilde{\mu}(v)$ pointwisely, then $\mu_i \Rightarrow \mu$.
+\end{lemma}
+\begin{proof}
+    Choose any $v$, we have $\tilde{\mu}_i \rightarrow \tilde{\mu}$.
+    Hence $\tilde{\mu}_{i_k} \rightarrow \tilde{\mu}$; hence $\tilde{\mu}_{i_{k_r}} \rightarrow \tilde{\mu}$.
+    Since by Theorem~\ref{thm:prohorov}, $\mu_{i_{k_r}} \Rightarrow \mu'$ for some $\mu'$ that depends on the subsequence $\{\mu_{i_k}\}$, by Proposition~\ref{thm:char-and-weak-conv}, we have that the characteristic functions of all these $\mu'$ equals $\tilde{\mu}$.
+    Then by the uniqueness of characteristic function (Theorem~\ref{thm:uniq-of-char}), all these $\mu'$ must coincide, i.e.\@ $\mu' = \mu$.
+    Finally, by Proposition~\ref{thm:subsubconv-imply-conv}, $\mu_i \Rightarrow \mu$.
+\end{proof}
+
+\begin{proposition}[Uncorrelatedness of random variables $\mathbb{R}^d$ case]\label{thm:uncorr-of-independent-rvs-rd}
+    Let $X, Y: \Omega \rightarrow \mathbb{R}^d$ be random variables.
+    If $X$ and $Y$ are independent, then $\mathbb{E}\langle X, Y \rangle = \langle \mathbb{E}X, \mathbb{E}Y \rangle$.
+\end{proposition}
+\begin{proof}
+    First, if $X$ and $Y$ are independent, then by Proposition~\ref{thm:func-of-independent-rvs}, their components are also pairwisely independent.
+    Then by Proposition~\ref{thm:uncorr-of-independent-rvs}, they are uncorrelated.
+    Hence,
+
+    \begin{equation*}
+        \mathbb{E}\langle X, Y \rangle
+        = \sum_{j=1}^d \mathbb{E}[X_j Y_j]
+        = \sum_{j=1}^d \mathbb{E}X_j \mathbb{E}Y_j
+        = \langle \mathbb{E}X, \mathbb{E}Y \rangle\,.
+    \end{equation*}
+\end{proof}
+
+Back to the proof of CLT:
+
+\begin{proof}[Proof of Theorem~\ref{thm:clt}]
+    Our plan is to show that $\{n^{-1/2} S_n\}_{n=1}^\infty$ is uniformly tight, then show that the characteristic function of $n^{-1/2} S_n$ converges pointwisely to that of a Gaussian measure, and finally apply Lemma~\ref{thm:convergence-of-charfunc-imply-weak-convergence} to conclude weak convergence (i.e.\@ convergence in distribution).
+
+    First, by Proposition~\ref{thm:uncorr-of-independent-rvs-rd} and the fact that $\mathbb{E}X_n = 0$, $\mathbb{E}\langle X_j, X_k \rangle = 0$ iff $j \ne k$.
+    Then,
+
+    \begin{equation*}
+        \begin{aligned}
+            \mathbb{E}|n^{-1/2}S_n|^2
+            &= \frac{1}{n} \mathbb{E}\langle S_n, S_n \rangle
+            = \frac{1}{n} \mathbb{E}\left[\sum_{j=1}^n \sum_{k=1}^n \langle X_j, X_k \rangle\right]\\
+            &= \frac{1}{n} \mathbb{E}\left[\sum_{j=1}^n \langle X_j, X_j \rangle\right]
+            = \mathbb{E}|X_n|^2\,.
+        \end{aligned}
+    \end{equation*}
+    
+    \noindent
+    Since by assumption $\mathbb{E}|X_n|^2$ is finite, $\forall \epsilon > 0$, we can find a big enough $M_\epsilon^2 > 0$ such that $\mathbb{E}|X_n|^2/M_\epsilon^2 < \epsilon$.
+    By Markov's inequality (Theorem~\ref{thm:markov-ineq}),
+
+    \begin{equation*}
+        P(|n^{-1/2} S_n| > M_\epsilon)
+        = P(|n^{-1/2} S_n|^2 > M_\epsilon^2)
+        \le \frac{\mathbb{E}|n^{-1/2} S_n|^2}{M_\epsilon^2}
+        = \frac{\mathbb{E}|X_n|^2}{M_\epsilon^2}
+        < \epsilon\,.
+    \end{equation*}
+    
+    \noindent
+    Therefore, through Definition~\ref{def:uniform-tightness}, we know that the sequence $\{n^{-1/2} S_n\}_{n=1}^\infty$ is uniformly tight.
+
+    For $\boldsymbol{v} \in \mathbb{R}^d$, let $h(\boldsymbol{v}) \coloneqq \mathbb{E}[\exp(\mathrm{i}\langle \boldsymbol{v}, X_n \rangle)]$ be the characteristic function of $X_n$.
+    By Taylor's theorem, $h(\boldsymbol{v}) = \text{[up to 2nd-order terms around $\boldsymbol{v} = \mathbf{0}$]} + o(|\boldsymbol{v}|^2)$.
+    $h(\mathbf{0}) = 1$;
+    $\nabla h(\mathbf{0}) = \mathbb{E}[\mathrm{i} X_n \exp(0)] = 0$;
+    $\nabla^2 h(\mathbf{0}) = \mathbb{E}[-X_n X_n^\T \exp(0)] = -\mathbb{E}[X_n X_n^\T]$.
+    We denote by $\Sigma \triangleq \mathbb{E}[X_n X_n^\T]$ the covariance.
+    Thus,
+
+    \begin{equation*}
+        h(\boldsymbol{v}) = 1 - \frac{1}{2} \boldsymbol{v}^\T \Sigma \boldsymbol{v} + o(|\boldsymbol{v}|^2)\,.
+    \end{equation*}
+    
+    \noindent
+    The characteristic function of $n^{-1/2} S_n$ is thus $(h(n^{-1/2} \boldsymbol{v}))^n$ by Proposition~\ref{thm:characteristic-of-convolution} and Proposition~\ref{thm:adding-indep-rv-is-convolution}:
+
+    \begin{equation*}
+        (h(n^{-1/2} \boldsymbol{v}))^n = \left[1 - \frac{1}{2n} \boldsymbol{v}^\T \Sigma \boldsymbol{v} + o\left(\frac{|\boldsymbol{v}|^2}{n}\right)\right]^n\,.
+    \end{equation*}
+    
+    \noindent
+    The little-$o$ notation means that the term $n \cdot o(|\boldsymbol{v}|^2/n) \rightarrow 0$ as $n \rightarrow \infty$.
+    Fix any $\boldsymbol{v}$.
+    Then by Proposition~\ref{thm:limit-exp-a},
+
+    \begin{equation*}
+        (h(n^{-1/2} \boldsymbol{v}))^n = \left[1 - \frac{\boldsymbol{v}^\T \Sigma \boldsymbol{v}/2 - n \cdot o(|\boldsymbol{v}|^2/n)}{n}\right]^n \rightarrow \exp\left(-\frac{1}{2}\boldsymbol{v}^\T \Sigma \boldsymbol{v}\right)\,.
+    \end{equation*}
+    
+    \noindent
+    However, the r.h.s.\@ limit is exactly the characteristic function of $Z$, a zero mean Gaussian with covariance $\Sigma$.
+    Therefore, applying Lemma~\ref{thm:convergence-of-charfunc-imply-weak-convergence} concludes the proof.
+\end{proof}
+
+\begin{proposition}\label{thm:limit-exp-a}
+    For converging real sequence $a_n \rightarrow a$, $(1+a_n/n)^n \rightarrow \mathrm{e}^a$ as $n \rightarrow \infty$.
+\end{proposition}
+\begin{proof}
+    First, choose $n > N$ such that $1 + a_n/n > 0$.
+    Next, consider the logarithm of the sequence of interest, $\{n \log(1 + a_n/n)\}_{n>N}$.
+    Notice that for $1+x > 0$, $x/(1+x) \le \log(1+x) \le x$.
+    Plugging in $x \coloneqq a_n/n$ and multiplying $n > N$ on both sides yields
+
+    \begin{equation*}
+        \frac{a_n}{1 + a_n/n} \le n \log(1+a_n/n) \le a_n\,.
+    \end{equation*}
+    
+    \noindent
+    Since $\frac{a_n}{1 + a_n/n} \rightarrow a$ and $a_n \rightarrow a$, we have $n \log(1+a_n/n) \rightarrow a$, or equivalently, $(1+a_n/n)^n \rightarrow \mathrm{e}^a$.
+\end{proof}
+
+The CLT we talked about above is the classic version.
+However, there are ways to relax the central limit theorem.
+For example, Lindeberg's CLT only require the sequence of random variables to have finite variance, satisfying Lindeberg's condition, be independent, but \emph{not} necessarily identically distributed.
+As another example, Martingale's CLT generalizes the result to non-independent variables.

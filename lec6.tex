@@ -1,0 +1,251 @@
+%!TEX root = notes.tex
+\section{Integration and Convergence Theorems}
+For a measurable space $(\Omega,\mathcal F)$, we will be considering measurable functions $f: \Omega \rightarrow [-\infty, \infty]$, the \emph{extended} real line.
+We include $\pm \infty$ so that we can consider sets like $f^{-1}(\{\infty\}) \subseteq \Omega$.
+We will also denote by $f_i \uparrow f$ for $i \rightarrow \infty$ to mean that $f_i$ converges to $f$ from below: $f_i(\omega) \rightarrow f(\omega)$ for all $\omega \in \Omega$,\footnote{Eventually we will say ``$f_i(\omega) \rightarrow f(\omega)$ a.e.'' rather than ``$\forall \omega \in \Omega$''.} and $f_i(\omega) \le f_{i+1}(\omega)$.
+This idea of converging from the bottom up is going to be very important for most of the integration stuff in this lecture, as we typically approximate functions from ground up.
+
+\begin{theorem}[Linear space of measurable functions]\label{thm:linear-space-of-measurable-func}
+    Let $(\Omega, \mathcal F)$ be a measurable space where $\mathcal A$ is a $\pi$-system and $\sigma(\mathcal A) = \mathcal F$.
+    Let $\mathcal V$ be a linear space that contains:
+    (1) all indicators $\indicatorfunc_\Omega$ and $\indicatorfunc_A$ for any $A \in \mathcal A$, and
+    (2) all functions $f$ such that $\exists f_i \in \mathcal V$, $f_i \uparrow f$.
+    Then, $\mathcal V$ contains all measurable functions $f: \Omega \rightarrow [-\infty,\infty]$.
+\end{theorem}
+\begin{proof}
+    Our plan is:
+    (1) show that all indicator functions over $\mathcal F$ are in $\mathcal V$;
+    (2) show that all simple functions over $\mathcal F$ are in $\mathcal V$;
+    (3) show that all non-negative measurable functions are in $\mathcal V$;
+    (4) show that all measurable functions are in $\mathcal V$.
+
+    First, we denote by $\mathcal L$ the set of all $B \in \mathcal F$ such that $\indicatorfunc_B \in \mathcal V$.
+    We know that $\mathcal A \subset \mathcal L$ by assumption.
+    Then by Dykin's $\pi$-$\lambda$ theorem, $\mathcal F = \sigma(\mathcal A) \subseteq \mathcal L$, which is allegedly a $\lambda$-system.
+    But by construction $\mathcal L \subseteq \mathcal F$.
+    Thus, $\mathcal F = \mathcal L$; that is, for all $B \in \mathcal F$, $\indicatorfunc_B \in \mathcal V$.
+    Why is $\mathcal L$ a $\lambda$-system?
+    (a) $\emptyset \in \mathcal L$ since $\emptyset \in \mathcal A$;
+    (b) if $\indicatorfunc_A \in \mathcal V$, then $\indicatorfunc_{A^\complement} = 1 - \indicatorfunc_A = \indicatorfunc_\Omega + (-1) \indicatorfunc_A \in \mathcal V$, as $\mathcal V$ is closed under linear combination;
+    (c) if $\indicatorfunc_{A_i} \in \mathcal V$ for a disjoint countable collection $\{A_i\}$, then $\indicatorfunc_{\bigcup_i A_i} = \sum_i \indicatorfunc_{A_i} \in \mathcal V$ (note that if the collection is not disjoint, plain summation will lead to double-counting some $\omega \in \bigcup_i A_i$).
+
+    Second, for any non-negative measurable function $f$, we lower bound it by defining $f_i = 2^{-i} \lfloor 2^i f\rfloor$.
+    Notice that $f_i$ takes finite values, denoted by $x_{ij}$'s; and thus $f_i(\omega) = \sum_j x_{ij} \indicatorfunc_{B_{ij}}$, where $\{B_{ij}\}$ is assumed disjoint.
+    We assert that $B_{ij} = f_i^{-1}(\{x_{ij}\}) \in \mathcal F$, since by definition of the flooring operator, $f_i^{-1}(\{x_{ij}\}) = \{\omega \in \Omega: f_i(\omega) = x_{ij}\} = \{\omega \in \Omega: f(\omega) \in [x_{ij}, x_{ij} + 2^{-1})\} = f^{-1}([x_{ij}, x_{ij} + 2^{-1})) \in \mathcal F$, due to the measurability of $f$.\footnote{We have assumed that $f$ is, e.g., Borel-measurable by being ``measurable''.}
+    Therefore, every $f_i$ is a linear combination of indicator functions contained in $\mathcal V$, and so $f_i \in \mathcal V$.
+
+    Third, notice that $f_i \uparrow f$.
+    Since $f_i \in \mathcal V$, by assumption, $f \in \mathcal V$.
+
+    Fourth, for any not necessarily non-negative measurable function $f$, we write $f = f^+ + (-1) f^-$, where $f^+ = \max(0, f)$ and $f^- = -\min(0, f)$ are non-negative \questionulmar{measurable}{Possibly due to Proposition~\ref{thm:borel-measurable-closed-under-add-mul} and the fact that we can also write them as $f^+(\omega) = \indicatorfunc[f(\omega) \ge 0] f(\omega)$ and $f^-(\omega) = \indicatorfunc[f(\omega) \le 0] (-1)f(\omega)$?} functions.
+    Since we have shown that $f^+, f^- \in \mathcal V$, their linear combination $f$ is also contained in $\mathcal V$.
+\end{proof}
+
+\begin{definition}[Integral of a non-negative measurable function]\label{def:integral-nonnegative-measurable-func}
+    Consider the measure space $(\Omega, \mathcal F, \mu)$.
+    For a non-negative measurable function $f: \Omega \rightarrow [0, \infty]$, we define:
+
+    \begin{equation}
+        \int f\,\mathrm d\mu = \sup\left[\sum_{i \in \mathcal I} \left\{\inf_{\omega \in A_i} f(\omega)\right\} \mu(A_i)\right]
+    \end{equation}
+    
+    \noindent
+    where the $\sup$ is taken over all finite partitions $\{A_i\}_{i \in \mathcal I}$ of $\Omega$.
+    Inside the square bracket we have the integral of a simple function.
+    That is, $\int f\,\mathrm d\mu$ is a supremum over all\footnote{By definition of $g$, it's not ``all'' simple functions. But including all simple functions won't change the supremum anyway.} simple $g$'s such that $0 \le g \le f$:
+
+    \begin{equation*}
+        \begin{aligned}
+            &\int f\,\mathrm d\mu = \sup_g \int g\,\mathrm d\mu\\
+            \text{where } &g(\omega) = \sum_{i \in \mathcal I} \inf_{\omega \in A_i} f(\omega) \indicatorfunc[\omega \in A_i] \le f(\omega)
+        \end{aligned}
+    \end{equation*}
+\end{definition}
+
+\begin{definition}[Integral of measurable function]
+    We write $f = f^+ - f^-$, the difference of two non-negative measurable functions, and define:
+
+    \begin{equation*}
+        \int f\,\mathrm d\mu = \int f^+\,\mathrm d\mu - \int f^-\,\mathrm d\mu
+    \end{equation*}
+\end{definition}
+
+Note that this could lead to trouble depending on if these things are infinite.
+Hence we need some agreement on how to deal with $\infty$.
+In this course, we let $0 \times \infty = 0$ and $c \times \infty = \infty$ for any $c > 0$.
+For example, if $f = 0$ on $A$ where $\mu(A) = \infty$, we still want $\int_A f\,\mathrm d\mu = 0$.
+
+Also, $\infty - \infty$ is undefined.
+So we will say $f$ is \emph{integrable} if both $\int f^+\,\mathrm d\mu$ and $\int f^-\,\mathrm d\mu$ are finite.
+If this is indeed the case, we denote $f \in L^1(\Omega, \mathcal F, \mu)$, which we will revisit later when we talk about $L^p$ space.
+If one of the integrals are infinite but not both, the integral of $f$ kind of exists, but we won't call it ``integrable''.
+
+Note: if $f_i \rightarrow f$ as $i \rightarrow \infty$, we may or may not have $\int f_i\,\mathrm d\mu \rightarrow \int f\,\mathrm d\mu$.
+We will now show situations that this does occur.
+
+\begin{lemma}
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+    For simple measurable functions $f$ and $g$, if $f \le g$, then $\int f\,\mathrm d\mu \le \int g\,\mathrm d\mu$.
+\end{lemma}
+\begin{proof}
+    By definition of simple functions, let $f = \sum_{i=1}^p a_i \indicatorfunc_{A_i}$ and $g = \sum_{j=1}^q b_j \indicatorfunc_{B_j}$, where $\{A_i\}_{i=1}^p$ and $\{B_j\}_{j=1}^q$ are two disjoint partitions of $\Omega$.
+    Since $1 = \sum_{i=1}^p \indicatorfunc_{A_i} = \sum_{j=1}^q \indicatorfunc_{B_j}$ (due to the disjointness), we write $f = \sum_{i,j} a_i \indicatorfunc_{A_i \cap B_j}$ and $g = \sum_{i,j} b_j \indicatorfunc_{A_i \cap B_j}$. Thus, $\int f\,\mathrm d\mu = \sum_{i,j} a_i \mu(A_i \cap B_j)$ and $\int g\,\mathrm d\mu = \sum_{i,j} b_j \mu(A_i \cap B_j)$.
+    But $a_i \le b_j$ for any $A_i \cap B_j$ due to $f \le g$.
+    Hence, $\int f\,\mathrm d\mu \le \int g\,\mathrm d\mu$.
+\end{proof}
+
+\begin{lemma}\label{thm:simple-func-le-func-imply-le-integral}
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+    For simple measurable function $f_n$ and measurable function $f \ge 0$, if $f_n \le f$, then $\int f_n\,\mathrm d\mu \le \int f\,\mathrm d\mu$.
+\end{lemma}
+\begin{proof}
+    Let $f_n = \sum_{i=1}^p b_i \indicatorfunc_{B_i}$ where $\{A_i\}_{i=1}^p$ is a disjoint partition of $\Omega$.
+    By definition of the integral of non-negative measurable functions, since $\int f\,\mathrm d\mu$ is the supremum of the integral of the simple function $\sum_i (\inf_{\omega \in A_i} f(\omega)) \indicatorfunc_{A_i}$ over any finite partition $\{A_i\}$, it upper bounds that simple function over this particular choice of finite parititon $\{B_i\}_{i=1}^p$.
+    Moreover, since $f_n \le f$, $b_i \le \inf_{\omega \in B_i} f(\omega)$ for any $B_i$.
+    Thus, $\int f_n\,\mathrm d\mu = \sum_{i=1}^p b_i \mu(B_i) \le \sum_{i=1}^p (\inf f(\omega)) \indicatorfunc_{B_i} \le \int f\,\mathrm d\mu$.
+\end{proof}
+
+\begin{theorem}[Monotone convergence for simple functions]\label{thm:monotone-convergence-simple-func}
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+    Let $f \ge 0$ be measurable and $f_n \ge 0$ for $n \in \mathbb N$ be measurable simple functions such that $f_n \uparrow f$.
+    Then, $\int f_n\,\mathrm d\mu \uparrow \int f\,\mathrm d\mu$.
+\end{theorem}
+\begin{proof}
+    The claim is that if $f_n \uparrow f$ \emph{pointwise}, then our integral will converge.
+    From the assumption and previous lemmas we know that for any $n$:
+    (a) $\int f_n\,\mathrm d\mu \le \int f\,\mathrm d\mu$; and
+    (b) $\int f_n\,\mathrm d\mu \le \int f_{n+1}\,\mathrm d\mu$.
+    Since we have assumed $f$ is integrable by writing $\int f\,\mathrm d\mu$ out, it must be the case that $\int f_n\,\mathrm d\mu \uparrow c \le \int f\,\mathrm d\mu < \infty$.
+    So to prove $\int f_n\,\mathrm d\mu \uparrow \int f\,\mathrm d\mu$, we need only to show that $\int f\,\mathrm d\mu \le c$.
+    Let $g$ be \emph{any} simple measurable function such that $0 \le g \le f$.
+    If $\int g\,\mathrm d\mu \le c$, then $\int f\,\mathrm d\mu \le c$.
+    Why? We have taken for granted that $\int g\,\mathrm d\mu$ can be arbitrarily closed to $\int f\,\mathrm d\mu$.
+    If $\int f\,\mathrm d\mu > c$, then we would pick a $g$ such that $c < \int g\,\mathrm d\mu \le \int f\,\mathrm d\mu$, leading to a contradiction.
+    Hence, we aim to show that $\int g\,\mathrm d\mu \le c$.
+
+    We write $g = \sum_{i \in \mathcal I} a_i \indicatorfunc_{A_i}$ where $\{A_i\}$ are a disjoint finite partition of $\Omega$.
+    Similarly, we write $f_n = \sum_{j \in \mathcal J} b_j \indicatorfunc_{B_j}$.
+    Here, we omit the subscript on $n$ for brevity.
+    Since $1 = \sum_{i \in \mathcal I} \indicatorfunc_{A_i}$, $f_n = \sum_{i,j} b_j \indicatorfunc_{A_i \cap B_j}$ and $\int f_n\,\mathrm d\mu = \sum_i \int_{A_i} f_n\,\mathrm d\mu$.\footnote{The professor didn't define what $\int_A f\,\mathrm d\mu$ precisely is when $A \ne \Omega$. We may deduce from the context it probabily refers to $\int (f \indicatorfunc_A)\,\mathrm d\mu$.}
+    Hence, we need to show that for each $i \in \mathcal I$ individually that $\lim_{n \rightarrow \infty} \int_{A_i} f_n\,\mathrm d\mu \ge a_i \mu(A_i)$.
+    If $a_i = 0$, the inequality trivially holds.
+    If $a_i > 0$, we may divide $a_i$ on both sides and without loss of generality take $a_i = 1$.\footnote{The $a_i^{-1}$ on the left gets absorbed into $b_j$ of $f_n$---notice that we never use it in the proof and don't mind what it is.}
+    Dropping the subscript $i$, we need only to show that $\lim_{n \rightarrow \infty}\int_A f_n\,\mathrm d\mu \ge \mu(A)$ for some $A$, simplifying the argument greatly.
+
+    For any $\epsilon > 0$, define $C_n = \{x \in A: f_n(x) > 1-\epsilon\}$.
+    Then \questionulmar{$C_n \uparrow A$}{The professor mentions this is due to $f_n \uparrow f$. But how is it related to this argument?} in the sense that $C_n \subseteq C_{n+1}$ and $\bigcup_{n=1}^\infty C_n = A$.
+    By countable additivity of $\mu$, $\mu(C_{n+1}) = \mu(C_1) + \sum_{m=1}^n \mu(C_{m+1} \setminus C_m)$, and $\mu(C_n) \uparrow \mu(A)$.\footnote{Probably using monotonicity of $\mu$ is a cleaner way to show $\mu(C_n) \uparrow \mu(A)$?}
+    Since $\int_A f_n\,\mathrm d\mu \ge (1-\epsilon) \mu(C_n)$, taking the limit on both sides gives $\lim_{n \rightarrow \infty} \int_A f_n\,\mathrm d\mu \ge (1-\epsilon)\mu(A)$.
+    Then \questionulmar{taking $\epsilon \rightarrow 0$}{Why can't we set $\epsilon = 0$ at the very beginning?} gives $\int_A f_n\,\mathrm d\mu \ge \mu(A)$.
+    Since this holds for any measurable $A$, it must hold for the $A_i$'s above, and $\int f_n\,\mathrm d\mu = \sum_i \int_{A_i} f_n\,\mathrm d\mu \ge \int g\,\mathrm d\mu$.\footnote{This argument deviates from the professor's in the lecture, but I think this is clearer.}
+    But $\int f_n\,\mathrm d\mu \uparrow c$, so $\int g\,\mathrm d\mu \le c$, completing the proof.
+\end{proof}
+
+\begin{lemma}\label{thm:aeeq-func-imply-eqint-lemma}
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+    Let $h: \Omega \rightarrow [-\infty, \infty]$ be a measurable function.
+    Then $\int_\Omega h\,\mathrm d\mu = \int_{\Omega \setminus N} h\,\mathrm d\mu$ where $N$ is a set s.t.\@ $\mu(N) = 0$.
+\end{lemma}
+\begin{proof}
+    First, this is true for $h$ being an indicator function, say $\indicatorfunc_A$, since $\int_\Omega \indicatorfunc_A \,\mathrm d\mu = \mu(A)$, $\int_{\Omega \setminus N} \indicatorfunc_A \,\mathrm d\mu = \mu(A \setminus N)$, and $\mu(A) = \mu(A \setminus N) + \mu(N) = \mu(A \setminus N)$.
+    Second, this is true for $h$ being a non-negative simple function, since for each term $A_i$ in the integral, we will have $\mu(A_i) = \mu(A_i \setminus N)$.
+    Third, this is true for $h$ being a non-negative measurable function.
+    Due to Theorem~\ref{thm:monotone-convergence-simple-func}, we can take non-negative simple functions $h_n \uparrow h$, and have $\int_\Omega h_n \,\mathrm d\mu \uparrow \int_\Omega h \,\mathrm d\mu$, $\int_{\Omega \setminus N} h_n \,\mathrm d\mu \uparrow \int_{\Omega \setminus N} h\,\mathrm d\mu$, and $\int_\Omega h_n \,\mathrm d\mu = \int_{\Omega \setminus N} h_n\,\mathrm d\mu$; and thus $\int_\Omega h\,\mathrm d\mu = \int_{\Omega \setminus N} h\,\mathrm d\mu$.
+    Fourth, this is true for $h$ being a general (not necessarily non-negative) measurable function, as we can write the integral as the difference of two integrals of non-negative measurable functions: $\int h\,\mathrm d\mu = \int h^+\,\mathrm d\mu - \int h^-\,\mathrm d\mu$.
+\end{proof}
+
+\begin{theorem}\label{thm:aeeq-func-imply-eqint}
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+    Let $f, g: \Omega \rightarrow [-\infty, \infty]$ be measurable functions, and $f = g$ a.e.
+    Then $f$ is integrable iff $g$ is integrable, and if they are both integrable, then $\int f\,\mathrm d\mu = \int g\,\mathrm d\mu$.
+\end{theorem}
+\begin{proof}
+    Let $f = g$ on $\Omega \setminus N$ where $\mu(N) = 0$.
+    By Lemma~\ref{thm:aeeq-func-imply-eqint-lemma}, $\int_\Omega f\,\mathrm d\mu = \int_{\Omega \setminus A} f\,\mathrm d\mu = \int_{\Omega \setminus A} g\,\mathrm d\mu = \int_\Omega g\,\mathrm d\mu$.
+\end{proof}
+
+Note: this theorem means we may modify a function on a set of measure zero arbitrarily without changing the implication.
+
+\subsection{Three Important Convergence Theorems}
+Why are these important even if we don't care measure theory and just want to study probability?
+These three theorems show the conditions where the following assertion holds:
+
+\begin{quote}
+    For $X_i$ a sequence of measurable random variables, if $X_i(\omega) \rightarrow X(\omega)$, then $\mathbb E X_i \rightarrow \mathbb E X$.\footnote{Or broadly, the moments converge, as moments are integrals.}
+\end{quote}
+
+\begin{theorem}[Monotone convergence]\label{thm:monotone-convergence}
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+    Let $f_i: \Omega \rightarrow [-\infty, \infty]$ for $i = 1,\dots$ be a countable sequence of measurable functions s.t.\@ $f_i \uparrow f$ pointwisely a.e.
+    Assume that $\int f_1\,\mathrm d\mu > -\infty$.
+    Then $\int f_i\,\mathrm d\mu \uparrow \int f\,\mathrm d\mu$.
+\end{theorem}
+
+\begin{proof}
+    Note: we didn't assume that $f$ is measurable! But it is.
+    We will show this first.
+    For $c \in \mathbb R$, consider the sets $(c, \infty]$ which generates the Borel $\sigma$-field $\mathcal B$.
+    Because for any $\omega \in \Omega$, $f_i(\omega) > c$ implies $f(\omega) \ge f_i(\omega) > c$, we have $f_i^{-1}((c,\infty]) = \{\omega: f_i(\omega) > c\} \subseteq \{\omega: f(\omega) > c\} = f^{-1}((c,\infty])$; and since $f_i \uparrow f$, we write $f^{-1}((c,\infty]) = \bigcup_{i=1}^\infty f_i^{-1}((c,\infty])$.
+    Since $f_i^{-1}((c,\infty]) \in \mathcal F$ (due to $f_i$ being measurable), $f^{-1}((c,\infty]) \in \mathcal F$.
+    By Corollary~\ref{thm:func-measurable-if-preimage-measurable-on-generating-set}, $f$ is measurable.
+
+    Next, assume that $f_1 \ge 0$ (so that all $f_i$ and f are non-negative), and for each $f_i$, we take simple functions $g_{ij}$ s.t.\@ $g_{ij} \uparrow f_i$ w.r.t.\@ $j$.
+    By Theorem~\ref{thm:monotone-convergence-simple-func}, $\int g_{ij}\,\mathrm d\mu \uparrow \int f_i\,\mathrm d\mu$.
+    We need to somehow ensure it makes sense to continue increasing in $i$, as $g_{ij}$ may not increase in $i$.
+    Consider $g_{ij}^\ast = \max_{1 \le k \le i}\{g_{kj}\}$.
+    Then $g_{ij}^\ast \uparrow \max_{1 \le k \le i} f_k = f_i$ w.r.t.\@ $j$, and $g_{ij}^\ast \uparrow f$ w.r.t.\@ $(i,j)$.
+    Since $g_{ij}^\ast$ is a finite maximum over simple functions, it is itself a simple function.
+    Again by Theorem~\ref{thm:monotone-convergence-simple-func}, $\int g_{ij}^\ast\,\mathrm d\mu \uparrow \int f\,\mathrm d\mu$.
+    But $g_{ij}^\ast \le f_i \le f$, by Lemma~\ref{thm:simple-func-le-func-imply-le-integral},\footnote{Strictly speaking, we are missing a lemma that compares measurable functions, which should be similar to the one proved.} we have $\int g_{ij}^\ast\,\mathrm d\mu \le \int f_i\,\mathrm d\mu \le \int f\,\mathrm d\mu$; so we are squeezing the latter two terms such that $\int f_i\,\mathrm d\mu \uparrow \int f\,\mathrm d\mu$.
+
+    Now, assume that $f \le 0$ (so that all $f_i$ and $f$ are non-positive).
+    Thus, $f_i \uparrow f$ implies $-f_i \downarrow -f$.
+    Let $h = -f$ and $h_i = -f_i$, such that $0 \le \int h\,\mathrm d\mu \le \int h_i\,\mathrm d\mu$.
+    Notice that $0 \le h_1 - h_i \uparrow h_1 - h$.
+    Hence, from above, $\int (h_1 - h_i)\,\mathrm d\mu \uparrow \int (h_1 - h)\,\mathrm d\mu$.
+    By assumption that $\int h_1\,\mathrm d\mu > -\infty$, which means it's finite in this context, we can subtract it on both sides, and it follows that $\int (-h_i)\,\mathrm d\mu \uparrow \int (-h)\,\mathrm d\mu$, or in other words, $\int f_i\,\mathrm d\mu \uparrow \int f\,\mathrm d\mu$.
+
+    Last, for a general $f = f^+ - f^-$, we have $0 \le f_i^+ \uparrow f^+$ and $-f_i^- \uparrow -f^- \le 0$.
+    Assume $\int f^-\,\mathrm d\mu < \infty$.
+    From above, $\int f_i^+\,\mathrm d\mu \uparrow \int f^+\,\mathrm d\mu$ and $\int (-f_i^-)\,\mathrm d\mu \uparrow \int (-f^-)\,\mathrm d\mu$.
+    Therefore, $\int f_i\,\mathrm d\mu \uparrow \int f\,\mathrm d\mu$.
+\end{proof}
+
+Note that we can also prove a monotone convergence theorem for $f_i \downarrow f$ a.e.\@ with assumption $\int f_1\,\mathrm d\mu < \infty$, by flipping every sign in the proof.
+
+\begin{theorem}[Fatou's lemma]\label{thm:fatou}
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+    Let $f_i: \Omega \rightarrow [-\infty, \infty]$ for $i = 1,\dots$ be a countable sequence of non-negative measurable functions.
+    Then, $\int \liminf_{i \rightarrow \infty} f_i\,\mathrm d\mu \le \liminf_{i \rightarrow \infty} \int f_i\,\mathrm d\mu$.
+\end{theorem}
+\begin{proof}
+    Recall $\liminf_{i \rightarrow \infty} f_i = \sup_j \inf_{i \ge j} f_i$.
+    Hence, let $g_j = \inf_{i \ge j} f_i$, and $g_j \uparrow \liminf_{i \rightarrow \infty} f_i$.
+    Furthermore, since \questionulmar{$f_1 \ge 0$}{Is this a typo? How is it helpful to applying the monotone convergence theorem?}, and by Proposition~\ref{thm:operators-preserve-measurability-of-func}, $\liminf_{i \rightarrow \infty} f_i$ is measurable, by Theorem~\ref{thm:monotone-convergence}, $\int g_j\,\mathrm d\mu \uparrow \int \liminf_{i \rightarrow \infty} f_i \,\mathrm d\mu$.
+    By construction, $g_j \le f_i$ for any $i \ge j$.
+    Thus, $\int g_j\,\mathrm d\mu \le \int f_i\,\mathrm d\mu$ for any $i \ge j$.
+    Subsequently, $\int g_j\,\mathrm d\mu \le \inf_{i \ge j} \int f_i\,\mathrm d\mu$.
+    Taking $j \rightarrow \infty$, $\lim_{j \rightarrow \infty} \int g_j\,\mathrm d\mu = \int \liminf_{i \rightarrow \infty} f_i\,\mathrm d\mu$.
+    But applying $\lim_{j \rightarrow \infty}$ on $\inf_{i \ge j} \int f_i\,\mathrm d\mu$ recovers the $\liminf$.
+    We therefore conclude the proof.
+\end{proof}
+
+This thoerem allows us to swap from taking a $\liminf$ over a collection of functions to taking a $\liminf$ over a bunch of values, i.e.\@ the integrals of the functions.
+Notice that the $\{f_i\}_{i=1}^\infty$ is not converging to anything.
+In such case a limit might not exist, but a $\liminf$ will exist.
+
+\begin{theorem}[Dominated convergence]\label{thm:dominated-convergence}
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+    Let $\{f_i\}_{i=1}^\infty$ and $g$ be absolutely integrable\footnote{For an absolutely integrable function $f$, $\int |f|\,\mathrm d\mu < \infty$.} measurable functions, and let $g \ge 0$.
+    If $|f_i| \le g$ for any $i$, and $f_i \rightarrow f$ pointwisely for each $\omega \in \Omega$, then \questionulmar{$f$ is absolutely integrable}{\vspace{-5em}It seems that the professor does not mention how to prove this. I guess it's because $\int f_i\,\mathrm d\mu \rightarrow \int f\,\mathrm d\mu$ and that $f_i$'s are absolutely integrable?} and $\int f_i\,\mathrm d\mu \rightarrow \int f\,\mathrm d\mu$.
+    Sidenote: $g$ is called the dominating function.
+\end{theorem}
+\begin{proof}
+    Let $f_i^\land = \inf_{j \ge i} f_j$ and $f_i^\lor = \sup_{j \ge i} f_j$.
+    Then $f_i^\land \le f_i \le f_i^\lor$.
+    Since $f_i^\land \uparrow f$, and by assumption, $\int f_1^\land \,\mathrm d\mu \ge \int (-g)\,\mathrm d\mu > -\infty$, by Theorem~\ref{thm:monotone-convergence}, $\int f_i^\land \,\mathrm d\mu \uparrow \int f\,\mathrm d\mu$.
+    Similarly, since $f_i^\lor \downarrow f$, and $\int f_1^\lor \,\mathrm d\mu \le \int g\,\mathrm d\mu < \infty$, $\int f_i^\lor\,\mathrm d\mu \downarrow \int f\,\mathrm d\mu$.
+    But $\int f_i^\land\,\mathrm d\mu \le \int f_i\,\mathrm d\mu \le \int f_i^\lor\,\mathrm d\mu$, by squeezing we have $\int f_i\,\mathrm d\mu \rightarrow \int f\,\mathrm d\mu$.
+\end{proof}
+
+This theorem gives us a good condition to check whether the integral will converge---the existence of a dominating function $g$.

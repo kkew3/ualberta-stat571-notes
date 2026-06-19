@@ -1,0 +1,264 @@
+%!TEX root = notes.tex
+\section{The Strong Law of Large Numbers}
+Let $\{X_i\}_{i=1}^\infty$ be random variables from $(\Omega, \mathcal{F}, P)$ to $(\mathbb{R}, \mathcal{B})$.
+Hence, for any $A \in \mathcal{B}$, notationally $P(X \in A) = P(\{\omega \in \Omega: X(\omega) \in A\}) = P(X^{-1}(A))$.
+Let $\mathbb{E} X = \int X(\omega)\,\mathrm{d}P$.
+Define partial sum $S_n = \sum_{i=1}^n X_i$, which is also a measurable random variable (recall that sum of measurable functions is still a measurable function).
+
+\begin{definition}[Independence of random variables]\label{def:independence-rv}
+    Let $X$ and $Y$ be on the same probability space $(\Omega, \mathcal{F}, P)$ but with possibly different codomains $(\mathbb{X}, \mathcal{X})$ and $(\mathbb{Y}, \mathcal{Y})$.
+    Then we say that $X$ and $Y$ are independent if $P(\{X \in A\} \cap \{Y \in B\}) = P(X \in A) P(Y \in B)$, $\forall A \in \mathcal{X}$ and $\forall B \in \mathcal{Y}$.
+\end{definition}
+
+This can be extended to finite collections $\{X_i\}_{i=1}^n$ with
+
+\begin{equation*}
+    P\left(\bigcap_{i=1}^n \{X_i \in A_i\}\right) = \prod_{i=1}^n P(X_i \in A_i)\,,\quad \forall A_i\,.
+\end{equation*}
+
+\noindent
+Also, a countable collection of $\{X_i\}_{i=1}^\infty$ is independent if every finite set of $X_i$'s is independent.
+Note how this definition parallels Definition~\ref{def:independence-sets}, the independence of collection of sets.
+
+Furthermore, denoting $\sigma(X) \coloneqq \{X^{-1}(A): A \in \mathcal{X}\}$, a $\sigma$-field, we say random variables $X$ and $Y$ are independent iff $\sigma(X)$ and $\sigma(Y)$ are independent (Definition~\ref{def:independence-sigma-fields}).
+
+\begin{proposition}\label{thm:func-of-independent-rvs}
+    Let $X, Y$ be independent random variables from probability space $(\Omega, \mathcal{F}, P)$ with codomains $(\mathbb{X}, \mathcal{X})$ and $(\mathbb{Y}, \mathcal{Y})$.
+    Let $f: \mathbb{X} \rightarrow \mathbb{X}'$, $g: \mathbb{Y} \rightarrow \mathbb{Y}'$ be measurable functions w.r.t.\@ $(\mathcal{X}/\mathcal{X}')$ and $(\mathcal{Y}/\mathcal{Y}')$ respectively.
+    Then $f(X)$ and $g(Y)$ are also independent.
+\end{proposition}
+\begin{proof}
+    For any $A \in \mathcal{X}'$ and $B \in \mathcal{Y}'$,
+
+    \begin{equation*}
+        \begin{aligned}
+            &\quad\,P(\{f(X) \in A\} \cap \{g(Y) \in B\})\\
+            &= P(\{\omega: X \in f^{-1}(A)\} \cap \{Y \in g^{-1}(B)\}) &\text{\scriptsize{measurability of $f,g$}}\\
+            &= P(X \in f^{-1}(A)) P(Y \in g^{-1}(B)) &\text{\scriptsize{independence}}\\
+            &= P(f(X) \in A) P(g(Y) \in B)
+        \end{aligned}
+    \end{equation*}
+\end{proof}
+
+\begin{proposition}[Uncorrelatedness of random variables]\label{thm:uncorr-of-independent-rvs}
+    Let $X, Y: \Omega \rightarrow \mathbb{R}$ be random variables.
+    If $X$ and $Y$ are independent, then $\mathbb{E}[(X - \mathbb{E}X)(Y - \mathbb{E}Y)] = \mathbb{E}[XY] - \mathbb{E}X \mathbb{E} Y = 0$, in which case we say $X$ and $Y$ are uncorrelated.
+\end{proposition}
+\begin{proof}
+    First, directly following Definition~\ref{def:independence-rv}, we have $\mathbb{E}[\indicatorfunc_A(X) \indicatorfunc_B(Y)] = \mathbb{E}[\indicatorfunc_A(X)] \mathbb{E}[\indicatorfunc_B(Y)]$.
+    This is because
+
+    \begin{equation*}
+        \begin{aligned}
+            P(\{X \in A\} \cap \{Y \in B\})
+            &= \int \indicatorfunc_{X^{-1}(A) \cap Y^{-1}(B)} \,\mathrm d P\\
+            &= \int \indicatorfunc_{X^{-1}(A)} \indicatorfunc_{Y^{-1}(B)} \,\mathrm d P\\
+            &= \int \indicatorfunc_A(X) \indicatorfunc_B(Y)\,\mathrm d P\\
+            &= \mathbb{E}[\indicatorfunc_A(X) \indicatorfunc_B(Y)]\,.
+        \end{aligned}
+    \end{equation*}
+    
+    \noindent
+    And similarly, $P(X \in A) = \int \indicatorfunc_A(X)\,\mathrm{d}P$, $P(Y \in B) = \int \indicatorfunc_B(Y)\,\mathrm{d}P$.
+
+    Second, let $f = \sum_{i=1}^m a_i \indicatorfunc_{A_i}$ and $g = \sum_{j=1}^n b_j \indicatorfunc_{B_j}$ be measurable simple functions.
+    By linearity,
+
+    \begin{equation*}
+        \begin{aligned}
+            \mathbb{E}[f(X) g(Y)]
+            &= \int \sum_{i=1}^m a_i \indicatorfunc_{A_i}(X) \sum_{j=1}^n b_j \indicatorfunc_{B_j}(Y) \,\mathrm d P\\
+            &= \sum_{i=1}^m a_i \sum_{j=1}^n b_j \int \indicatorfunc_{A_i}(X) \indicatorfunc_{B_j}(Y) \,\mathrm d P\\
+            &= \int \sum_{i=1}^m a_i \indicatorfunc_{A_i}(X)\,\mathrm dP \int \sum_{j=1}^n b_j \indicatorfunc_{B_j}(Y)\,\mathrm dP\\
+            &= \mathbb{E}[f(X)] \mathbb{E}[g(Y)]\,.
+        \end{aligned}
+    \end{equation*}
+
+    Third, let $f(X)$ and $g(Y)$ be non-negative measurable functions, and let $f_i \uparrow f$ and $g_i \uparrow g$ be simple functions.
+    It follows that $\mathbb{E}[f_i(X) g_j(Y)] = \mathbb{E}[f_i(X)]\mathbb{E}[g_j(Y)]$.
+    Fix $i$ and let $j \rightarrow \infty$, by monotone convergence theorem, $\mathbb{E}[f_i(X) g(Y)] = \mathbb{E}[f_i(X)]\mathbb{E}[g(Y)]$.
+    Then, let $i \rightarrow \infty$, and by monotone convergence theorem, $\mathbb{E}[f(X) g(Y)] = \mathbb{E}[f(X)]\mathbb{E}[g(Y)]$.
+
+    Fourth, write $X = X^+ - X^-$ and $Y = Y^+ - Y^-$.
+    Since they are non-negative, $\{X^+, X^-\}$ and $\{Y^+, Y^-\}$ are pairwisely uncorrelated.
+    Also, $\mathbb{E}X$ and $\mathbb{E}Y$ are finite by assumption.
+    It follows that:
+
+    \begin{equation*}
+        \begin{aligned}
+            \mathbb{E}[XY]
+            &= \mathbb{E}[(X^+ - X^-)(Y^+ - Y^-)]\\
+            &= \mathbb{E}[X^+ Y^+ - X^+ Y^- - X^- Y^+ + X^- Y^-]\\
+            &= \mathbb{E}X^+ \mathbb{E}Y^+ - \mathbb{E}X^+ \mathbb{E}Y^- - \mathbb{E}X^- \mathbb{E}Y^+ + \mathbb{E}X^- \mathbb{E}Y^-\\
+            &= \mathbb{E}[X^+ - X^-] \mathbb{E}[Y^+ - Y^-]\\
+            &= \mathbb{E}X \mathbb{E}Y\,.
+        \end{aligned}
+    \end{equation*}
+\end{proof}
+
+As above, $X$ and $Y$ being uncorrelated is a weaker condition of being independent.
+
+\begin{definition}[Distribution (or Law) of random variables]
+    Let $X: \Omega \rightarrow \mathbb{R}$, the distribution (or Law) of $X$ is the measure induced by $X$ on $\mathbb{R}$, denoted $P_X \coloneqq P \circ X^{-1}$.
+\end{definition}
+
+\begin{proposition}\label{thm:joint-law-of-independent-rv-is-product}
+    If $X$ and $Y$ are independent random variables whose codomains are $(\mathbb{X}, \mathcal{X})$ and $(\mathbb{Y}, \mathcal{Y})$, then the joint law $P_{(X,Y)}$ equals the product measure of the laws of $X$ and $Y$, i.e.\@ $P_{(X,Y)}(E) = (P_X \times P_Y)(E)$, $\forall E \in \mathcal{X} \times \mathcal{Y}$.
+\end{proposition}
+\begin{proof}
+    Let $\mathcal{R}$ be the set of rectangles $\{A \times B: A \in \mathcal{X}, B \in \mathcal{Y}\}$.
+    Fix any $E \in \mathcal{R}$.
+    Then,
+
+    \[
+        \begin{aligned}
+            P_{(X,Y)}(E)
+            &= \int \indicatorfunc_E \,\mathrm{d}P_{(X,Y)}\\
+            &= \int \indicatorfunc_{A \times B}(X, Y)\,\mathrm{d}P\\
+            &= \int \indicatorfunc_A(X) \indicatorfunc_B(Y)\,\mathrm{d}P\\
+            &= \left(\int \indicatorfunc_A(X)\,\mathrm{d}P\right) \left(\int \indicatorfunc_B(Y)\,\mathrm{d}P\right) &&\text{\scriptsize{Definition~\ref{def:independence-rv}}}\\
+            &= \iint \indicatorfunc_A \indicatorfunc_B \,\mathrm{d}P_X \,\mathrm{d}P_Y\\
+            &= \int \indicatorfunc_E \,\mathrm{d}(P_X \times P_Y)\\
+            &= (P_X \times P_Y)(E)
+        \end{aligned}
+    \]
+    
+    \noindent
+    Hence, $P_{(X,Y)}$ and $P_X \times P_Y$ agree on rectangles.
+    However, $\mathcal{R}$ is a $\pi$-system.
+    By Dynkin's $\pi$-$\lambda$ theorem (Theorem~\ref{thm:uniqueness-of-extension}), $P_{(X,Y)}$ and $P_X \times P_Y$ must also agree on $\sigma(\mathcal{R}) = \mathcal{X} \times \mathcal{Y}$.
+\end{proof}
+
+We say $X$ and $Y$ are identically distributed if they have the same domain and codomain, and the measures $P \circ X^{-1}$ and $P \circ Y^{-1}$ coincide \questionulmar{almost surly}{With respect to what measure? Or should we define otherwise as ``$X$ and $Y$ coincide $P$-a.s.''?}.
+
+\begin{theorem}[The weak law of large numbers]
+    Let $(\Omega, \mathcal{F}, P)$ be a probability space.
+    Let $\{X_i\}_{i=1}^\infty$ be random variables from $\Omega \rightarrow \mathbb{R}$, such that $\mathbb{E}X_i = c \in \mathbb{R}$ and $\mathbb{E}X_i^2 = v \in \mathbb{R}$, $\forall i = 1,\dots$, and for any $i \ne j$, $X_i$ and $X_j$ are uncorrelated, i.e.\@ $\mathbb{E}[(X_i - c)(X_j - c)] = 0$.
+    Then, $S_n/n$ converges to $c$ in probability.
+\end{theorem}
+\begin{proof}
+    Without loss of generality, let $c = 0$ (note: this is equivalent to a change of variable $X_i' = X_i - c$ and working with $X_i'$ subsequently).
+    By Chebyshev's inequality, $\forall \epsilon > 0$,
+
+    \begin{equation*}
+        P(|S_n/n| > \epsilon)
+        \le \frac{\mathbb{E}S_n^2}{n^2 \epsilon^2}
+        = \frac{\sum_{i,j} \mathbb{E}[X_i X_j]}{n^2 \epsilon^2}
+        = \frac{\sum_i \mathbb{E}[X_i^2]}{n^2 \epsilon^2}
+        = \frac{nv}{n^2 \epsilon^2}
+        = \frac{v}{n \epsilon^2}
+        \rightarrow 0
+    \end{equation*}
+    
+    \noindent
+    as $n \rightarrow 0$.
+\end{proof}
+
+However, we can do a lot better.
+In the weak law of large numbers, we are assuming a finite variance ($v + c^2$); we don't need it actually.
+Further, we can bump up our convergence to convergence almost surly, which is a stronger notion of convergence than convergence in probability.
+
+In the next theorem, we require independent $X_i$'s, which is a little bit stronger than the weak law we just proved.
+We will split the strong law into two parts.
+
+\begin{theorem}[The strong law of large numbers (part II)]
+    Let $\{X_i\}_{i=1}^\infty$ be i.i.d.\@ random variables from $\Omega \rightarrow \mathbb{R}$.
+    If $\mathbb{E}|X_i| = \infty$, then, $S_n/n$ does not converge to any finite limit.
+\end{theorem}
+\begin{proof}
+    If $\mathbb{E}|X_i| = \infty$, then by Proposition~\ref{thm:strong-lln-utils-1}, $\sum_{n=0}^\infty P(|X_i| > n) = \infty$.
+    By Borel-Cantelli's second lemma~\ref{thm:borel-cantelli-2}, $P(\limsup_n \{|X_i| > n\}) = 1$.
+    Since this applies to any $i$, $P(\limsup_n \{|X_n| > n\}) = 1$, or $P(\limsup_n \{|X_n/n| > 1\}) = 1$.
+    But if we suppose $S_n/n$ does converge to some finite value $c$, then $\frac{X_n}{n} = \frac{S_n}{n} - \frac{n-1}{n} \frac{S_{n-1}}{n-1} \rightarrow c - c = 0$.
+    This contradicts with our previous conclusion that $|X_n/n| > 1$ occurs infinitely often with probability 1.
+\end{proof}
+
+\begin{proposition}\label{thm:strong-lln-utils-1}
+    For a random variable $X$, $\mathbb{E}|X| < \infty$ iff $\sum_{n=0}^\infty P(|X| > n) < \infty$.
+\end{proposition}
+\begin{proof}
+    $|X|$ is a non-negative measurable function.
+    By plotting the graph of $|X|$ and $\sum_{n=0}^\infty \indicatorfunc_{\{|X| > n\}}$, which looks like Figure~\ref{fig:portmanteau-3-imply-1-bound}, we have $(\sum_{n=0}^\infty \indicatorfunc_{\{|X| > n\}}) - 1 \le |X| \le \sum_{n=0}^\infty \indicatorfunc_{\{|X| > n\}}$.
+    Adding 1 on both sides yields a similar inequality: $|X| - 1 \le \sum_{n=0}^\infty \indicatorfunc_{\{|X| > n\}} \le |X|$.
+    Taking expectation on both sides, we sandwich $\sum_{n=0}^\infty P(|X| > n)$ with $|X|$ and $|X| - 1$ and vice versa, leading to the conclusion that one is finite iff the other is finite.
+\end{proof}
+
+\begin{theorem}[The strong law of large numbers (part I)]
+    Let $\{X_i\}_{i=1}^\infty$ be i.i.d.\@ random variables from $\Omega \rightarrow \mathbb{R}$.
+    If $\mathbb{E}|X_i| < \infty$, then $S_n/n$ converges to $c = \mathbb{E}X_i$ almost surly.
+\end{theorem}
+\begin{proof}
+    Without loss of generality, assume $X_i \ge 0$.
+    For general $X_i$, we write $X_i = X_i^+ - X_i^-$.
+    Following Proposition~\ref{thm:func-of-independent-rvs}, if $X_i$'s are independent, then so are $X_i^+$'s and $X_i^-$'s.
+    Then we will know the Theorem applies to both $X_i^+$ and $X_i^-$, and thus applies to the whole $X_i$.
+
+    Plan:\@
+    Since we don't have the condition that $X_i$'s admit finite variance, it's difficult to apply Chebyshev's like in the weak law directly.
+    Therefore, we first construct a truncated and bounded version $(Y_i, T_n)$ of $(X_i, S_n)$, which has finite variance, and then apply Chebyshev's to a subsequence $T_{K_n}$, with $K_n$ increasing fast enough as $n \rightarrow \infty$, so that Chebyshev upper bound can be prove finite.
+    Next we get back to the subsequence $S_{K_n}$.
+    Finally, we revert to the full sequence $S_n/n$ by sandwiching it with $S_{K_n}/K_n$.
+
+    First, define $Y_i = X_i \indicatorfunc_{X_i \le i}$ and $T_n = \sum_{i=1}^n Y_i$.
+    For any $\delta > 1$, we construct integer sequence $\{K_n = \lfloor \delta^n \rfloor\}$, which exhibits several nice properties we will find useful:\@ (a) $1 \le K_n \le \delta^n < K_n + 1 \le 2 K_n$; (b) $K_n^{-2} \le 4 \delta^{-2n}$; (c) $\sum_{n=1}^\infty K_n^{-2} \indicatorfunc_{K_n \ge i} \le 4 \sum_{n=1}^\infty \delta^{-2n} \indicatorfunc_{\delta^n \ge i} \le \frac{4}{i^2 (1 - \delta^{-2})} \le c_0 i^{-2}$ for some $c_0 > 0$; (d) $\sum_{i=k+1}^\infty i^{-2} < \int_k^\infty x^{-2}\,\mathrm{d}x = 1/k$; (e) $K_{n+1}/K_n \rightarrow \delta$ as $n \rightarrow \infty$.
+    Note that if we were to find the proof of the strong law ourselves, we would do the opposite---we first find that we need these inequalities to bound things, then we realize the subscript $K_n$ must grow fast enough, and finally find that something like $\{\lfloor \delta^n \rfloor\}$ fulfill the requirements.
+
+    Now we want to show $\sum_{n=1}^\infty P(|T_{K_n} - \mathbb{E}T_{K_n}| > t K_n)$ is finite for any $t > 0$ by upper bounding it using Chebyshev's.
+    By this we mean to show that $|T_{K_n} - \mathbb{E}T_{K_n}|/K_n$ converges fast enough such that almost sure convergence holds (Proposition~\ref{thm:fast-enough-convergence-in-prob-is-convergence-as}).
+    In showing this, we use $c_j$ ($j=1,...$) to denote the infinite sums whose finite limit value we do not care about.
+    We use $\operatorname{Var}(\cdot)$ to denote the variance of a random variable.
+
+    \begin{equation*}
+        \begin{aligned}
+            &\quad\,\sum_{n=1}^\infty P(|T_{K_n} - \mathbb{E}T_{K_n}| > t K_n)\\
+            &\le c_1 \sum_{n=1}^\infty K_n^{-2} \operatorname{Var}(T_{K_n}) &\text{\scriptsize{Chebyshev's}}\\
+            &= c_1 \sum_{n=1}^\infty K_n^{-2} \sum_{i=1}^{K_n} \operatorname{Var}(Y_i) &\text{\scriptsize{$Y_i$'s are uncorrelated}}\\
+            &= c_1 \sum_{i=1}^\infty \operatorname{Var}(Y_i) \sum_{n=1}^\infty K_n^{-2} \indicatorfunc_{K_n \ge i} &\text{\scriptsize{swap the order of summations}}\\
+            &\le c_2 \sum_{i=1}^\infty i^{-2} \operatorname{Var}(Y_i) &\text{\scriptsize{$\{K_n\}$ property (c)}}\\
+            &\le c_2 \sum_{i=1}^\infty i^{-2} \mathbb{E}[Y_i^2]\\
+            &= c_2 \sum_{i=1}^\infty i^{-2} \int_0^i x^2\,\mathrm{d} P_X(x) &\text{\scriptsize{$\int X_i^2 \indicatorfunc_{X_i \le i}\,\mathrm{d}P = \int_0^i x^2\,\mathrm{d}(P \circ X^{-1})$}}\\
+            &= c_2 \sum_{i=1}^\infty i^{-2} \sum_{k=0}^{i-1} \int_k^{k+1} x^2 \,\mathrm{d}P_X\\
+            &\le c_3 \sum_{k=0}^\infty \frac{1}{k+1} \int_k^{k+1} x^2\,\mathrm{d}P_X &\text{\scriptsize{swap the order of summations}}\\
+            &\le c_3 \sum_{k=0}^\infty \int_k^{k+1} x\,\mathrm{d}P_X &\text{\scriptsize{$\frac{x}{k+1}\cdot x \le x$ as $x \le k+1$}}\\
+            &= c_3 \mathbb{E}X_i < \infty &\text{\scriptsize{by assumption}}
+        \end{aligned}
+    \end{equation*}
+    
+    \noindent
+    So by Proposition~\ref{thm:fast-enough-convergence-in-prob-is-convergence-as}, $K_n^{-1} |T_{K_n} - \mathbb{E}T_{K_n}| \overset{\mathrm{a.s.}}{\rightarrow} 0$.
+    Since $Y_n \uparrow X_i$ where what $i$ is does not matter, $\mathbb{E}Y_n \uparrow \mathbb{E}X_i$.
+    Then by property of real sequence, $K_n^{-1} \mathbb{E}T_{K_n} \uparrow \mathbb{E}X_i$ as well.
+    Hence, $K_n^{-1} T_{K_n} \overset{\mathrm{a.s.}}{\rightarrow} \mathbb{E}X_i$.
+
+    Now we try to get back to $S_{K_n}$.
+    By definition of $Y_i$, $\{\omega: X_i(\omega) \ne Y_i(\omega)\} = \{\omega: X_i(\omega) > i\}$.
+    Thus, $\sum_{i=1}^\infty P(X_i \ne Y_i) = \sum_{i=1}^\infty P(X_i > i)$, which by Proposition~\ref{thm:strong-lln-utils-1} is finite since $X_i \ge 0$ has finite first moment.
+    Again applying Borel-Cantelli's first lemma leads us to $P(\limsup_i \{X_i \ne Y_i\}) = 0$, or that $X_i = Y_i$ \emph{eventually} with probability 1, i.e.\@ $X_i \overset{\mathrm{a.s.}}{\rightarrow} Y_i$.
+    Let ``eventually'' means $\forall i > m(\omega)$ (i.e.\@ potentially different finite $m$ for different $\omega$), $X_i(\omega) = Y_i(\omega)$.
+    Obviously, as $n \rightarrow \infty$, $K_n^{-1}S_{m(\omega)}$ and $K_n^{-1}T_{m(\omega)}$ both go to zero, as $K_n$ keeps increasing but $m(\omega)$ is fixed.
+    Thus, the first $m(\omega)$ terms in $S_{K_n}$ and $T_{K_n}$ where $X_i$ and $Y_i$ do not coincide becomes negligible as $n \rightarrow \infty$.
+    Therefore, $K_n^{-1}S_{K_n} \overset{\mathrm{a.s.}}{\rightarrow} \mathbb{E}X_i$.
+
+    We're left only to show almost sure convergence for the full sequence $n^{-1}S_n$.
+    By $\{K_n\}$ property (e), $\exists n$ large enough such that $1 \le \frac{K_{n+1}}{K_n} < \delta^2$ since $1 < \delta < \delta^2$.
+For $K_n < i < K_{n+1}$, we have \questionulmar{$\frac{S_{K_n}}{K_n} \le \delta^2 \frac{S_i}{i} \le \delta^4 \frac{S_{K_{n+1}}}{K_{n+1}}$}{Why is this?}.
+    Taking $n \rightarrow \infty$ (and thus so does $i$), noting that $K_n^{-1}S_{K_n} \overset{\mathrm{a.s.}}{\rightarrow} \mathbb{E}X_i$ and dividing by $\delta^2$ on both sides, we have:
+
+    \begin{equation*}
+        \delta^{-2} \mathbb{E}X_i \le \liminf_{i \rightarrow \infty} \frac{S_i}{i} \le \limsup_{i \rightarrow \infty} \frac{S_i}{i} \le \delta^2 \mathbb{E}X_i
+    \end{equation*}
+    
+    \noindent
+    Finally, by taking $\delta \rightarrow 1$, we squeeze the limsup and liminf together and conclude almost sure convergence of $S_i/i$ to $\mathbb{E}X_i$.
+\end{proof}
+
+\begin{proposition}\label{thm:fast-enough-convergence-in-prob-is-convergence-as}
+    If $X_i \overset{\mathrm{P}}{\rightarrow} X$ fast enough such that $\sum_{i=1}^\infty P(d(X_i, X) > \epsilon) < \infty$ for any $\epsilon > 0$, then $X_i \overset{\mathrm{a.s.}}{\rightarrow} X$.
+\end{proposition}
+\begin{proof}
+    By Borel-Cantelli's first lemma, we have $P(\limsup_i \{d(X_i, X) > \epsilon\}) = 0$ for any $\epsilon > 0$.
+    By De Morgan, it means $X_i \rightarrow X$ \emph{eventually} with probability 1, which is exactly almost sure convergence.
+\end{proof}
+
+Note that the strong law of large numbers does apply to distribution with infinite variance like $t$-distribution with degree of freedom of 2.
+As an example where the strong law of large numbers fail, consider Cauchy distribution with no defined moment (so its first moment is undefined), and thus it's empirical mean never converges to any finite value no matter how many samples are collected.

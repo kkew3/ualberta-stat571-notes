@@ -1,0 +1,378 @@
+%!TEX root = notes.tex
+\section{\texorpdfstring{$L^p$ spaces \& Inequalities}{Lp spaces \& Inequalities}}
+\begin{definition}[$L^p$ space]
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space, and $f: \Omega \rightarrow [-\infty,\infty]$ be measurable.
+    Then we say that $f \in L^p(\Omega, \mathcal F, \mu)$ for $1 \le p < \infty$ if $\int |f|^p\,\mathrm d\mu < \infty$;
+    and $f \in L^\infty(\Omega, \mathcal F, \mu)$ if $\inf\{t \in [-\infty,\infty]: |f| \le t\ \mu\text{-a.e.}\} < \infty$.
+    Here, the last inf reads: ``the smallest $t$ such that $|f| \le t$ $\mu$-almost-everywhere is less than $\infty$.''
+\end{definition}
+
+$L^p$ spaces are spaces of measurable functions satisfying some integrability condition.
+They are also normed spaces:
+
+\begin{align}
+    \|f\|_p &= \left[\int |f|^p\,\mathrm d\mu\right]^{1/p}\quad (1 \le p < \infty)\,;\label{eq:lp-norm}\\
+    \|f\|_\infty &= \inf\{t \in [-\infty, \infty]: |f| \le t\ \mu\text{-a.e.}\}\,.\label{eq:lp-inf-norm}
+\end{align}
+
+\noindent
+Recall that the infimum in Equation~\eqref{eq:lp-inf-norm} is equivalent to $\inf\{t \in [-\infty,\infty]: \mu(\{|f| > t\}) = 0\}$, to put ``$\mu$-a.e.'' explicit.
+Equation~\eqref{eq:lp-inf-norm} is sometimes written as:
+
+\begin{equation*}
+    \|f\|_\infty = \esssup\{|f|\}\,,
+\end{equation*}
+
+\noindent
+where $\esssup\{\cdot\}$ reads ``essential supremum'', which is the supremum up to a set of measure zero.
+See Figure~\ref{fig:essential-supremum-illustrate} for an illustration.
+In the later part of this lecture, we will prove that Equation~\eqref{eq:lp-norm} and~\eqref{eq:lp-inf-norm} are indeed norms (zero, non-negativity, triangular inequality), by Minkowski’s inequality.
+
+\begin{figure}
+    \centering
+    \begin{tikzpicture}[scale=1]
+        % axes (no arrows, no labels)
+        \draw[black] (-0.5,0) -- (3.5,0);
+        \draw[black] (0,-0.5) -- (0,3.5);
+
+        % parabola y = 2 - 0.5*(x-1)^2
+        \draw[blue,smooth,domain=-0.5:3.5,samples=200]
+            plot(\x,{2 - 0.5*(\x - 1)^2});
+        % the parabola label
+        \node[blue] at (3.6,-0.75) {$f$};
+
+        % remove the point at (2,1.5) → hole
+        \fill[white] (2,1.5) circle (2pt);
+        \draw (2,1.5) circle (2pt);
+
+        % single filled point at (2,3.5)
+        \fill[blue] (2,3) circle (2pt);
+
+        % the ess sup
+        \draw[red,dashed] (-0.5,2) -- (1.5,2);
+        \node[red,left,anchor=east] at (-0.5,2) {$\esssup f$};
+
+        % the sup
+        \draw[red,dashed] (-0.5,3) -- (2.5,3);
+        \node[red,left,anchor=east] at (-0.5,3) {$\sup f$};
+    \end{tikzpicture}
+    \caption{The supremum of the parabola-like function is reached at the singleton point, whereas the essential supremum (assuming Lebesgue measure such that single point has measure zero) is reached at the maximum of the parabola.}
+    \label{fig:essential-supremum-illustrate}
+\end{figure}
+
+Note that if $0 < p < 1$, we won't get a proper norm, as the ball one would get from the norm will not be convex.
+
+\begin{definition}[Conjugate pairs]
+    For $p,q \in (1, \infty)$, we say $p,q$ are conjugate pairs if $p^{-1} + q^{-1} = 1$.
+\end{definition}
+
+A priori it doesn't make sense why we define this way.
+However, it's gonna be important to relate $L^p$ space with $L^q$ space if $p$ and $q$ are conjugate pairs.
+By convention, 1 and $\infty$ are conjugate pairs.
+
+In what follows, $(\Omega, \mathcal F, \mu)$ will be a measure space, and $f$ and $g$ will be measurable functions.
+
+\subsection{Markov/Chebyshev/Chernoff and Jensen's inequality}
+
+\begin{theorem}[Markov's inequality]\label{thm:markov-ineq}
+    Let $f$ be a non-negative measurable function, and $t > 0$.
+    Then given $\{f > t\} \coloneqq \{\omega \in \Omega: f(\omega) > t\}$,\footnote{As $f$ is measurable, $\{f > t\} \in \mathcal F$.}
+
+    \begin{equation}\label{eq:markov-inequality}
+        \mu(\{f > t\}) \le \frac{1}{t} \int f\,\mathrm d\mu\,.
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    Notice that $t \indicatorfunc_{\{f > t\}} \le f$ (see Figure~\ref{fig:markov-ineq-proof} for illustration), then by monotonicity of integral, $t \mu(\{f > t\}) = t \int \indicatorfunc_{\{f > t\}}\,\mathrm d\mu \le \int f \,\mathrm d\mu$.
+    Thus $\mu(\{f > t\}) \le t^{-1}\int f\,\mathrm d\mu$.
+\end{proof}
+
+\begin{figure}
+    \centering
+    \begin{tikzpicture}[x=1cm,y=10cm,
+      declare function={
+        gauss(\x)=exp(-(\x-3)^2/(8))/(2*sqrt(2*pi)); % N(2,2^2)
+        t=0.09973557;
+        a1=3-2*sqrt(-2*ln(t*2*sqrt(2*pi)));
+        a2=3+2*sqrt(-2*ln(t*2*sqrt(2*pi)));
+      }]
+
+    % Axes through (0,0) with no ticks or arrowheads
+    \draw[black] (-1,0) -- (6,0);   % x-axis
+    \draw[black] (0,-0.1) -- (0,0.35); % y-axis
+
+    % Gaussian curve
+    \draw[blue,line width=1.2pt,domain=-1:6,samples=100,smooth] plot (\x,{gauss(\x)});
+    \node[above] at (3, 0.19947114) {$f$};
+
+    % Horizontal dashed line
+    \draw[dashed] (-1,t) -- (6,t);
+
+    % Label t on y-axis
+    \node[left,yshift=1em] at (0,t) {$t$};
+
+    % Green shaded region [a1,a2] between y=0 and y=t
+    \fill[green!70!black,opacity=0.3] (a1,0) rectangle (a2,t);
+
+    % Horizontal brace under [a1,a2]
+    \draw[decorate,decoration={brace,amplitude=6pt,mirror}]
+        (a1,0) -- (a2,0) node[midway,below=6pt] {$\mu(\{f>t\})$};
+    \end{tikzpicture}
+    \caption{Intuitive illustration of the inequality $t \indicatorfunc_{\{f>t\}} \le f$.}
+    \label{fig:markov-ineq-proof}
+\end{figure}
+
+
+\noindent
+How Markov's inequality can be useful:
+
+\begin{example}[Chebyshev's inequality]
+    For measurable function $f$ and $m \in \mathbb R$,
+
+    \begin{equation*}
+        \mu(\{|f - m| > t\}) \le t^{-2} \int (f - m)^2\,\mathrm d\mu\,,
+    \end{equation*}
+    
+    \noindent
+    which means that for random variable $X$,
+
+    \begin{equation*}
+        p(|X - \mathbb E X| > t) \le \frac{\operatorname{Var}(X)}{t^2}\,.
+    \end{equation*}
+    
+    \noindent
+    That is, the tail probability of any random variable of finite variance decays quadratically as we move away from the mean.
+\end{example}
+
+\begin{example}[Chernoff's inequality]
+    For measurable function $f$ and $\eta \in \mathbb R$,
+
+    \begin{equation*}
+        \mu(\{f > t\}) \le \mathrm{e}^{-\eta t} \int \mathrm{e}^{\eta f}\,\mathrm d\mu\,,
+    \end{equation*}
+    
+    \noindent
+    where $\int \mathrm{e}^{\eta f}\,\mathrm d\mu$ is called the moment generating function.
+\end{example}
+
+We won't be using Chernoff's inequality in this course, but will use Chebyshev's inequality a lot.
+
+\begin{definition}[Convex function on $\mathbb R$]
+    Let $I \subseteq \mathbb R$ be an interval.
+    A function $\phi: I \rightarrow \mathbb R$ is convex if $\forall  t \in [0,1]$, and all $x,y \in I$,
+
+    \begin{equation*}
+        \phi(t x + (1-t) y) \le t \phi(x) + (1-t) \phi(y)\,.
+    \end{equation*}
+\end{definition}
+
+\begin{theorem}[Jensen's inequality]
+    Let $(\Omega, \mathcal F, p)$ be a probability space, and $X$ an integrable random variable, i.e.\@ $X \in L^1(\Omega, \mathcal F, p)$, such that $X: \Omega \rightarrow I \subseteq \mathbb R$.
+    Then, for any convex $\phi: I \rightarrow \mathbb R$, we have:\footnote{The professor integrates w.r.t.\@ $\mu$, but I believe it's a typo.}
+
+    \begin{equation*}
+        \phi\left(\int X\,\mathrm d p\right) \le \int \phi(X)\,\mathrm d p\,,
+    \end{equation*}
+    
+    \noindent
+    i.e.\@ $\phi(\mathbb E X) \le \mathbb E[\phi(X)]$.
+\end{theorem}
+\begin{proof}
+    First, for some $c \in I$, if $X = c$ $p$-a.e., then $\phi(\int X \,\mathrm d p) = \phi(\int c\,\mathrm d p) = \phi(c p(\Omega)) = \phi(c)$, and $\int \phi(X)\,\mathrm d p = \int \phi(c)\,\mathrm d p = \phi(c) p(\Omega) = \phi(c)$.
+    Why we consider this case separately?
+    Because if $X = c$ a.e., then the domain of $\phi$ will contain only one point $\{c\}$ (plus some set of measure zero), and we will have no room to apply the definition of convexity.
+
+    Second, let $m \coloneqq \mathbb E X$.
+    Since $p$ is a probability measure, $m$ is in the interior of $I$, i.e.\@ $\exists \epsilon > 0$, $(m-\epsilon, m+\epsilon) \in I$.\footnote{This can be shown from simple functions, then non-negative measurable functions, then absolutely integrable measurable functions.}
+    Then, we can choose $a,b \in \mathbb R$ such that $\phi(x) \ge ax + b$ for all $x \in I$ with equality at $x = m$ \citep{boyd2004convex}\footnote{See Section 2.5, ``supporting hyperplane of convex set'' and Section 3.1.7 ``epigraph''.}.
+    Hence, $\phi(X) \ge aX + b$.
+    By linearity of integral (the third equality),
+
+    \begin{equation*}
+        \phi(\mathbb E X) = \phi(m) = a m + b = \mathbb E[a X + b] \le \mathbb E[\phi(X)]\,.
+    \end{equation*}
+    
+    Lastly, we check that $\mathbb E[\phi(X)]$ is well-defined.
+    This step is necessary because $\phi$ could be positive or negative or both, and so $\mathbb E[\phi(X)] = \mathbb E[\phi^+(X)] - \mathbb E[\phi^-(X)]$ where $\phi^+$ is non-negative convex and $\phi^-$ is non-negative concave; we must be sure it's not $\infty - \infty$.
+    Let $A = \{x \in I: \phi(x) < 0\}$.
+    It follows that $\forall x \in A$, $-\phi^-(x) \ge ax + b$, as above, and $\phi^-(x) \le |ax+b| \le |a||x| + |b|$.
+    On the other hand, for $x \in I \setminus A$, $\phi^-(x) = 0 \le |a||x|+|b|$.
+    Thus, for any $x \in I$, $\phi^-(x) \le |a||x|+|b|$, and hence, $\mathbb E[\phi^-(X)] \le |a| \mathbb E[|X|] + |b| < \infty$, as $X \in L^1(\Omega, \mathcal F, p)$.
+    Therefore, \questionulmar{$\mathbb E[\phi(X)] < \infty$}{Why? As we don't know if $\mathbb E[\phi^+(X)]$ is finite or not. My guess is that $\mathbb E[\phi(X)]$ \emph{can be} infinity, which doesn't break the inequality anyway.}.
+\end{proof}
+
+\subsection{H\"{o}lder and Minkowski's inequality}
+\begin{theorem}[H\"{o}lder's inequality]
+    Let $p, q \in [1, \infty]$ conjugate pairs.
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+    Let $f, g$ be measurable.
+    Then, (assuming $\|f g\|_1 < \infty$,) $\|f g\|_1 \le \|f\|_p \|g\|_q$.\footnote{The r.h.s.\@ may be infinity, but it doesn't break the inequality.}
+\end{theorem}
+\begin{proof}
+    First, if either $\|f\|_p$ or $\|g\|_q$ is infinity, then the inequality trivially holds.
+    If either $\|f\|_p$ or $\|g\|_q$ is zero, then either $|f|$ or $|g|$ will be zero a.e., which means we will get $0 \le 0$ that also trivially holds.
+
+    Second, if $p = 1$ and $q = \infty$ (or vice versa), then $|f| |g| \le |f| \esssup{|g|}$ $\mu$-a.e.
+    Integrating both sides yield $\|f g\|_1 \le \|f\|_1 \|g\|_\infty$.
+
+    Third, let $0 < \|f\|_p < \infty$, and let $1 < p,q < \infty$.
+    Before we continue, note that $\nu(A) \coloneqq \int \indicatorfunc_A |f|^p \,\mathrm d\mu$ for $A \in \mathcal F$ is a measure defined on $(\Omega, \mathcal F)$; we may easily tick the checklist to ensure that.
+    Then,
+
+    \begin{equation*}
+        \|f g\|_1 = \int |g| |f| \,\mathrm d\mu = \int \frac{|g|}{|f|^{p-1}} \indicatorfunc_{\{|f|>0\}} |f|^p \,\mathrm d\mu\,.
+    \end{equation*}
+    
+    \noindent
+    The indicator $\indicatorfunc_{\{|f|>0\}}$ is used to avoid divide-by-zero error.
+    Notice that it does not affect the value of $\|f g\|_1$.
+    Outline: (1) take the r.h.s.\@ to the power of $q$, then to the power of $1/q$; (2) swap the convex function $\phi(x) = x^p$ with the integral using Jensen's inequality.
+    To achieve step (2), we need a probability measure.
+    Since $\int |f|^p/\|f\|_p^p\,\mathrm d\mu = 1$, thus a probability measure, we have:
+
+    \begin{equation*}
+        \begin{aligned}
+            \int \frac{|g|}{|f|^{p-1}} \indicatorfunc_{\{|f|>0\}} |f|^p \,\mathrm d\mu
+            &= \|f\|_p^p \int \frac{|g|}{|f|^{p-1}} \indicatorfunc_{\{|f|>0\}} \frac{|f|^p}{\|f\|_p^p} \,\mathrm d\mu\\
+            &\le \|f\|_p^p \left(\int \frac{|g|^q}{|f|^{q(p-1)}} \indicatorfunc_{\{|f|>0\}} \frac{|f|^p}{\|f\|_p^p}\right)^{1/q}\,\mathrm d\mu\\
+            &\mathrel{\overset{\ast}{=}} \|f\|_p^p \|f\|_p^{-p/q} \left(\int |g|^q \indicatorfunc_{\{|f|>0\}}\,\mathrm d\mu\right)^{1/q}\\
+            &\le \|f\|_p^p \|f\|_p^{-p/q} \left(\int |g|^q \,\mathrm d\mu\right)^{1/q}\\
+            &\mathrel{\overset{\ast}{=}} \|f\|_p \|g\|_q
+        \end{aligned}
+    \end{equation*}
+    
+    \noindent
+    where the equalities with asterisk ($\ast$) hold because $p^{-1} + q^{-1} = 1$.
+\end{proof}
+
+\begin{corollary}[Cauchy-Schwarz inequality]
+    For measurable $f$ and $g$, $\|f g\|_1 \le \|f\|_2 \|g\|_2$.
+    This is a special case of H\"{o}lder's inequality when $p=q=2$.
+\end{corollary}
+
+We need Minkowski's inequality to show that $L^p$ norm is a norm.
+
+\begin{theorem}[Minkowski's inequality]
+    Let $p \in [1,\infty]$.
+    Let $f,g$ be measurable.
+    Then, (1) if $f,g \in L^p(\Omega, \mathcal F, \mu)$, then $f + g \in L^p(\Omega, \mathcal F, \mu)$, and (2) $\|f + g\|_p \le \|f\|_p + \|g\|_p$---subadditivity of $\|\cdot\|_p$.
+\end{theorem}
+\begin{proof}
+    First, the trivial cases.
+    If $\|f+g\|_p=0$, then we are done, as the r.h.s.\@ is non-negative.
+    If $p=1$, then by $|f+g| \le |f| + |g|$ pointwisely, we have the desired inequality by integrating both sides.
+
+    Otherwise (i.e.\@ $\|f+g\|_p > 0$ and $p > 1$), $|f+g|^p = 2^p |\frac{f+g}{2}|^p$.
+    By convexity of $|\cdot|^p$ and Jensen's inequality, $|\frac{f+g}{2}|^p \le \frac{|f|^p+|g|^p}{2}$.\footnote{Think of $\frac{f+g}{2}$ pointwisely as $\int (f \indicatorfunc_A + g \indicatorfunc_{A^\complement})\,\mathrm d \nu$ where $\nu(A)=1/2$ and $\nu(\Omega)=1$.}
+    Then, $|f+g|^p \le 2^{p-1}(|f|^p + |g|^p)$.
+    Integrating both sides gives $\|f+g\|_p \le 2^{p-1}(\|f\|_p + \|g\|_p)$. 
+    Hence, $f+g \in L^p(\Omega, \mathcal F, \mu)$ if $f,g \in L^p(\Omega, \mathcal F, \mu)$.
+
+    Now choose $q$ so that $p,q$ are conjugate pairs.
+    Then,
+
+    \begin{equation*}
+        \||f+g|^{p-1}\|_q
+        = \left(\int |f+g|^{(p-1)q} \,\mathrm d\mu\right)^{\frac{1}{q}}
+        = \left(\int |f+g|^p \,\mathrm d\mu\right)^{\frac{p-1}{p}}
+        = \|f+g\|_p^{p-1}\,.
+    \end{equation*}
+    
+    \noindent
+    We have shown how to change an $L^q$ norm to an $L^p$ norm.
+
+    Back to our derivation,
+
+    \begin{equation*}
+        \begin{aligned}
+            \|f+g\|_p^p
+            &= \int |f+g|^p\,\mathrm d\mu\\
+            &= \int |f+g||f+g|^{p-1}\,\mathrm d\mu\\
+            &\le \int (|f|+|g|)|f+g|^{p-1}\,\mathrm d\mu\\
+            &= \int |f| |f+g|^{p-1}\,\mathrm d\mu + \int |g| |f+g|^{p-1}\,\mathrm d\mu\\
+            &= \|f \cdot |f+g|^{p-1}\|_1 + \|g \cdot |f+g|^{p-1}\|_1\,.
+        \end{aligned}
+    \end{equation*}
+    
+    \noindent
+    By H\"{o}lder's inequality,
+
+    \begin{equation*}
+        \|f \cdot |f+g|^{p-1}\|_1 + \|g \cdot |f+g|^{p-1}\|_1
+        \le \|f\|_p \||f+g|^{p-1}\|_q + \|g\|_p \||f+g|^{p-1}\|_q\,.
+    \end{equation*}
+    
+    \noindent
+    Then using our norm conversion trick above,
+
+    \begin{equation*}
+        \begin{aligned}
+            \|f+g\|_p^p
+            &\le \|f\|_p \||f+g|^{p-1}\|_q + \|g\|_p \||f+g|^{p-1}\|_q\\
+            &= \|f\|_p \|f+g\|_p^{p-1} + \|g\|_p \|f+g\|_p^{p-1}\,.
+        \end{aligned}
+    \end{equation*}
+    
+    \noindent
+    Dividing by $\|f+g\|_p^{p-1}$ (note our assumption that $\|f+g\|_p>0$) on both sides concludes the proof.
+\end{proof}
+
+\subsection{\texorpdfstring{Approximation in $L^p$ space}{Approximation in Lp space}}
+\begin{theorem}[Approximation in $L^p$ space]
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+    Let $\mathcal A$ be a $\pi$-system such that $\sigma(\mathcal A) = \mathcal F$, and $\mu(A) < \infty$ for $\forall A \in \mathcal A$, and $\exists A_i \in \mathcal A$, $A_i \uparrow \Omega$.\footnote{The professor mentions that $\mu(A_i) < \infty$ might effectively make the measure space $\sigma$-finite, but he is not sure about it.}
+    Let $V_0 \coloneqq \{\sum_{i=1}^n a_i \indicatorfunc_{A_i}: a_i \in \mathbb R, A_i \in \mathcal A, n \in \mathbb N\}$, i.e.\@ simple functions on $\pi$-system $\mathcal A$.
+    Then, for $p \in [1, \infty)$, $V_0 \subset L^p$, and $\forall f \in L^p$, $\forall \epsilon > 0$, $\exists v \in V_0$, such that $\|f - v\|_p < \epsilon$---we can approximate any $L^p$ functions in $L^p$ sense by simple functions on a $\pi$-system that generates the $\sigma$-field.
+\end{theorem}
+
+A simple example for the setting in the above theorem:
+$\Omega = \mathbb R$, $\mathcal F = \mathcal B(\mathbb R)$, $\mathcal A$ is the set of all half-open intervals, and $A_i = (-i, i]$.
+
+\begin{proof}
+    For any $A \in \mathcal A$, $\|\indicatorfunc_A\|_p = \mu(A)^{1/p} < \infty$; and thus $\indicatorfunc_{A} \in L^p$.
+    Furthermore, as $L^p$ is linear, and $V_0$ functions are linear combinations of $\indicatorfunc_A$, $V_0 \subset L^p$.
+
+    Next, let $V \coloneqq \{f \in L^p: \forall \epsilon > 0, \exists v \in V_0, \|f-v\|_p < \epsilon\}$.
+    Certainly $V \ne \emptyset$, as $V_0 \subseteq V$.
+    Let $f,g \in V$ be approximated by $v_f, v_g$ respectively.
+    For $c \in \mathbb R$, $\|c f - c v_f\|_p = |c| \|f-v_f\|_p < |c| \epsilon$.
+    By Minkowski's inequality, $\|(f+g) - (v_f+v_g)\| \le \|f-v_f\|_p + \|g-v_g\|_p < 2\epsilon$.
+    Hence, $V$ is a linear space.
+
+    Next, assume $\Omega \in \mathcal A$, i.e.\@ $\mu(\Omega) < \infty$.
+    We will prove something under this assumption and then generalize to the case where $\Omega$ may or may not be in $\mathcal A$.
+    Let $\mathcal L = \{B \subseteq \Omega: \indicatorfunc_B \in V\}$.
+    Immediately, $\mathcal A \subset \mathcal L$.
+    So if $\mathcal L$ is a $\lambda$-system, then by Dynkin's $\pi$-$\lambda$ theorem, $\mathcal F \subseteq \mathcal L$, which means that all measurable indicators can be approximated as above.
+    First, as $\emptyset \in \mathcal A$, $\emptyset \in \mathcal L$.
+    Second, for $A \in \mathcal L$, $\indicatorfunc_{A^\complement} = \indicatorfunc_\Omega - \indicatorfunc_A$.
+    As $\Omega \in \mathcal L$ and $V$ is linear, we know that $\indicatorfunc_{A^\complement} \in V$, and thus $A^\complement \in \mathcal L$.
+    Third, for $\{A_i\}_{i=1}^\infty$ a countable collection of disjoint sets such that $A_i \in \mathcal L$, let $B_j$ be the partial union of the first $j$ sets: $B_j \coloneqq \bigcup_{i=1}^j A_i$.
+    By linearity of $V$, $B_j \in \mathcal L$.
+    Note that we cannot derive ``$A \in \mathcal L$'' here by linearity.
+    Since $B_j \uparrow A$, $\|\indicatorfunc_A - \indicatorfunc_{B_j}\|_p = \mu(A \setminus B_j)^{1/p}$ converges to zero.
+    This means $\indicatorfunc_A$ can be approximated by $\indicatorfunc_{B_j}$ in $L^p$ sense as $j \rightarrow \infty$.
+    But $B_j \in \mathcal L$ means that $\exists v_j \in V_0$ such that $B_j$ can be approximated by $v_j$ in $L^p$ sense.
+    By Minkowski's inequality (sub-additivity of $L^p$ norm), $\indicatorfunc_A$ can also be approximated by $v_j$ in $L^p$ sense.
+    Thus, $A \in \mathcal L$.
+    Therefore, $\mathcal L$ is an $\lambda$-system.
+
+    What follows is that any non-negative simple functions on $\mathcal F$ are also in $V$ by linearity.
+    Then, for any non-negative $f \in L^p$, we construct simple functions $f_n = \min\{n, 2^{-n}\lfloor 2^n f\rfloor\} \in V$ such that $f_n \uparrow f$.\footnote{Recall that in the proof of Theorem~\ref{thm:linear-space-of-measurable-func} we use a similar trick to lower bound measurable functions.}
+    Since $|f - f_n|^p \rightarrow 0$ pointwisely, and $|f - f_n|^p \le |f|^p$ as $0 \le f_n \le f$, by Dominated convergence (Theorem~\ref{thm:dominated-convergence}), $\|f - f_n\|_p \rightarrow 0$.\footnote{The dominating function here is $|f|^p$, and the function the function sequence $|f - f_n|^p$ is converging to is the constant zero.}
+    Applying Minkowski's inequality similarly as above, $f \in V$.
+    For general $L^p$ function $f$, we write $f = f^+ - f^-$.
+    Since $f^+ \in V$ and $f^- \in V$, by linearity we have $f \in V$.
+    Therefore, $V = L^p$.
+
+    Lastly, we handle the general $\Omega$ not necessarily in $\mathcal A$.
+    For $B \in \mathcal A$, let $\mathcal A_B \coloneqq \{A \cap B: A \in \mathcal A\}$, let $\mathcal L_B \coloneqq \{A \in B: \indicatorfunc_A \in V\}$.
+    Notice that $\mathcal A_B$ is a $\pi$-system, $\mathcal A_B \subset \mathcal L_B$, and similar to above, $\mathcal L_B$ is an $\lambda$-system on $B$.
+    By Dynkin's $\pi$-$\lambda$ theorem, $\sigma(\mathcal A_B) \subseteq \mathcal L_B$.
+    Thus, as by assumption $\exists A_i \in \mathcal A$ such that $A_i \uparrow \Omega$, for any $f \in L^p$, we have that $f \indicatorfunc_{A_i} \in V$ (it's easy to show that $f \indicatorfunc_{A_i}$ is an $L^p$ function on $A_i$).
+    Then, similar to above, $|f - f \indicatorfunc_{A_i}|^p \rightarrow 0$ pointwisely and $|f - f \indicatorfunc_{A_i}|^p \le |f|^p$.
+    By dominated convergence, $\|f - f \indicatorfunc_{A_i}\|_p \rightarrow 0$.
+    Applying Minkowski's inequality, $f \in V$.
+    For general $f \in L^p$, the same applies.
+    Therefore, $V = L^p$.
+\end{proof}

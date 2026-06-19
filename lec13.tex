@@ -1,0 +1,367 @@
+%!TEX root = notes.tex
+\section{Ergodic Theorem}
+\begin{definition}[Measure preserving map]
+    Let $(\Omega, \mathcal{F}, \mu)$ be a measure space.
+    A map $T: \Omega \rightarrow \Omega$ is called measure preserving if $\mu(T^{-1}(A)) = \mu(A)$ for all $A \in \mathcal{F}$.
+\end{definition}
+
+\begin{proposition}
+    If $T: \Omega \rightarrow \Omega$ is measure preserving, then $T$ is $(\mathcal{F}/\mathcal{F})$ measurable.
+\end{proposition}
+\begin{proof}
+    This follows directly from the above definition of measure preserving map.
+\end{proof}
+
+\begin{definition}[Invariance of sets]
+    A set $A \in \mathcal{F}$ is $T$-invariant if $T^{-1}(A) = A$.
+\end{definition}
+
+\begin{proposition}
+    The collection of all $T$-invariant sets form a $\sigma$-field $\mathcal{F}_T$;
+    and $\mathcal{F}_T \subseteq \mathcal{F}$.
+\end{proposition}
+\begin{proof}
+    First, $\emptyset \in \mathcal{F}_T$ trivially holds.
+    Second, if $A \in \mathcal{F}$ is contained in $\mathcal{F}_T$, then $T^{-1}(\Omega \setminus A) = \Omega \setminus T^{-1}(A) = \Omega \setminus A$ by Proposition~\ref{thm:set-func-preserve-set-op} and $T$-invariance of $A$; thus $\Omega \setminus A \in \mathcal{F}_T$.
+    Third, by the same argument, the countable union $\bigcup_i A_i \in \mathcal{F}_T$ if $A_i \in \mathcal{F}_T$.
+    Therefore, $\mathcal{F}_T$ is a $\sigma$-field.
+\end{proof}
+
+\begin{definition}[Invariance of measurable functions]
+    A measurable function $f: \Omega \rightarrow \mathbb{X}$ is $T$-invariant if $f = f \circ T$ $\mu$-a.e.
+\end{definition}
+
+\begin{proposition}
+    A measurable $f$ is $T$-invariant if and only if $f$ is $\mathcal{F}_T$-measurable.
+\end{proposition}
+\begin{proof}
+    Since $f$ is measurable, $\forall B \in \mathcal{X}$, $f^{-1}(B) \in \mathcal{F}$; since it's $T$-invariant, $T^{-1}(f^{-1}(B)) = f^{-1}(B)$, or $f^{-1}(B) \in \mathcal{F}_T$, which means $f$ is $\mathcal{F}_T$-measurable.
+\end{proof}
+
+\begin{definition}[Ergodic]
+    A mapping $T$ is ergodic if for any $A \in \mathcal{F}_T$ we have either $\mu(A) = 0$ or $\mu(A^\complement) = 0$.
+\end{definition}
+
+Note that ergodicity as stated above does not imply measure preserving alone.
+
+Let $((0,1], \mathcal{B}, \lambda)$ be Lebesgue measure space.
+Define $T(x) = 1$.
+Since for any $A \in \mathcal{B}$, $T^{-1}(A) = (0,1]$ if $1 \in A$ and $T^{-1}(A) = \emptyset$ if $1 \notin A$, the only $T$-invariant sets are $(0,1]$ and $\emptyset$, which have measure 0 and 1 respectively.
+However, $\lambda(A)$ for arbitrary $A \in \mathcal{B}$ is not necessarily 0 or 1.
+As another example, let $(\{0,1\}, \mathcal{P}(\{0,1\}), P)$ be a probability space,\footnote{Recall that $\mathcal{P}(\cdot)$ denotes the power set (Definition~\ref{def:power-set}).} and let $P(\{0\}) \ne 0.5$.
+Define $T(x) = x + 1 \mod 2$.
+$T$ is obviously ergodic, but $P(\{0\}) \ne P(T^{-1}(\{0\})) = P(\{1\})$.
+
+As a result, for many statements to make sense, from now on when we say a map is ergodic, we assume it's already measure preserving.
+
+\begin{example}
+    For Lebesgue measure space $((0,1], \mathcal{B}, \lambda)$, the shift map $T_a(x) = x + a \mod 1$ is ergodic for any irrational $a \in (0,1]$.
+\end{example}
+\begin{proof}[Proof sketch]
+    The standard proof is quite dense and requires a Lemma and the Fourier series of $L^2$ functions.
+    The Lemma is ``If every measurable indicator functions $\indicatorfunc_A$ on $(0,1]$ satisfying $\indicatorfunc_A \circ T = \indicatorfunc_A$ a.e.\@ is constant a.e., then $T$ is ergodic.''
+    We will need to show that all but the first Fourier coefficient of any $T_a$-invariant $f \in L^2((0,1])$ must be zero, and thus $f$ must be a constant a.e.
+    Then, since any measurable indicator on $(0,1]$ is $L^2$, it follows that $T_a$ is ergodic.
+\end{proof}
+
+Note that for any rational $a = p/q$ ($0 < p \le q$), the shift map $T_a$ is \emph{not} ergodic on $((0,1], \mathcal{B}, \lambda)$, since we may construct $A = \bigcup_{i=1}^q (\frac{i}{q}-\epsilon, \frac{i}{q}+\epsilon]$ and show that $A$ is $T_a$-invariant but $\lambda(A) = 2q\epsilon \in (0,1)$ for any $0 < \epsilon < \frac{1}{2q}$.
+
+\begin{example}
+    For Lebesgue measure space $((0,1], \mathcal{B}, \lambda)$, the Baker's map $T(x) = 2x - \lfloor 2x \rfloor$ is ergodic.
+\end{example}
+\begin{proof}[Proof for measure preserving of Baker's map]
+    First, for half-open interval $(a,b]$, $T^{-1}((a,b]) = (\frac{a}{2},\frac{b}{2}] \cup (\frac{a+1}{2},\frac{b+1}{2}]$; thus $\lambda(T^{-1}((a,b])) = b-a = \lambda((a,b])$.
+    Second, for disjoint union $(a,b] \cup (c,d]$, since $T^{-1}$ preserves set operation, $T^{-1}((a,b] \cup (c,d]) = T^{-1}((a,b]) \cup T^{-1}((c,d]) = (\frac{a}{2},\frac{b}{2}] \cup (\frac{a+1}{2},\frac{b+1}{2}] \cup (\frac{c}{2},\frac{d}{2}] \cup (\frac{c+1}{2},\frac{d+1}{2}]$; and since w.l.o.g.\@ $a \le b \le c \le d \le 1$, the four intervals are disjoint, $\lambda(T^{-1}((a,b] \cup (c,d])) = \lambda((a,b] \cup (c,d])$.
+    Third, the same holds for finite union of disjoint intervals $\bigcup_{i=1}^n I_i$: $\lambda(T^{-1}(\bigcup_{i=1}^n I_i)) = \lambda(\bigcup_{i=1}^n I_i)$.
+    Fourth, the same holds for finite union of intervals, since they can be represented by finite union of disjoint intervals.
+    Fifth, since the collection of all finite union of intervals $\mathcal{A}$ is a $\pi$-system, and $\lambda(T^{-1}(A)) = \lambda(A)$ for any $A \in \mathcal{A}$, by Dynkin's $\pi$-$\lambda$ theorem, they must also agree on the entire $\sigma$-field $\mathcal{B}$.
+
+    The proof for ergodicity appears to be out of scope.
+\end{proof}
+
+\begin{proposition}\label{thm:measure-preserving-map-preserves-integral}
+    If $f$ is integrable and $T$ is measure preserving, then $f \circ T$ is integrable and $\int f\,\mathrm{d}\mu = \int f \circ T \,\mathrm{d}\mu$.
+\end{proposition}
+\begin{proof}
+    By change-of-variable, $\int f \circ T \,\mathrm{d}\mu = \int f \,\mathrm{d}(\mu \circ T^{-1})$.
+    Then by measure preserving of $T$, $\int f \,\mathrm{d}(\mu \circ T^{-1}) = \int f\,\mathrm{d}\mu$ (building from $f$ being measurable indicator by definition of measure preserving, then measurable simple functions, then non-negative functions, then integrable functions).
+\end{proof}
+
+\begin{corollary}
+    Let $(\Omega, \mathcal{F}, P)$ be a probability space.
+    Let $X: \Omega \rightarrow \mathbb{X}$ be a random variable.
+    Let $T: \Omega \rightarrow \Omega$ be measure preserving.
+    Then $X \circ T$ is another random variable whose distribution is the same as that of $X$.
+\end{corollary}
+\begin{proof}
+    We need only to show that for any integrable $g$, $\int g\,\mathrm{d} P_X = \int g\,\mathrm{d} P_{X \circ T}$.
+    Since $g$ is integrable w.r.t.\@ $P_X$, $g(X)$ is integrable w.r.t.\@ $P$.
+    But by the above proposition, $\int (g \circ X) \,\mathrm{d}P = \int (g \circ X) \circ T \,\mathrm{d}P = \int g \circ (X \circ T) \,\mathrm{d}P$.
+    Hence, the conclusion follows.
+\end{proof}
+
+\begin{corollary}\label{thm:measure-preserving-map-preserves-integral-restricted-to-invariant-set}
+    Let $T$ be measure preserving.
+    Let $B \in \mathcal{F}$ be $T$-invariant.
+    Let $f$ be integrable over $B$.
+    Then $f \circ T$ is integrable over $B$, and $\int_B f\,\mathrm{d}\mu = \int_B f \circ T\,\mathrm{d}\mu$.
+\end{corollary}
+\begin{proof}
+    First, for some set $E \in \mathcal{F}$, $\forall A \in \mathcal{F}$, define $\mu_E(A) \coloneqq \mu(E \cap A)$.
+    It follows from montone convergence\footnote{Recall the classic argument where we build from measurable indicators, then simple functions, then measurable non-negative functions, then integrable functions.} that $\int_B f\,\mathrm{d}\mu = \int f\,\mathrm{d}\mu_B$.
+    Then by Proposition~\ref{thm:measure-preserving-map-preserves-integral}, we need only to show that $T$ is $\mu_B$-preserving.
+    Indeed, if $B$ is $T$-invariant, then
+
+    \[
+        \begin{aligned}
+            \mu_B(T^{-1}(A))
+            &= \mu(B \cap T^{-1}(A))\\
+            &= \mu(T^{-1}(B) \cap T^{-1}(A)) &&\text{\scriptsize{$B$ is $T$-invariant}}\\
+            &= \mu(T^{-1}(B \cap A)) &&\text{\scriptsize{Proposition~\ref{thm:set-func-preserve-set-op}}}\\
+            &= \mu(B \cap A) &&\text{\scriptsize{$T$ is $\mu$-preserving}}\\
+            &= \mu_B(A)\,.
+        \end{aligned}
+    \]
+\end{proof}
+
+\begin{proposition}
+    If $T$ is ergodic and $f: \Omega \rightarrow \mathbb{R}$ is $T$-invariant, then $f = c$ $\mu$-a.e.\@ for some constant $c$.
+\end{proposition}
+\begin{proof}
+    Since $f$ is invariant to an ergodic map, for any set $A \in \mathcal{B}(\mathbb{R})$, either $\mu(f^{-1}(A)) = 0$ or $\mu(f^{-1}(\mathbb{R} \setminus A)) = 0$.
+    $\forall c \in \mathbb{R}$, denote $A_c \coloneqq (-\infty, c)$.
+    Since $A_c \in \mathcal{B}$, we either have $f(x) < c$ $\mu$-a.e.\@ or $f(x) \ge c$ $\mu$-a.e.
+    Furthermore, for any $c_1 < c_2$, we have $\{f(x) < c_1\} \subseteq \{f(x) < c_2\}$, or $\mu(\{f(x) < c_1\}) \le \mu(\{f(x) < c_2\})$.
+    Hence, there exists $c_0$ such that $\mu(\{f(x) < c_0\}) = 0$ whereas $\mu(\{f(x) \ge c_0 + \epsilon\}) = 0$ for any $\epsilon > 0$.
+    Taking $\epsilon \rightarrow 0$ yields $f = c_0$ $\mu$-a.e.
+\end{proof}
+
+\subsection{Ergodic Theorems}
+Let $(\Omega, \mathcal{F}, \mu)$ be a measure space.
+Let $T$ be measure preserving.
+Let $f: \Omega \rightarrow \mathbb{R}$ be measurable.
+Let $S_n \triangleq S_n(f) = f + f \circ T + f \circ T^2 + \cdots + f \circ T^{n-1}$, and for mathematical convenience define $S_0 = 0$.
+We may think of $f \circ T$ as transforming $f$ by $T$---given $\omega \in \Omega$, it's first moved by $T$, then mapped by $f$.
+For example, if $T(\omega) = \omega - 1$, then $(f \circ T)(\omega) = f(\omega - 1)$ is exactly $f$ moved one unit to the right by $T$.\footnote{Here we assume $\Omega = \mathbb{R}$ to make ``moving to the right'' a sensible statement.}
+The point is that, if $T$ is ergodic (and measure preserving), then $f$ will be moved all over the place and explore the whole space, in some intuitive sense.
+
+\begin{lemma}[Maximal ergodic lemma]\label{thm:maximal-ergodic}
+    Let $f$ be integrable.
+    Let $S^\ast = \sup_{n \ge 0} S_n(f)$.
+    Then, $\int_{\{S^\ast > 0\}} f\,\mathrm{d}\mu \ge 0$.
+\end{lemma}
+
+First we need to make clear the data types.
+$f$ is measurable;
+$S_n$ is a sum of measurable functions and thus is measurable;
+$S^\ast$ is the supremum of a measurable function and thus is again measurable.
+An interpretation of $\{S^\ast > 0\}$, a shorthand notation for $\{\omega \in \Omega: S^\ast(\omega) > 0\}$, is the set of $\omega$ where we are able to find an $n$ such that $S_n(f) > 0$ as $n \rightarrow \infty$.
+Beware that we need strict inequality above zero here, since $S^\ast \ge 0$ already due to $S_0 = 0$.
+
+Second, we try to unveil the point of the maximal ergodic lemma through a simple example.
+Let $((0,1], \mathcal{B}, \lambda)$ be the Lebesgue measure space over half-open unit interval.
+Let $T$ be the identity map.
+Let $f(x) = -1$ if $x \le 0.9$ else $1$.
+Obviously $\int_{(0,1]} f\,\mathrm{d}\lambda < 0$.
+However, since $S^\ast = \sup_{n \ge 0} n f$, $\{S^\ast > 0\}$ automatically focus on the region where $f > 0$, and thus $\int_{\{S^\ast > 0\}} f\,\mathrm{d}\lambda \ge 0$.
+Maximal ergodic lemma goes one step further, claiming that not only the identity map, \emph{any} measure preserving map $T$ will give us the same result.
+
+Now the proof.
+
+\begin{proof}[Proof of Lemma~\ref{thm:maximal-ergodic}]
+    Let $S_n^\ast = \max_{0 \le m \le n} S_m(f)$ be the finite maximum over the first $n+1$ functions.
+    Let $A_n = \{S_n^\ast > 0\}$ be the finite version of $\{S^\ast > 0\}$.
+    First, for $1 \le m \le n$, write $S_m = f + S_{m-1} \circ T$.
+    Since $\forall 1 \le m \le n$, $S_m \le S_n^\ast$ pointwisely by definition, $S_{m-1} \le S_n^\ast$, and thus $S_m \le f + S_n^\ast \circ T$.
+    Since $\forall 1 \le m \le n$, $S_m \le f + S_n^\ast \circ T$, so is $\max_{1 \le m \le n} S_m$.
+    Hence, $S_n^\ast = \max_{0 \le m \le n} S_m = \max\{0, \max_{1 \le m \le n} S_m\} \le \max\{0, f + S_n^\ast \circ T\}$.
+    In region where $S_n^\ast > 0$, i.e.\@ where $\omega \in A_n$, $S_n^\ast \le f + S_n^\ast \circ T$.
+    Else when $S_n^\ast \le 0$, since $S_n^\ast = \max\{0, \max_{1 \le m \le n} S_m\} \ge 0$, $S_n^\ast = 0$, and so $0 = S_n^\ast \le S_n^\ast \circ T = 0$ trivially holds.
+    Therefore,
+
+    \begin{equation*}
+        \begin{aligned}
+            \int_\Omega S_n^\ast \,\mathrm{d}\mu
+            &\le \int_{A_n} (f + S_n^\ast \circ T)\,\mathrm{d}\mu + \int_{A_n^\complement} (S_n \circ T)^\ast\,\mathrm{d}\mu\\
+            &= \int_\Omega (S_n^\ast \circ T)\,\mathrm{d}\mu + \int_{A_n} f\,\mathrm{d}\mu\\
+        \end{aligned}
+    \end{equation*}
+    
+    \noindent
+    Since $f$ is integrable and $T$ is measure preserving, $f \circ T^n$ is integrable;
+    $S_n$ is a finite sum of $f \circ T^m$, and is also integrable;
+    $S_n^\ast$ is a finite maximum of $S_m$, and is also integrable.
+    By Proposition~\ref{thm:measure-preserving-map-preserves-integral}, $\int_\Omega S_n^\ast\,\mathrm{d}\mu = \int_\Omega (S_n^\ast \circ T)\,\mathrm{d}\mu < \infty$.
+    Thus we are allowed to subtract them from both sides and yield $\int_{A_n} f\,\mathrm{d}\mu \ge 0$.
+
+    Next, write $\int_{A_n} f\,\mathrm{d}\mu = \int f \indicatorfunc_{A_n}\,\mathrm{d}\mu$.
+    Since $A_n \uparrow \{S^\ast > 0\}$, $|f| \indicatorfunc_{A_n} \le |f| \indicatorfunc_{\{S^\ast > 0\}} \le |f| \indicatorfunc_\Omega = |f|$.
+    Since $f$ is integrable, by dominated convergence theorem (Theorem~\ref{thm:dominated-convergence}), $\int_{A_n} f\,\mathrm{d}\mu \rightarrow \int_{\{S^\ast > 0\}} f\,\mathrm{d}\mu$.
+    Since for every finite $n$ we have $\int_{A_n} f\,\mathrm{d}\mu \ge 0$, the limit $\int_{\{S^\ast > 0\}} f\,\mathrm{d}\mu$ must also be non-negative.
+\end{proof}
+
+\begin{corollary}\label{thm:maximal-ergodic-subset}
+    Let $f$ be integrable.
+    Let $S^\ast = \sup_{n \ge 0} S_n(f)$.
+    Let $E \subseteq \{S^\ast > 0\}$ be $T$-invariant.
+    Then $\int_E f\,\mathrm{d}\mu \ge 0$.
+\end{corollary}
+\begin{proof}
+    First, following similar argument as above, we have $S_n^\ast \le f + S_n^\ast \circ T$ on $A_n \cap E$, and $0 = S_n^\ast \le S_n^\ast \circ T$ on $A_n^\complement \cap E$.
+    Then,
+
+    \[
+        \begin{aligned}
+            \int_E S_n^\ast\,\mathrm{d}\mu
+            &\le \int_{A_n \cap E} (f + S_n^\ast \circ T)\,\mathrm{d}\mu + \int_{A_n^\complement \cap E} (S_n^\ast \circ T)\,\mathrm{d}\mu\\
+            &= \int_E (S_n^\ast \circ T)\,\mathrm{d}\mu + \int_{A_n \cap E} f\,\mathrm{d}\mu\\
+            &= \int_E S_n^\ast\,\mathrm{d}\mu + \int_{A_n \cap E} f\,\mathrm{d}\mu &&\text{\scriptsize{Corollary~\ref{thm:measure-preserving-map-preserves-integral-restricted-to-invariant-set}}}
+        \end{aligned}
+    \]
+    
+    \noindent
+    Therefore, $\int_{A_n \cap E} f\,\mathrm{d}\mu \ge 0$.
+    Furthermore, $A_n \cap E \uparrow E$, and thus $\int_E f\,\mathrm{d}\mu \ge 0$.
+\end{proof}
+
+\begin{theorem}[Birkhoff's ergodic theorem]
+    Let $(\Omega, \mathcal{F}, \mu)$ be a $\sigma$-finite measure space.
+    Let $f$ be integrable.
+    Let $T$ be measure preserving.
+    Then there exists an $T$-invariant $\bar{f}$ that is also integrable, such that $\int |\bar{f}|\,\mathrm{d}\mu \le \int |f|\,\mathrm{d}\mu$, and $n^{-1} S_n(f) \rightarrow \bar{f}$ $\mu$-a.e. as $n \rightarrow \infty$.
+\end{theorem}
+
+Birkhoff's ergodic theorem is also known as almost everywhere ergodic theorem.
+In probability theory, $n^{-1}S_n$ is known to converge to $\bar{f}$ almost surly or with probability 1.
+
+\begin{proof}[Proof of Birkhoff's ergodic theorem]
+    We want to show that the limit of $n^{-1} S_n(f)$ exists $\mu$-a.e.
+    Hence, we need only to show that the set on which its $\liminf$ and $\limsup$ differ has measure zero.
+
+    Define $D_{a,b} \triangleq \{\omega \in \Omega: \liminf_n n^{-1} S_n < a < b < \limsup_n n^{-1} S_n\}$, the set on which the $\liminf$ and $\limsup$ are separated by some margin.
+    From Proposition~\ref{thm:birkhoff-limsup-liminf-are-invariant}, the $\liminf$ and the $\limsup$ of $n^{-1} S_n(f)$ are $T$-invariant.
+    It follows that $D_{a,b}$ is also $T$-invariant, since $T^{-1}(D_{a,b}) = \{\omega: \liminf_n n^{-1} S_n(f) \circ T < a < b < \limsup_n n^{-1} S_n(f) \circ T\} = D_{a,b}$.
+
+    Fix any $B \in \mathcal{F}$ with finite measure, define $g \coloneqq f - b \indicatorfunc_B$.
+    Obviously, $g$ is integrable.
+    $\forall \omega \in \Omega$, $S_n(\indicatorfunc_B)(\omega) \le n$, which is because $S_n(\indicatorfunc_B)$ is simply a sum of $n$ indicator functions, and at each point $\omega$, it at best belongs to all the indicator sets, which sums up to $n$.
+    Without loss of generality, $b > 0$, and $S_n(g) \ge S_n(f) - b n$;
+    if $b \le 0$, then $a < 0$, and we would alternatively define $g \coloneqq -f + a \indicatorfunc_B$ such that $S_n(g) \ge -S_n(f) + a n$.
+    Since $\limsup_n n^{-1} S_n > b$ (or $\liminf_n n^{-1} S_n < a$), $\exists n$, such that $S_n(f) - b n > 0$ (or $-S_n(f) + a n > 0$), and equivalently, $S_n(g) > 0$.
+    Thus, $S^\ast(g) = \sup_{n \ge 0} S_n(g) > 0$.
+    And therefore, $D_{a,b} \subseteq \{S^\ast(g) > 0\}$.
+    Since we have shown that $D_{a,b}$ is $T$-invariant and $g$ is integrable, by Corollary~\ref{thm:maximal-ergodic-subset}, $\int_{D_{a,b}} g\,\mathrm{d}\mu = \int_{D_{a,b}} f\,\mathrm{d}\mu - b \mu(B \cap D_{a,b}) \ge 0$.
+
+    Since $\mu$ is $\sigma$-finite, we are able to construct a sequence of $B_n \in \mathcal{F}$ of finite measures such that $B_n \uparrow D_{a,b}$, and that $b \mu(D_{a,b}) \le \int_{D_{a,b}} f\,\mathrm{d}\mu$ at the limit.
+    Since $f$ is integrable, $\mu(D_{a,b})$ must be finite.
+
+    Now define $g \coloneqq -f + a \indicatorfunc_B$ (or $g \coloneqq f - b \indicatorfunc_B$ if $a < 0$) and repeat to get $\int_{D_{a,b}} f\,\mathrm{d}\mu \le a \mu(D_{a,b})$.
+    Hence $b \mu(D_{a,b}) \le \int_{D_{a,b}} f\,\mathrm{d}\mu \le a \mu(D_{a,b})$.
+    But $a < b$.
+    Therefore, $\mu(D_{a,b}) = 0$.
+
+    We will squeeze the margin to get rid of $a,b$.
+    Define $E = \{\omega \in \Omega: \liminf_n n^{-1} S_n(f) < \limsup_n n^{-1} S_n(f)\}$.
+    $E$ is $T$-invariant following the same argument when we shew that $D_{a,b}$ is $T$-invariant.
+    From real analysis we know that $E = \bigcup_{a,b \in \mathbb{Q}} D_{a,b}$.
+    Following similar argument as in Example~\ref{exp:rational-set-measure-zero}, $\mu(E) = 0$.
+
+    Hence, $n^{-1} S_n(f)$ converges in $[-\infty, \infty]$ on $E^\complement$.
+    And we define
+
+    \[
+        \bar{f} \coloneqq
+        \begin{cases}
+            \lim_{n \rightarrow \infty} n^{-1} S_n(f) &(\omega \in E)\,;\\
+            0 &(\text{otherwise})\,.
+        \end{cases}
+    \]
+    
+    So we have shown that $\bar{f}$ is $T$-invariant (since both branches are $T$-invariant), and the $\mu$-a.e.\@ convergence (as how $\bar{f}$ was defined).
+    We are left to show that $\int |\bar{f}|\,\mathrm{d}\mu \le \int |f|\,\mathrm{d}\mu$.
+    First, by Proposition~\ref{thm:measure-preserving-map-preserves-integral}, $\int |f \circ T^n|\,\mathrm{d}\mu = \int |f|\,\mathrm{d}\mu$ (think of $|f|$ as $g \circ f$ where $g = |\cdot|$).
+    Second, by the inequality $|\sum_i a_i| \le \sum_i |a_i|$, we have $\forall n$, $\int |S_n(f)|\,\mathrm{d}\mu \le \sum_{i=0}^{n-1} \int |f \circ T^i|\,\mathrm{d}\mu = n \int |f|\,\mathrm{d}\mu$.
+    Third, \questionulmar{by definition}{How do we get rid of the zero in $w \notin E$ branch? And why the $\liminf$ not inside $|\cdot|$?}, $\int |\bar{f}|\,\mathrm{d}\mu = \int \liminf_n |n^{-1} S_n(f)|\,\mathrm{d}\mu$.
+    Thus,
+
+    \[
+        \begin{aligned}
+            \int |\bar{f}| \,\mathrm{d}\mu
+            &= \int \liminf_{n \rightarrow \infty} |n^{-1} S_n(f)|\,\mathrm{d}\mu &&\text{\scriptsize{Our third definition}}\\
+            &\le \liminf_{n \rightarrow \infty} \int |n^{-1} S_n(f)|\,\mathrm{d}\mu &&\text{\scriptsize{Fatou's Lemma (Theorem~\ref{thm:fatou})}}\\
+            &\le \int |f|\,\mathrm{d}\mu &&\text{\scriptsize{Our second argument}}
+        \end{aligned}
+    \]
+\end{proof}
+
+\begin{proposition}\label{thm:limsup-liminf-eq}
+    For two real sequences $\{a_n\}$ and $\{b_n\}$, if $\lim_{n \rightarrow \infty} |a_n - b_n| = 0$, then their $\limsup$'s are equal and so are their $\liminf$'s.
+\end{proposition}
+\begin{proof}
+    By definition of limit, this means that $\forall \epsilon > 0$, $\exists N$, $\forall n > N$, $|a_n - b_n| < \epsilon$.
+    By simple arithmetic, $b_n - \epsilon < a_n < b_n + \epsilon$.
+    Applying $\limsup$ to both ends, $\limsup_n b_n - \epsilon < \limsup_n a_n < \limsup_n b_n + \epsilon$.
+    Since $\limsup$ always exists (unlike $\lim$), this means that $\limsup_n a_n = \limsup_n b_n$.
+    The same argument leads to $\liminf_n a_n = \liminf_n b_n$.
+\end{proof}
+
+\begin{proposition}\label{thm:birkhoff-limsup-liminf-are-invariant}
+    $\limsup_{n \rightarrow \infty} n^{-1}S_n$ and $\liminf_{n \rightarrow \infty} n^{-1} S_n$ are $T$-invariant.
+\end{proposition}
+\begin{proof}
+    By definition of invariance, we have to show that $\limsup_n n^{-1} S_n(f) = \limsup_n n^{-1} S_n(f) \circ T$ $\mu$-a.e., and similarly for $\liminf$.
+    By Proposition~\ref{thm:limsup-liminf-eq}, we need only to show that $n^{-1} S_n(f) - n^{-1} S_n(f) \circ T \rightarrow 0$.
+    Indeed,
+
+    \[
+        \frac{S_n(f)}{n} - \frac{S_n(f)}{n} \circ T
+        = \frac{S_n(f)}{n} - \frac{n+1}{n} \frac{S_{n+1}(f)}{n+1} + \frac{f}{n} \rightarrow 0
+    \]
+    
+    \noindent
+    since $n^{-1}S_n(f) = (n+1)^{-1} S_{n+1}(f)$ at the limit, $\frac{n+1}{n} \rightarrow 1$, and $f/n \rightarrow 0$.
+\end{proof}
+
+\begin{theorem}[von Neumann's ergodic theorem]
+    Let $(\Omega, \mathcal{F}, \mu)$ be a finite measure space.
+    Let $p \in [1, \infty)$.
+    Then $\forall f \in L^p(\Omega, \mathcal{F}, \mu)$, $\exists \bar{f} \in L^p$, such that $\|n^{-1}S_n(f) - \bar{f}\|_p \rightarrow 0$.
+    Note that von Neumann's ergodic theorem is also known as $L^p$ ergodic theorem.
+\end{theorem}
+\begin{proof}
+    First, note that $\|f \circ T^n\|_p^p = \int |f|^p \circ T^n\,\mathrm{d}\mu = \int |f|^p\,\mathrm{d}\mu = \|f\|_p^p$.
+    By Minkowski, $\|n^{-1}S_n(f)\|_p = n^{-1}\|S_n(f)\|_p \le n^{-1}\sum_{i=0}^{n-1}\|f\ \circ T^i\|_p = \|f\|_p$.
+    For $f \in L^p$ and any $c > 0$, define $g_c \triangleq \operatorname{clip}(f, -c, c) = \min(\max(f, -c), c)$.
+    It turns out that $\forall \epsilon > 0$, we can choose $c$ such that $\|f-g_c\| < \epsilon/3$.
+
+    Second, since $|g_c| \le |f|$ and $f \in L^p$, $|g_c| \in L^p$.
+    Then by Birkhoff's ergodic theorem, $n^{-1}S_n(g_c) \rightarrow \bar{g}_c$ $\mu$-a.e.
+    Note that $|n^{-1}S_n(g_c)| = n^{-1}|S_n(g_c)| \le n^{-1}\sum_{i=0}^{n-1} |g_c \circ T^i| \le c$, and $\int c\,\mathrm{d}\mu = c \mu(\Omega) < \infty$.
+    Hence, by Dominated convergence, $\exists N$, such that $\forall n > N$, $\|n^{-1}S_n(g) - \bar{g}\|_p < \epsilon/3$.
+
+    Third, by Fatou,
+
+    \[
+        \begin{aligned}
+            \|\bar{f} - \bar{g}\|_p^p
+            &= \int \liminf_{n \rightarrow \infty} |n^{-1}S_n(f-g)|^p\,\mathrm{d}\mu\\
+            &\le \liminf_{n \rightarrow \infty} \int |n^{-1}S_n(f-g)|^p \,\mathrm{d}\mu\\
+            &= \liminf_{n \rightarrow \infty} \|n^{-1}S_n(f-g)\|_p^p\\
+            &\le \|f-g\|_p^p < (\epsilon/3)^p
+        \end{aligned}
+    \]
+    
+    \noindent
+    and thus $\|\bar{f}-\bar{g}\|_p < \epsilon/3$.
+
+    Finally, adding up the above, for $n > N$:
+
+    \[
+        \|n^{-1}S_n(f) - \bar{f}\|_p \le \|n^{-1} S_n(f-g)\|_p + \|n^{-1}S_n(g) - \bar{g}\|_p + \|\bar{g} - \bar{f}\|_p < \epsilon
+    \]
+    
+    \noindent
+    concluding the convergence in $L^p$.
+\end{proof}
+
+% TODO 后面实在听不懂了，主要是因为之前 infinite product measure 的部分没懂，而且这部分略过的地方太多。用 ergodic theorems 证明 sLLN 就好像杀鸡用牛刀，并不觉得简单。

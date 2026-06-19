@@ -1,0 +1,100 @@
+\documentclass{article}
+
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bbm}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[inline]{enumitem}
+\usepackage[round]{natbib}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{xcolor}
+% Reset the footnote counter on new pages.
+\usepackage[perpage]{footmisc}
+% Used to draw underline.
+\usepackage{soul}
+% Used to customize hyphenation.
+\usepackage{hyphenat}
+
+\title{Probability and Measure Lecture Notes}
+\author{Kaiwen Wu}
+\date{April 8, 2026}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{corollary}{Corollary}[definition]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{example}[definition]{Example}
+
+\numberwithin{equation}{section}
+
+% Typeset a decorative horizontal break using three centrally aligned asterisks.
+\newcommand{\starbreak}{%
+    \vspace{1em}%
+    \noindent\hfill \textbf{*} \hfill \textbf{*} \hfill \textbf{*} \hfill\mbox{}%
+    \vspace{1em}%
+}
+
+% \complement is too tall, and it sometimes overlap with the subscript of the previous line.
+% Therefore, I replace it with \mathsf{c}.
+\renewcommand{\complement}{\mathsf{c}}
+
+% The indicator function.
+% Note: \mathbbm is provided by package bbm.
+\newcommand{\indicatorfunc}{\mathbbm 1}
+
+% Underline some text that I don't understand, and then typeset an outstanding question in the margin.
+% The underline and the marginpar will be red.
+\newcommand{\questionulmar}[2]{{\setulcolor{red}\ul{#1}}\marginpar{\scriptsize\color{red}#2}}
+
+% Circled numbers.
+\newcommand{\circled}[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=0.5pt,font=\scriptsize] (char) {#1};}}
+
+% Essential supremum.
+\DeclareMathOperator*{\esssup}{ess\,sup}
+
+% Transpose.
+\newcommand{\T}{\top}
+
+\hyphenation{%
+    co-domain
+    co-domains
+}
+
+
+\begin{document}
+\maketitle
+
+\input{preface}
+
+% Chapter 1: Intro to measure theory.
+\input{lec1}
+\input{lec2}
+\input{lec3}
+\input{lec4}
+
+% Chapter 2
+\newpage
+\input{lec5}
+\input{lec6}
+\input{lec7}
+\input{lec8}
+
+% Chapter 3
+\newpage
+\input{lec9}
+\input{lec10}
+\input{lec11}
+\input{lec12}
+\input{lec13}
+
+\newpage
+\bibliographystyle{unsrtnat}
+\bibliography{notes}
+
+\end{document}

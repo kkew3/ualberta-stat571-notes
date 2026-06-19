@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# private references
+/my_*
+
+/dist/*
+!/dist/*.pdf

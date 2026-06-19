@@ -1,0 +1,128 @@
+%!TEX root = notes.tex
+\section{Lebesgue Measure}
+\label{sec:lebesgue-measure}
+Lebesgue measure allows us to extend concepts like the integrals, and allows us to define probability distribution and density functions in $\mathbb R^n$.
+
+Let $\Omega = (0, 1]$ (the thought process is gonna be the same for $\Omega = \mathbb R$).
+We want $\lambda$, a measure of an interval, be $\lambda((a, b]) = b - a$.
+For now, $\lambda$ is a pre-measure on $\mathcal A$, any finite union of half-open intervals.
+Clearly, $\mathcal A$ is a $\pi$-system and a ring.
+
+We refer to the Borel $\sigma$-field by $\mathcal B$, where $\mathcal B(\mathbb R)$ is the $\sigma$-field generated from open sets.
+We can generate $\mathcal B$ from $\mathcal A$, that is, $\mathcal B = \sigma(\mathcal A)$.
+We also have $\mathcal M_\lambda$, the set of all $\lambda$-measurable (pronounced as ``Lebesgue measurable'') sets.
+$\mathcal B \subset \mathcal M_\lambda$; in fact, $\mathcal M_\lambda$ is the completion of $\mathcal B$ with $\mathcal N_\lambda$, the Lebesgue null sets.
+And $\mathcal M_\lambda \subset \mathcal P(\Omega)$, which we will elaborate in Subsection~\ref{sec:not-all-sets-lebesgue-measurable}.
+
+Point of interest:
+Lebesgue measure $\lambda$ is the only measure that does $\lambda((a,b]) = b-a$.
+To prove it:
+(1) $\lambda$ is a pre-measure on a $\pi$-system $\mathcal A$;
+(2) Carath\'eodory's extension theorem says that $\lambda$ is a measure on $\mathcal B$;
+(3) for any measure $\mu$ such that $\mu((a, b]) = b - a$, $\mu$ coincides with $\lambda$ on $\mathcal B$.
+
+\subsection{Not all sets are Lebesgue-measurable}
+\label{sec:not-all-sets-lebesgue-measurable}
+
+We will construct the Vitali set and show that it's not $\lambda$-measurable.
+Let $\Omega = (0, 1]$.
+For $x, y \in \Omega$, define operator $+_1$ as wrapping-back addition:
+$x +_1 y = x + y$ if the sum is no larger than 1, and $x +_1 y = x + y - 1$ otherwise.
+
+Define $\mathcal L$ to contain all $\lambda$-measurable sets $A \subseteq \Omega$ s.t.\@ $\lambda(A) = \lambda(A +_1 x)$ for any $x \in (0, 1]$, where $A +_1 x$ means shifting all elements of $A$ by $x$ to the right (wrapped at 1).
+$\mathcal L$ is a $\lambda$-system, since
+(1) $\emptyset \in \mathcal L$ trivially,
+(2) $\lambda(A^\complement) = 1 - \lambda(A) = 1 - \lambda(A + x) = \lambda((A + x)^\complement) = \lambda(A^\complement + x)$,
+(3) $\lambda(\bigcup_i A_i) = \sum_i \lambda(A_i) = \sum_i \lambda(A_i + x) = \lambda(\bigcup_i (A_i + x)) = \lambda(\bigcup_i A_i + x)$.
+
+Since $\mathcal A$ from above definition follows intuitively that $\mathcal A \subset \mathcal L$, $\mathcal B = \sigma(\mathcal A) \subset \mathcal L$, by Dykin $\pi$-$\lambda$ theorem.
+That is, every Borel subset of $\Omega$ is shift-invariant w.r.t.\@ $\lambda$ being a Lebesgue measure.
+
+Next, we say that $x \sim y$, an equivalent relation, if $x - y \in \mathbb Q$, the rational number set.
+Therefore, we can decompose $\Omega$ into uncountably many disjoint equivalent classes, each containing elements that are pairewisely equivalent in this sense.
+Define $H \subset \Omega$ such that $H$ contains one element from each equivalent class.\footnote{We can do this if we assume the Axiom of Choice.}
+No two points in $H$ are equivalent by construction.
+This implies that for $r_1, r_2 \in \mathbb Q$, then $H +_1 r_1 \ne H +_1 r_2$ unless $r_1 = r_2$.
+Actually, $(H +_1 r_1) \cap (H +_1 r_2) = \emptyset$ if $r_1 \ne r_2$.
+Thus, $\Omega = \bigcup_{r \in \mathbb Q} (H +_1 r)$, a countable disjoint union of sets.
+By countable additivity of $\lambda$, $1 = \lambda(\Omega) = \sum_{r \in \mathbb Q} \lambda(H +_1 r)$.
+Since $\lambda$ is shift-invariant, all $\lambda(H +_1 r)$ will be the same as $\lambda(H)$.
+This leads to a contradiction: if $\lambda(H) = 0$, then $1 = 0$; otherwise, $1 = \infty$.
+Therefore, we conclude that $H$ is not $\lambda$-measurable; and $\mathcal M_\lambda \subset \mathcal P(\Omega)$.
+
+\vspace{1em}
+\noindent
+\textbf{Remark}.
+Lebesgue measure on $\mathbb R$ is characterized by being translation-invariant.
+The same applies for $\mathbb R^n$.
+However, there is no infinite dimensional Lebesgue measure, i.e.\@ no translation invariant measure in infinite dimensional space.
+If you look at functional data or stochastic processes, you don't have Lebesgue measure anymore, which means you don't have probability density functions, and things like likelihood don't exist.
+We will talk about this in future lectures.
+
+\subsection{Product measure briefly in context of Lebesgue measure}\label{sec:product-measure-briefly}
+We construct $\lambda$ on $\mathbb R$ by considering the intervals $(a,b]$.
+For $\mathbb R^p$, we can do the same thing with $p$-dimensional rectangles.
+For example, $(a, b] \times (c, d] \subset \mathbb R^2$.
+To measure this subset, $\lambda^{(2)}((a, b] \times (c, d]) = (b-a) (d-c) = \lambda((a,b]) \lambda((c,d])$, read as ``length times width equals area''.
+Nothing nontrivial is really going on here, but the point is that we can do the thing to more general Lebesgue-measurable sets too.
+
+\begin{proposition}
+    The set of $p$-dimensional rectangles form a $\pi$-system.
+\end{proposition}
+
+\begin{definition}[Product space]
+    Generally, for two measure spaces $(\mathbb X, \mathcal X, \mu)$ and $(\mathbb Y, \mathcal Y, \nu)$, we can define the product space $(\mathbb X \times \mathbb Y, \mathcal X \times \mathcal Y, \pi)$ where $\pi(A \times B) = \mu(A) \nu(B)$ for $A \in \mathcal X$ and $B \in \mathcal Y$.
+\end{definition}
+
+\begin{theorem}
+    For two measurable spaces $(\mathbb X, \mathcal X)$ and $(\mathbb Y, \mathcal Y)$, $\mathcal B(\mathbb X) \times \mathcal B(\mathbb Y) \subseteq \mathcal B(\mathbb X \times \mathbb Y)$.
+\end{theorem}
+\begin{proof}
+    See~\cite{dudley2018real} 4.1.7.
+
+    Although we won't prove this here, these two are ``usually'' equal, e.g. when $\mathbb X = \mathbb Y = \mathbb R$.
+    More precisely, the equality occurs when $(\mathbb X, \mathcal X)$ and $(\mathbb Y, \mathcal Y)$ are \emph{second countable}.
+\end{proof}
+
+\subsection{Independence}
+\begin{definition}[Independence for sets]\label{def:independence-sets}
+    Let $(\Omega, \mathcal F, \mu)$ be a measure space.
+    For a countable collection of sets $\{A_i\}$, $A_i \in \mathcal F$, $i \in \mathcal I$, we say that this collection is independent if for all finite $J \subset \mathcal I$, we have
+
+    \begin{equation*}
+        \mu\left(\bigcap_{j \in J} A_j\right) = \prod_{j \in J} \mu(A_j)\,.
+    \end{equation*}
+\end{definition}
+
+This definition can be interpreted through the independence of events in discrete probability, taking $\mu$ as a probability measure.
+
+\begin{definition}[Independence for $\sigma$-fields]\label{def:independence-sigma-fields}
+    For a countable collection of $\sigma$-fields $\{\mathcal F_i\}$, $\mathcal F_i \in \mathcal F$, $i \in \mathcal I$, we say that the collection is independent if any set of sets $\{A_i \in \mathcal F_i: i \in \mathcal I\}$ is independent, in terms of Definition~\ref{def:independence-sets}.
+\end{definition}
+
+This definition is cumbersome to work with, because we have to check every choice of $A_i$ from every $\mathcal F_i$ and see if the resulting set $\{A_i\}$ is independent.
+Luckily we have a theorem to help.
+
+\begin{theorem}\label{thm:pi-indep-extend-to-sigma-field}
+    Let $\mathcal A_1, \mathcal A_2 \subset \mathcal F$ be $\pi$-systems.
+    If $\mu(A_1 \cap A_2) = \mu(A_1) \mu(A_2)$ for any $A_1 \in \mathcal A_1$ and $A_2 \in \mathcal A_2$, then $\sigma(\mathcal A_1)$ and $\sigma(\mathcal A_2)$ are independent.
+\end{theorem}
+
+This means that if we are able to show that two $\pi$-systems are independent, then the $\sigma$-fields generated by the $\pi$-systems are also independent.
+Note that we have assumed $\sigma$-finite measure in this context.\footnote{This claim is not mentioned in the lecture.}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pi-indep-extend-to-sigma-field}]
+    For any $A_1 \in \mathcal A_1$, let $\nu_1(B) = \mu(A_1 \cap B)$ and $\nu_2(B) = \mu(A_1) \mu(B)$ be two measures defined on $B \in \mathcal F$.
+    By assumption, $\forall A_2 \in \mathcal A_2$, $\nu_1(A_2) = \nu_2(A_2)$.
+    Since $\mathcal A_2$ is a $\pi$-system, by Theorem~\ref{thm:uniqueness-of-extension}, $\nu_1(B) = \nu_2(B)$ for any $B \in \sigma(\mathcal A_2)$.
+    Next, $\forall B_2 \in \sigma(\mathcal A_2)$, let $\nu_1'(B) = \mu(B \cap B_2)$ and $\nu_2'(B) = \mu(B) \cap \mu(B_2)$ be two measures defined on $B \in \mathcal F$.
+    Since we have shown that $\nu_1(B) = \nu_2(B)$ for any $A_1 \in \mathcal A_1$, $\nu_1'(A_1) = \nu_2'(A_1)$ for any $A_1 \in \mathcal A_1$.
+    But $\mathcal A_1$ is a $\pi$-system, then by Theorem~\ref{thm:uniqueness-of-extension}, $\nu_1'(B) = \nu_2'(B)$ for any $B \in \sigma(\mathcal A_1)$.
+    Therefore, we conclude that $\forall B_1 \in \sigma(\mathcal A_1)$, $\forall B_2 \in \sigma(\mathcal A_2)$, $\mu(B_1 \cap B_2) = \mu(B_1) \mu(B_2)$, meaning that $\sigma(\mathcal A_1)$ and $\sigma(\mathcal A_2)$ are independent.
+\end{proof}
+
+\starbreak
+
+Till here we have finished the introduction to measure theory.
+The next topic we'll be doing is integration theory, a next big piece of this course.
+Now that we have the idea of general measure, we want to use it do more general integrals than what Riemann was doing back in the 19th century.

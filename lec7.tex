@@ -1,0 +1,201 @@
+%!TEX root = notes.tex
+\section{Lebesgue-Stieltjes \& Product Measure Intro}
+
+\subsection{Lebesgue-Stieltjes measure}
+The idea is that if we have a measurable function between two measurable spaces, we can use that to define a new measure.
+This allows us to build new measures like probability measures from simple measures like Lebesgue measure.
+
+Let $(\mathbb X, \mathcal X)$ and $(\mathbb Y, \mathcal Y)$ be measurable spaces.
+Let $\psi: \mathbb X \rightarrow \mathbb Y$ be measurable.
+Let $\mu$ be a measure on $\mathcal X$.
+Then we can define $\nu = \mu \circ \psi^{-1}$, a measure on $\mathcal Y$.
+That is, for some $B \in \mathcal Y$, $\nu(B) = \mu(\psi^{-1}(B))$.
+
+\begin{theorem}[Lebesgue-Stieltjes measure]
+    Let $F: \mathbb R \rightarrow \mathbb R$ be non-constant, right-continuous\footnote{See the proof if one is not familiar with the definition of ``right-continuous''.} and non-decreasing.
+    Then, there exists a unique measure that we denote by $\mathrm dF$\footnote{i.e. the Lebesgue-Stieltjes measure} on $\mathbb R$ such that $\forall a, b \in \mathbb R$ with $a < b$,
+
+    \begin{equation*}
+        \mathrm dF((a, b]) = F(b) - F(a)
+    \end{equation*}
+    
+    \noindent
+    Note that a cumulative distribution function (CDF) in probability theory is a concrete example of the general $F$ in this theorem.
+\end{theorem}
+\begin{proof}
+    Notationally, let $F(\pm\infty) \triangleq \lim_{x \rightarrow \pm\infty} F(x)$.
+    Define an open interval $I = (F(-\infty), F(\infty))$---for a CDF this would be $(0, 1)$.
+    Define $g(y) \triangleq \inf\{x \in \mathbb R: y \le F(x)\}$.
+    What is it?
+    For a strictly increasing $F$, this definition would be equivalent to $F^{-1}$.
+    But here $F$ is \emph{not} strictly increasing.
+    So we may think of it as analogus to an inverse of $F$.
+    The point is that we want to define $\mathrm dF$ to be $\lambda \circ g^{-1}$, where $\lambda$ is the Lebesgue measure; and we need to show it makes sense.
+
+    First we assert that for $y \in I$ and $x \in \mathbb R$, $g(y) \le x$ iff $y \le F(x)$.
+    To prove this we fix a $y \in I$ and let $J_y = \{x \in \mathbb R: y \le F(x)\}$.
+    As $F$ is non-decreasing, if $x \in J_y$, then $\forall x' \ge x$, $x' \in J_y$.
+    As $F$ is right-continuous, if $x_n \downarrow x$, then $F(x_n) \downarrow F(x)$; if further $x_n \in J_y$, then $x \in J_y$.\footnote{As $\forall F(x_n) > F(x)$ we have $F(x_n) \ge y$, it must be the case that $F(x) \ge y$. This is similar to what we did in the proof of Theorem~\ref{thm:monotone-convergence-simple-func}.}
+    Since $g(y) = \inf J_y$, the second point shows that $g(y) \in J_y$, and then the first point shows that $\forall x \ge g(y)$, $x \in J_y$.
+    Together, this means $J_y = [g(y), \infty)$, completing the proof of the equivalence.
+
+    Second, we assert that $g$ is \questionulmar{non-decreasing and left-continuous}{How does this claim help the proof?}.
+    For $y' \le y$, by definition of $J_y$, $J_y \subseteq J_{y'}$; then by the form of $J_y$ we concluded above, we know that $g(y') \le g(y)$, so $g$ is non-decreasing.
+    So if $y_n \uparrow y$, then $J_y = \bigcap_{n=1}^\infty J_{y_n}$.
+    Thus, $g(y_n) \uparrow g(y)$, meaning that $g$ is left-continuous.
+
+    Next, $g$ is Borel-measurable.
+    By Corollary~\ref{thm:func-measurable-if-preimage-measurable-on-generating-set}, we need only to show that $g^{-1}((-\infty, x])$ is Borel-measurable, which is indeed true, since $g^{-1}((-\infty, x]) = \{y: g(y) \le x\} = \{y: y \le F(x)\} = (-\infty, F(x)]$.
+
+    Last, define $\mathrm dF = \lambda \circ g^{-1}$.
+    Then, $\mathrm dF((a, b]) = \lambda(\{y: a < g(y) \le b\}) = \lambda((F(a), F(b)]) = F(b) - F(a)$.
+    Now we prove the uniqueness: first, the set of half-open half-closed intervals is a semi-ring, thus a $\pi$-system; then, by Theorem~\ref{thm:uniqueness-of-extension}, all other measure $\mu$ such that $\mu((a, b]) = \mathrm dF((a, b])$ must coincide with $\mathrm dF$.
+\end{proof}
+
+\begin{definition}[Radon measure]
+    Let $(\Omega, \mathcal B, \mu)$ be a measure space, where $\mathcal B$ is the Borel $\sigma$-field.
+    $\mu$ is said to be Radon if $\mu(K) < \infty$ for all compact\footnote{For sets on $\mathbb R$, being compact means they are closed and bounded~\citep{penn2021compact}.} $K \in \mathcal B$.
+\end{definition}
+
+\begin{proposition}
+    $\mathrm dF$ is a Radon measure.
+\end{proposition}
+\begin{proof}
+    First, $\lambda$ is a Radon measure.
+    Then, $\mathrm dF$ is merely a transformation of $\lambda$; and thus it's also a Radon measure.
+\end{proof}
+
+\begin{proposition}
+    Every non-zero Radon measure on $\mathcal B(\mathbb R)$ can be written as $\mathrm dF$ for some $F$.
+\end{proposition}
+\begin{proof}
+    If $\mu$ is Radon on $\mathcal B(\mathbb R)$,\footnote{Why being Radon is important? The professor didn't mention it. I guess if $\mu$ is not bounded for some $K$, then sometimes we will not be able to do subtraction in $\mathrm dF$.} then we define
+
+    \begin{equation*}
+        F(x) =
+        \begin{cases}
+            \mu((0, x])\quad (x \ge 0)\\
+            \mu((x, 0])\quad (x < 0)
+        \end{cases}
+    \end{equation*}
+    
+    \noindent
+    Then $F(b) - F(a) = \mu((a, b])$ for $a < b$.
+    By uniqueness, $\mu = \mathrm dF$.
+\end{proof}
+
+\subsection{Product measure}
+We talked a little about product measure in Section~\ref{sec:product-measure-briefly}.
+We will do it again more formally using the integral.
+Let $\mathcal X$ and $\mathcal Y$ be two $\sigma$-fields.
+Let $\mathcal R$ be the set of \emph{rectangles} $\{A \times B: A \in \mathcal X, B \in \mathcal Y\}$.
+Then we define $\mathcal X \times \mathcal Y \triangleq \sigma(\mathcal R)$.
+
+\begin{theorem}[Existence and uniqueness of product measure]\label{thm:existence-uniqueness-product-measure}
+    Let $(\mathbb X, \mathcal X, \mu)$ and $(\mathbb Y, \mathcal Y, \nu)$ be $\sigma$-finite measure spaces.
+    Let $\pi$ be a set function on $\mathcal R$ such that for $A \in \mathcal X$ and $B \in \mathcal Y$, $\pi(A \times B) = \mu(A) \nu(B)$.
+    Then, $\pi$ extends uniquely to a measure on $(\mathbb X \times \mathbb Y, \mathcal X \times \mathcal Y)$ such that $\forall E \in \mathcal X \times \mathcal Y$,
+
+    \begin{equation}\label{eq:existence-uniqueness-product-measure}
+        \pi(E) = \iint \indicatorfunc_E(x,y)\,\mathrm d\mu(x)\,\mathrm d\nu(y) = \iint \indicatorfunc_E(x,y)\,\mathrm d\nu(y)\,\mathrm d\mu(x)\,.
+    \end{equation}
+\end{theorem}
+
+Remark: Where in the world do these integrals come from?
+Notice that for $E \in \mathcal X$, by Definition~\ref{def:integral-nonnegative-measurable-func}, we have $\int \indicatorfunc_E(x) \,\mathrm d\mu(x) = \sup \sum_i \indicatorfunc[A_i \subseteq E] \mu(A_i) = \mu(E)$.
+Indeed, if we plug $E = A \times B$ back into Equation~\eqref{eq:existence-uniqueness-product-measure}, we would get
+
+\begin{equation*}
+    \begin{aligned}
+        \pi(A \times B)
+        &= \iint \indicatorfunc_{A \times B}(x, y)\,\mathrm d\mu(x) \,\mathrm d\nu(y)\\
+        &= \int \indicatorfunc_A(x)\,\mathrm d\mu(x) \cdot \int \indicatorfunc_B(y)\,\mathrm d\nu(y)\\
+        &= \mu(A) \nu(B)\,.
+    \end{aligned}
+\end{equation*}
+
+Our proof outline for Theorem~\ref{thm:existence-uniqueness-product-measure} will be:
+(1) Do it for finite measures.
+(2) Extend to $\sigma$-finite measures.
+
+\begin{proposition}
+    On $\mathcal R$, set function $\pi$ is countably additive.
+\end{proposition}
+\begin{proof}
+    First, for two disjoint $R_1,R_2 \in \mathcal R$, we know $\indicatorfunc_{R_1 \cup R_2} = \indicatorfunc_{R_1} + \indicatorfunc_{R_2}$.
+    Thus, by linearity of integral, $\pi(R_1 \cup R_2) = \iint \indicatorfunc_{R_1 \cup R_2} \,\mathrm d\mu\,\mathrm d\nu = \iint \indicatorfunc_{R_1}\,\mathrm d\mu\,\mathrm d\nu + \iint \indicatorfunc_{R_2}\,\mathrm d\mu\,\mathrm d\nu = \pi(R_1) + \pi(R_2)$.
+
+    Next, consider a collection of $n$ disjoint rectangles $\{R_i\}_{i=1}^n$, we have $\bigcup_{i=1}^n R_i \uparrow \bigcup_{i=1}^\infty R_i$.
+    By Monotone Convergence Theorem~\ref{thm:monotone-convergence}, $\sum_{i=1}^n \pi(R_i) = \pi(\bigcup_{i=1}^n R_i) \uparrow \pi(\bigcup_{i=1}^\infty R_i)$.
+    Therefore, at the limit, $\pi(\bigcup_{i=1}^\infty R_i) = \sum_{i=1}^\infty \pi(R_i)$.
+\end{proof}
+
+\begin{proposition}
+    $\mathcal R$, a semi-ring, can be extended to a field $\mathcal A$ by including finite unions of rectangles.
+\end{proposition}
+
+To prove uniqueness in Theorem~\ref{thm:existence-uniqueness-product-measure}, we need a theorem similar in style to Dynkin's $\pi$-$\lambda$ theorem.
+So first we introduce a definition.
+
+\begin{definition}[Monotone class]
+    A collection $\mathcal M$ of subsets of $\Omega$ is monotone if:
+    (1) for a countable collection of $\{A_i\}_{i=1}^\infty$ such that $A_i \in \mathcal M$ and $A_i \uparrow A = \bigcup_{i=1}^\infty A_i$, then $A \in \mathcal M$;
+    (2) for a countable collection of $\{A_i\}_{i=1}^\infty$ such that $A_i \in \mathcal M$ and $A_i \downarrow A = \bigcap_{i=1}^\infty A_i$, then $A \in \mathcal M$.
+\end{definition}
+
+\begin{proposition}
+    If a field $\mathcal A$ is also monotone, it's a $\sigma$-field.
+\end{proposition}
+\begin{proof}
+    A field is a $\sigma$-field if it's closed under countable union.
+    For any finite collection of sets $\{B_i\}$ in field $\mathcal A$, define $A_n = \bigcup_{i=1}^n B_i$, then $A_n \in \mathcal A$.
+    But $A_n \uparrow \bigcup_{i=1}^\infty B_i$; if $\mathcal A$ is also monotone, then $\bigcup_{i=1}^\infty B_i \in \mathcal A$, implying closure under countable union.
+\end{proof}
+
+\begin{definition}[Alternative definition of field]
+    $\mathcal A$ is a field, if
+    (1) $\emptyset \in \mathcal A$,
+    (2) if $A \in \mathcal A$, then $A^\complement \in \mathcal A$,
+    (3) if $A, B \in \mathcal A$, then $A \cup B \in \mathcal A$.
+\end{definition}
+
+\begin{theorem}[Monotone class theorem]\label{thm:monotone-class}
+    Let $\mathcal A$ be a field and $\mathcal M$ be a monotone class such that $\mathcal A \subset \mathcal M$, then $\sigma(\mathcal A) \subseteq \mathcal M$.
+\end{theorem}
+
+Remark before our proof: Comparing with Dynkin's $\pi$-$\lambda$ theorem, where the input $\pi$-system is simple and the output $\lambda$-system is complex, the monotone class theorem is in the opposite, where the input field is complex and the output monotone class is simple.
+Thus, these two theorems can be useful in different contexts.
+
+\begin{proof}
+    Define $m(\mathcal A)$ to be the minimal monotone class that contains $\mathcal A$.
+    The goal is to show that $\sigma(A) \subseteq m(\mathcal A)$.
+    We can think of $m(\mathcal A)$ as the intersection of all monotone classes containing $\mathcal A$.
+    The method will be to show that $m(\mathcal A)$ is also a field, and thus a $\sigma$-field.
+    Since $\sigma(A)$ is the smallest $\sigma$-field, it must be contained in $m(\mathcal A)$.
+
+    First, we show $m(\mathcal A)$ is closed under complementation.
+    Let $\mathcal F = \{A \in m(\mathcal A): A^\complement \in m(\mathcal A)\} \subseteq m(\mathcal A)$.
+    $\mathcal A \subset \mathcal F$ as $\mathcal A$ is a field and closed under complementation.
+    For $\{A_i\}_{i=1}^\infty$ such that $A_i \in \mathcal F$ and $A_i \uparrow A = \bigcup_{i=1}^\infty A_i$, then $A_i^\complement \in \mathcal F$ by definition of $\mathcal F$, and $A_i^\complement \downarrow A^\complement$ by De Morgan's law.
+    Since $A_i, A_i^\complement \in \mathcal F \subseteq m(\mathcal A)$, by definition of monotone class $A, A^\complement \in m(\mathcal A)$.
+    Thus, by definition of $\mathcal F$, $A \in \mathcal F$, and so $\mathcal F$ is upward monotone.
+    Furthermore, do the same for $A_i \downarrow A$ to get $\mathcal F$ is downward monotone.
+    Together, $\mathcal F$ is monotone, and by minimality, $\mathcal F = m(\mathcal A)$.
+
+    Next, we show $m(\mathcal A)$ is closed under finite union.
+    Let $\mathcal G_1 = \{A \in m(\mathcal A): A \cup B \in m(\mathcal A), \forall B \in \mathcal A\}$.
+    As with $\mathcal F$, $\mathcal A \subset \mathcal G_1$.
+    For $\{A_i\}_{i=1}^\infty$ such that $A_i \in \mathcal G_1$ and $A_i \uparrow A$, then $A_i \cup B \uparrow A \cup B$.
+    Since $A_i \cup B \in m(\mathcal A)$, by definition of monotone class $A \cup B \in m(\mathcal A)$.
+    Then by definition of $\mathcal G_1$, $A \in \mathcal G_1$, and so $\mathcal G_1$ is upward monotone.
+    Do the same for $A_i \downarrow A$ to get $\mathcal G_1$ is downward monotone.
+    Together, $\mathcal G_1$ is monotone, and by minimality, $\mathcal G_1 = m(\mathcal A)$.
+    Subsequently, let $\mathcal G_2 = \{B \in m(\mathcal A): A \cup B \in m(\mathcal A), \forall A \in m(\mathcal A)\}$.
+    $\mathcal A \subset \mathcal G_2$, from the argument that $\mathcal G_1 = m(\mathcal A)$.
+    Following the exact same argument as before, we know that $\mathcal G_2$ is monotone, and thus $\mathcal G_2 = m(\mathcal A)$.
+
+    Hence, $m(\mathcal A)$ is a field, and hence a $\sigma$-field.
+    Therefore, $\sigma(\mathcal A) \subseteq m(\mathcal A)$.
+\end{proof}
+
+Note how this proof is analogous to the proof of Theorem~\ref{thm:dynkin-pi-lambda}.

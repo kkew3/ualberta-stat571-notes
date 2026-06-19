@@ -1,0 +1,216 @@
+%!TEX root = notes.tex
+\section{\texorpdfstring{Uniqueness and Dynkin's $\pi$-$\lambda$ Theorem}{Uniqueness and Dynkin's Pi-Lambda Theorem}}
+\label{sec:uniqueness}
+
+\begin{quote}
+    \textbf{Question}:
+    Let $\mu_1, \mu_2$ be two measures on $\sigma(\mathcal A)$ such that $\mu_1(A) = \mu_2(A)$ $\forall A \in \mathcal A$.
+    Does $\mu_1(B) = \mu_2(B)$ $\forall B \in \sigma(\mathcal A)$?
+\end{quote}
+
+We want the answer to be true, which is what we're gonna prove in this lecture.
+To proceed, we need two more definitions.\footnote{Not all textbooks use this approach.}
+
+\begin{definition}[$\pi$-system]
+    A collection of sets $\mathcal A$ is a $\pi$-system if $\emptyset \in \mathcal A$, and if $\forall A, B \in \mathcal A$, $A \cap B \in \mathcal A$.
+\end{definition}
+
+\noindent
+\textbf{Remark}.
+$\pi$-system is a natural start for probability.
+Let $A, B$ be two possible events.
+Then it's intuitive to say $A \cap B$ is also likely to occur;
+in other words, $A$ and $B$ is also likely to cooccur.
+
+\begin{proposition}
+    A field is a $\pi$-system.
+\end{proposition}
+\begin{proof}
+    By Definition~\ref{def:field}, field is a ring.
+    By Proposition~\ref{thm:ring-is-semiring}, ring is a semi-ring.
+    By Definition~\ref{def:semi-ring}, semi-ring is a $\pi$-system.
+\end{proof}
+
+We'll use~\cite{Sengupta:2006aa}'s definition for $\lambda$-system below for clarity, and then prove the equivalence with the definition in this lecture.
+
+\begin{definition}[$\lambda$-system]
+    A collection of sets $\mathcal L$ is a $\lambda$-system if:
+    \begin{enumerate*}[label=(\arabic*)]
+        \item $\emptyset \in \mathcal L$;
+        \item if $A \in \mathcal L$, then $A^\complement \in \mathcal L$;
+        \item for a \emph{pairwise disjoint} countable collection $\{A_i\}$ s.t.\@ $A_i \in \mathcal L$, then $\bigcup_{i=1}^\infty A_i \in \mathcal L$.
+    \end{enumerate*}
+\end{definition}
+
+Notice that without the pairwise disjoint constraint, we have a $\sigma$-field.
+
+\begin{proposition}
+    For a $\lambda$-system $\mathcal L$, if $A, B \in \mathcal L$ such that $A \subseteq B$, then $B \setminus A \in \mathcal L$.
+\end{proposition}
+\begin{proof}
+    By definition of set difference and De Morgan's law, $B \setminus A = B \cap A^\complement = (B^\complement \cup A)^\complement$.
+    Since $A \subseteq B$, $B^\complement \cap A = \emptyset$.
+    Thus by definition of $\lambda$-system, $B \setminus A \in \mathcal L$.
+\end{proof}
+
+\begin{proposition}\label{thm:lambda-system-definition2}
+    If for a collection of sets $\mathcal A$ such that:
+    \begin{enumerate*}[label=(\arabic*)]
+        \item $\Omega \in \mathcal A$;
+        \item $\forall A, B \in \mathcal A$ where $A \subseteq B$, $B \setminus A \in \mathcal A$;
+        \item for a \emph{pairwise disjoint} countable collection $\{A_i\}$ s.t.\@ $A_i \in \mathcal A$, then $\bigcup_{i=1}^\infty A_i \in \mathcal L$.
+    \end{enumerate*}
+    Then $\mathcal A$ is a $\lambda$-system.
+\end{proposition}
+\begin{proof}
+    Since $\Omega \subseteq \Omega$, $\emptyset = \Omega \setminus \Omega \in \mathcal A$.
+    Since $\forall A \in \mathcal A$, $A \subseteq \Omega$, $A^\complement = \Omega \setminus A \in \mathcal A$.
+\end{proof}
+
+\begin{theorem}[Uniqueness of extension]\label{thm:uniqueness-of-extension}
+    Let $\mu_1, \mu_2$ be $\sigma$-finite measures on $\sigma(\mathcal A)$ where $\mathcal A$ is a $\pi$-system.
+    If $\forall A \in \mathcal A$, $\mu_1(A)$ and $\mu_2(A)$ agree, then $\mu_1$ and $\mu_2$ agree on $\sigma(\mathcal A)$.\footnote{By ``agree'' we mean that, either $\mu_1(A) = \mu_2(A) < \infty$, or $\mu_1(A) = \infty$ iff $\mu_2(A) = \infty$.}
+\end{theorem}
+
+We will first introduce another theorem, and then use that to prove the uniqueness.
+
+\begin{lemma}
+    If a collection of sets is both a $\pi$-system and a $\lambda$-system, then it's a $\sigma$-field.
+\end{lemma}
+\begin{proof}
+    Denote the collection of sets by $\mathcal A$.
+    We need only to show that $\mathcal A$ is closed under countable union.
+    Let $\{A_i\}$ be a countable collection of $\mathcal A$'s elements.
+    Define $B_1 \coloneqq A_1$ and $B_n \coloneqq A_n \cap (\bigcap_{i=1}^{n-1} A_i^\complement)$.
+    Since $\mathcal A$ is closed under complementation and finite intersection, every $B_i \in \mathcal A$.
+    Since $\{B_i\}$ is pairwise disjoint by construction, $\bigcup_{i=1}^\infty = \bigcup_{i=1}^\infty A_i \in \mathcal A$.
+\end{proof}
+
+\begin{theorem}[Dynkin $\pi$-$\lambda$ theorem]\label{thm:dynkin-pi-lambda}
+    Let $\mathcal A$ be a $\pi$-system, $\mathcal L$ be a $\lambda$-system, and $\mathcal A \subset \mathcal L$.
+    Then $\sigma(\mathcal A) \subset \mathcal L$.
+\end{theorem}
+\begin{proof}
+    Let $\mathcal L_0$ be the smallest $\lambda$-system such that $\mathcal A \subset \mathcal L_0$, implying that $\mathcal L_0 \subseteq \mathcal L$.
+    The goal is to show that $\mathcal L_0$ is also a $\pi$-system, and hence a $\sigma$-field.
+    Since $\sigma(\mathcal A)$ is the smallest $\sigma$-field containing $\mathcal A$, we necessarily have $\sigma(\mathcal A) \subseteq \mathcal L_0 \subseteq \mathcal L$.
+
+    To show $\mathcal L_0$ is a $\pi$-system, we need only to show it's closed under intersection.
+    For this purpose, we introduce $\mathcal L' \subseteq \mathcal L_0$ with a desired property, show that $\mathcal A \subseteq \mathcal L'$ and that $\mathcal L'$ is a $\lambda$-system, and hence $\mathcal L_0$ has that desired property.
+    Let $\mathcal L' = \{B \in \mathcal L_0: \forall A \in \mathcal A, B \cap A \in \mathcal L_0\}$.
+    We know immediately that $\mathcal A \subset \mathcal L'$, because $\forall B \in \mathcal A$, $\forall A \in \mathcal A$, $B \cap A \in \mathcal A \subset \mathcal L_0$ due to the fact that $\mathcal A$ is a $\pi$-system.
+
+    Let's show that $\mathcal L'$ is also a $\lambda$-system.
+    First, $\emptyset \in \mathcal L'$, as $\emptyset \in \mathcal A \subset \mathcal L'$.
+    Second, let $B \in \mathcal L'$, $A \in \mathcal A \subset \mathcal L_0$.
+    Then $B \cap A \in \mathcal L_0$.
+    Since $B \cap A \subseteq A$, $A \setminus (B \cap A) = A \cap B^\complement \in \mathcal L_0$.
+    Plus, $B^\complement \in \mathcal L_0$ since $\mathcal L_0$ is a $\lambda$-sytem.
+    Thus, $B^\complement \in \mathcal L'$.
+    Third, given a pairwise disjoint countable collection $\{B_i\}$ such that $B_i \in \mathcal L'$, by definition of $\mathcal L'$, we have $\forall B_i$, $\forall A \in \mathcal A$, $A \cap B_i \in \mathcal L_0$.
+    Since $\{B_i\}$ are pairwise disjoint, so is $\{A \cap B_i\}$.
+    Thus, $\bigcup_i (A \cap B_i) = A \cap \bigcup_i B_i \in \mathcal L_0$.
+    In addition, $\bigcup_i B_i \in \mathcal L_0$ since $\mathcal L_0$ is a $\lambda$-system.
+    Hence, $\bigcup_i B_i \in \mathcal L'$.
+    Since, by construction, $\mathcal L' \subseteq \mathcal L_0$, and by definition, $\mathcal L_0 \subseteq \mathcal L'$, we know that $\mathcal L_0 = \mathcal L'$; and thus, $\mathcal L_0$ contains all intersection with elements of $\mathcal A$ (we're almost there).
+
+    Lastly, we do the same trick again.
+    Let $\mathcal L'' = \{B \in \mathcal L_0: \forall C \in \mathcal L_0, B \cap C \in \mathcal L_0\}$.
+    We know $\mathcal A \subset \mathcal L''$ from the fact that $\mathcal L_0 = \mathcal L'$.
+    Then we'll show that $\mathcal L''$ is a $\lambda$-system.
+    First, $\emptyset \in \mathcal L''$ as $\emptyset \in \mathcal A \subset \mathcal L''$.
+    Second, let $B \in \mathcal L''$, $C \in \mathcal L_0$.
+    Then $B \cap C \in \mathcal L_0$.
+    It follows similarly that $B^\complement \cap C \in \mathcal L_0$ and that $B^\complement \in \mathcal L_0$.
+    Thus, $B^\complement \in \mathcal L''$.
+    Third, given a pairwise disjoint countable collection $\{B_i\}$ such that $B_i \in \mathcal L''$, by definition of $\mathcal L''$, we have $\forall B_i$, $\forall C \in \mathcal L_0$, $C \cap B_i \in \mathcal L_0$.
+    It follows similarly that $C \cap \bigcup_i B_i \in \mathcal L_0$ and that $\bigcup_i B_i \in \mathcal L_0$.
+    Thus, $\bigcup_i B_i \in \mathcal L''$.
+    And we finally we know $\mathcal L_0 = \mathcal L''$.
+    Since the property of $\mathcal L''$ already states the closeness under intersection, we conclude that $\mathcal L_0$ is closed under intersection.
+\end{proof}
+
+We're gonna use this theorem to prove the uniqueness of extension theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniqueness-of-extension} (finite measure case)]
+    Assume $\mu_1(\Omega) = \mu_2(\Omega)$ is finite.
+    Let $\mathcal L = \{B \subseteq \Omega: \mu_1(B) = \mu_2(B)\}$, i.e.\@ a set of subsets of $\Omega$ where the two measures coincide.
+    Our goal is to prove $\mathcal L$ is a $\lambda$-system, because if that is the case, we can apply Theorem~\ref{thm:dynkin-pi-lambda} and show that $\sigma(\mathcal A) \subset \mathcal L$, and we know that for every set in $\sigma(\mathcal A)$, the two measures coincide; this is because we know $\mathcal A \subset \mathcal L$, since by definition the two measures agree on $\mathcal A$.
+
+    First, by assumption, $\Omega \in \mathcal L$.
+    Second, for any $A, B \in \mathcal L$ with $A \subseteq B$, by definition of measure, we have $\mu_1(B \setminus A) + \mu_1(A) = \mu_1(B)$ and $\mu_2(B \setminus A) + \mu_2(A) = \mu_2(B)$.
+    But $\mu_1(A) = \mu_2(A) < \infty$ and $\mu_1(B) = \mu_2(B) < \infty$ by definition of $\mathcal L$, this lead to $\mu_1(B \setminus A) = \mu_2(B \setminus A)$, and so $B \setminus A \in \mathcal L$.
+    Notice how the importance of finiteness works---it allows us to subtract $\mu_1(A) = \mu_2(A)$ from both sides of the equation.
+    Third, let $\{A_i\}$ be a pairwise disjoint countable collection of $\mathcal L$'s elements, then $\mu_1(\bigcup_i A_i) = \sum_i \mu_1(A_i) = \sum_i \mu_2(A_i) = \mu_2(\bigcup_i A_i) < \infty$.
+    Finally, by Proposition~\ref{thm:lambda-system-definition2}, we conclude that $\mathcal L$ is a $\lambda$-system.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniqueness-of-extension} ($\sigma$-finite measure case)]
+    For any $A \in \mathcal A$ where $\mu_1(A) = \mu_2(A) < \infty$, we define $\mathcal L_A \coloneqq \{B \subseteq \Omega: \mu_1(A \cap B) = \mu_2(A \cap B)\}$.
+    We will prove that $\mathcal L_A$ is a $\lambda$-system for any such $A$.
+    First, $\Omega \in \mathcal L_A$, as $A \cap \Omega = A$.
+    Second, for any $B_1, B_2 \in \mathcal L_A$ such that $B_1 \subseteq B_2$, we have $\mu_1((B_2 \setminus B_1) \cap A) + \mu_1(B_1 \cap A) = \mu_1(B_2 \cap A) = \mu_2(B_2 \cap A) = \mu_2(B_1 \cap A) = \mu_2((B_2 \setminus B_1) \cap A) < \infty$ and $\mu_1(B_1 \cap A) = \mu_2(B_1 \cap A) < \infty$.
+    Thus, $B_2 \setminus B_1 \in \mathcal L_A$.
+    Third, let $\{B_i\}$ be a pairwise disjoint countable collection of $\mathcal L_A$'s elements, then $\mu_1(A \cap \bigcup_i B_i) = \mu_1(\bigcup_i (A \cap B_i)) = \sum_i \mu_1(A \cap B_i) = \sum_i \mu_2(A \cap B_i) = \mu_2(\bigcup_i (A \cap B_i)) = \mu_2(A \cap \bigcup_i B_i) < \infty$.
+    Therefore, $\mathcal L_A$ is a $\lambda$-system.
+    Furthermore, we know $\forall B \in \mathcal A$, $B \in \mathcal L_A$.
+    This is because since $B \cap A \subseteq A$, by monotonicity of $\mu_1$ and $\mu_2$, $\mu_1(B \cap A) \le \mu_1(A) < \infty$.
+    But by assumption, $\mu_1$ and $\mu_2$ agree on $\mathcal A$.
+    Thus, $\mu_1(B \cap A) = \mu_2(B \cap A)$, and so $B \cap A \in \mathcal L_A$.
+    As a result, by Theorem~\ref{thm:dynkin-pi-lambda}, $\sigma(\mathcal A) \subset \mathcal L_A$.
+
+    By $\sigma$-finiteness, we can decompose $\Omega$ into the countable union of $\{A_i\}$ \questionulmar{where $A_i \in \mathcal A$}{While we can be sure that $A_i \in \sigma(\mathcal A)$, I don't know why we can assume $A_i \in \mathcal A$.}, and where $\mu_1(A_i) = \mu_2(A_i) < \infty$ for all $i$.
+    Thus, for any $B \in \sigma(\mathcal A)$, by inclusion-exclusion formula, we can write the measure of the union of the first $n$ $A_i$ intersected with $B$ as: $\mu_1(\bigcup_{i=1}^n (B \cap A_i)) = \sum_{i=1}^n \mu_1(B \cap A_i) - \sum_{i < j} \mu_1(B \cap A_i \cap A_j) + \dots$ (finite sum).
+    Notice that $\bigcap_i A_i \in \mathcal A$ as $\mathcal A$ is a $\pi$-system, and that for any $A \in \mathcal A$, since $B \in \sigma(\mathcal A) \subset \mathcal L_A$, $\mu_1(B \cap A) = \mu_2(B \cap A)$.
+    Hence, every term of $\mu_1$ on the right hand side of the equation equals an identical term of $\mu_2$.
+    Equivalently, $\mu_1(\bigcup_{i=1}^n (B \cap A_i)) = \mu_2(\bigcup_{i=1}^n (B \cap A_i))$.
+    Pushing $n \rightarrow \infty$, $\mu_1(B) = \mu_1(B \cap \Omega) = \mu_1(B \cap \bigcup_{i=1}^\infty A_i) = \mu_1(\bigcup_{i=1}^\infty(B \cap A_i)) = \mu_2(\bigcup_{i=1}^\infty (B \cap A_i)) = \mu_2(B \cap \bigcup_{i=1}^\infty A_i) = \mu_2(B \cap \Omega) = \mu_2(B)$, which concludes the proof.
+\end{proof}
+
+\noindent
+\textit{\questionulmar{Counterexample}{I don't understand why this is a counterexample. The uniqueness theorem claims that any two measures agree on $\mathcal A$ must also agree on $\sigma(\mathcal A)$, but it looks to me that any finite subset of $\Omega$ is not necessarily in $\sigma(\mathcal A)$.} when $\sigma$-finiteness is not satisfied}.
+Let $\Omega = (0, 1]$.
+Let $\mathcal A = \{(a, b] \subseteq \Omega\}$.
+Let $\mu$ be a set function on $\mathcal A$ that assigns empty set zero, and assigns any non-empty set infinity.
+We may easily verify that $\mathcal A$ is a $\pi$-system, and $\sigma$-finiteness is broken.
+From $\mu$ we may define two extensions that agree on $\mathcal A$: the outer measure $\mu^\ast$ and the counting measure $\mu_c$, both assign empty set zero and any non-empty set from $\mathcal A$ infinity.
+However, $\mu_c$ assigns any finite subset of $\Omega$ a finite count, diverging from $\mu^\ast$.
+
+\subsection{Completeness}
+The idea is that we want to ``complete'' a measure if $E$ and $A$ only differ on a set of measure zero, then we want tboth $E$ and $A$ to be measurable and have the same measure.
+For example, if on a real line, they differ only on a single point (measure zero set), which doesn't change anything, we want them to be the same by completion.
+
+\begin{definition}[symmetric difference]
+    For sets $A$ and $B$, the symmetric difference is $A \vartriangle B \triangleq (A \setminus B) \cup (B \setminus A)$.
+\end{definition}
+
+\begin{definition}[completeness]
+    For a measure space $(\Omega, \mathcal F, \mu)$ with $\mathcal F \subset \mathcal P(\Omega)$, write the outer measrue $\mu^\ast(B) = \inf_{A \in \mathcal F}\{\mu(A): B \subset A\}$.
+    Then, the $\mu$-null sets are $\mathcal N_\mu \subset \mathcal P(\Omega)$ s.t.\@ $\mu^\ast(N) = 0$ for any $N \in \mathcal N_\mu$.
+    We say that the measure space is \underline{complete} if $\mathcal N_\mu \in \mathcal F$.
+\end{definition}
+
+The idea is that we have to use outer measrue because sets in $\mathcal N_\mu$ may not be measurable, but it's gonna outer measurable.
+The measure space is said to be complete if the $\sigma$-field $\mathcal F$ contains all possible sets of outer measure zero, and hence measure zero.\footnote{Notice that if a set has outer measure zero, it's measure will exist and be zero.}
+
+\begin{proposition}
+    $\mathcal N_\mu$ is a ring.
+\end{proposition}
+\begin{proof}
+    This can be proved according to Proposition~\ref{thm:outer-measure-properties}.
+    First, $\emptyset \in \mathcal N_\mu$, since $\mu^\ast(\emptyset) = 0$.
+    Second, if $A, B \in \mathcal N_\mu$, then $B \setminus A \subseteq A$.
+    By monotonicity and nonnegativity of $\mu^\ast$, $0 \le \mu^\ast(B \setminus A) \le \mu^\ast(B) = 0$.
+    Third, if $A, B \in \mathcal N_\mu$, then by sub-additivity and nonnegativity, $0 \le \mu^\ast(A \cup B) \le \mu^\ast(A) + \mu^\ast(B) = 0$.
+\end{proof}
+
+\begin{theorem}[completion]
+    If $(\Omega, \mathcal F, \mu)$ is not complete, we can complete it by replacing $\mathcal F$ with $\mathcal F \lor \mathcal N_\mu = \{A \cup N: A \in \mathcal F, N \in \mathcal N_\mu\}$.
+\end{theorem}
+
+\begin{proposition}
+    This completion is equal to $\{B \subseteq \Omega: \exists A \in \mathcal F, \text{s.t.\@ } A \vartriangle B \in \mathcal N_\mu\}$, and this is the smallest $\sigma$-field that contains both $\mathcal F$ and $\mathcal N_\mu$.
+    We end up with a new measure space $(\Omega, \mathcal F \lor \mathcal N_\mu, \bar\mu)$ where $\bar\mu(A \cup N) = \mu(A)$ where $A \in \mathcal F$ and $N \in \mathcal N_\mu$.
+\end{proposition}
+
+The idea is that if we modify a set based on another set of outer measrue zero, we're not gonna affect anything.

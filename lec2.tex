@@ -1,0 +1,297 @@
+%!TEX root = notes.tex
+\section{Carath\'eodory's Extension Theorem}
+The idea is how to construct a measure and a $\sigma$-field from something that we know.
+For example, while we can measure the length of an interval easily, how can we extend the measure to a proper $\sigma$-field, or does such extension ever make sense?
+We will start from a ``measure'' (technically a \emph{pre-measure}) on a small set of sets, then we'll extend it to a much bigger set of sets, and show that this extension is what we want.
+We will prove in this lecture that the extension exists, and in the next lecture it's unique.
+
+To put it simply, if the measure of an interval $(a, b]$ is $b-a$ for any $b > a$, then what else can we measure?
+Note that the set of all such intervals is \emph{not} a $\sigma$-field.
+
+\begin{definition}[semi-ring]\label{def:semi-ring}
+    $\mathcal A$, a collection of subsets of $\Omega$, is called a semi-ring when:
+    \begin{enumerate*}[label=(\arabic*)]
+        \item $\emptyset \in \mathcal A$;
+        \item $\forall A, B \in \mathcal A$, $A \cap B \in \mathcal A$;
+        \item $\forall A, B \in \mathcal A$, $B \setminus A = \bigcup_{i=1}^n C_i$ such that $\forall i$, $C_i \in \mathcal A$.
+    \end{enumerate*}
+\end{definition}
+
+For example, the set of intervals $(a, b]$ is a semi-ring.
+Notice that the set difference between two such intervals is not necessarily an interval, but can be written as the union of at most two intervals.
+
+\begin{definition}[ring]\label{def:ring}
+    $\mathcal A$, a collection of subsets of $\Omega$, is called a ring when:
+    \begin{enumerate*}[label=(\arabic*)]
+        \item $\emptyset \in \mathcal A$;
+        \item $\forall A, B \in \mathcal A$, $B \setminus A \in \mathcal A$, and $A \cup B \in \mathcal A$.
+    \end{enumerate*}
+\end{definition}
+
+Note that Definition~\ref{def:ring} implies finite union, but \emph{not} countable unions.
+This is important, because countable union will \emph{necessarily} take us to a $\sigma$-field, see Proposition~\ref{thm:sigmafield-closed-setminus} and Proposition~\ref{thm:sigmafield-is-field-with-countable-union}.
+
+An example of a ring is the set of all finite unions of half-open intervals $(a, b]$.
+
+\begin{proposition}\label{thm:ring-is-semiring}
+    Any ring is also a semi-ring.
+\end{proposition}
+\begin{proof}
+    For property 2, if $\mathcal A$ is a ring, then $\forall A, B \in \mathcal A$, $A \cap B = A \setminus (A \setminus B) \in \mathcal A$.
+    For property 3, since $B \setminus A \in \mathcal A$, it's effectively a singleton (thus finite) union of sets belonging to $\mathcal A$.
+\end{proof}
+
+Note that one should not be confused about why the semi-ring example is a subset of the ring example if ring is a subset of the semi-ring (in terms of the same $\Omega$).
+The reason is that semi-ring allows more (inperfect) structure, those that are not closed under set difference, while ring does not, not that the cardinality of the semi-ring example must be larger.
+
+\begin{definition}[field]\label{def:field}
+    $\mathcal A$ is a field if it is a ring and $\Omega \in \mathcal A$.
+\end{definition}
+
+\begin{proposition}\label{thm:sigmafield-is-field-with-countable-union}
+    $\mathcal A$ is a $\sigma$-field if:
+    \begin{enumerate*}[label=(\arabic*)]
+        \item it is a field;
+        \item for a countable collection of sets $\{A_i\}_{i=1}^\infty$ where $A_i \in \mathcal F$, $\forall i \in \mathbb N$, we have $\bigcup_{i=1}^\infty A_i \in \mathcal F$.
+    \end{enumerate*}
+\end{proposition}
+
+\begin{definition}[set function]\label{def:set-func}
+    Let $\mathcal A$ be a collection of sets.
+    $\mu: \mathcal A \rightarrow \mathbb R^+$ is a set function (which is not necessarily a measure).
+    $\forall A, B \in \mathcal A$, we say that:
+
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\mu$ is \textbf{increasing} (a.k.a.\@ \textbf{monotonic}), if $A \subset B \Rightarrow \mu(A) \le \mu(B)$;
+        \item $\mu$ is \textbf{additive}, if $A \cap B = \emptyset$ then $\mu(A \cup B) = \mu(A) + \mu(B)$;
+        \item $\mu$ is \textbf{countably additive}, if for countably pairwise disjoint collection of sets $\{A_i\}_{i=1}^\infty$ and $\bigcup_{i=1}^\infty A_i \in \mathcal A$, $\mu(\bigcup_{i=1}^\infty A_i) = \sum_{i=1}^\infty \mu(A_i)$;
+        \item $\mu$ is \textbf{countably sub-additive}, if for countably collection of sets $\{A_i\}_{i=1}^\infty$ not necessarily pairwise disjoint and $\bigcup_{i=1}^\infty A_i \in \mathcal A$, $\mu(\bigcup_{i=1}^\infty A_i) \le \sum_{i=1}^\infty \mu(A_i)$.
+    \end{enumerate}
+\end{definition}
+
+Note that, a measure is a set function, but a set function is more general.
+
+\begin{definition}[pre-measure]
+    A countably additive set function $\mu$ on a ring such that $\mu(\emptyset) = 0$ is called a pre-measure.
+\end{definition}
+
+A pre-measure is almost a measure, but not yet, which can be extended to via Carath\'eodory's Extension Theorem.
+
+\begin{proposition}
+    A pre-measure $\mu$ is additive.
+\end{proposition}
+\begin{proof}
+    This is followed trivially from countable additivity.
+\end{proof}
+
+\begin{proposition}\label{thm:premeasure-is-monotonic}
+    A pre-measure $\mu$ on a ring $\mathcal A$ is monotonic.
+\end{proposition}
+\begin{proof}
+    For any $A, B \in \mathcal A$, let $A \subset B$.
+    By definition of a ring, $B \setminus A \in \mathcal A$.
+    Since $A \cap (B \setminus A) = \emptyset$, by additivity, $\mu(A) + \mu(B \setminus A) = \mu(B)$.
+    But $\mu(B \setminus A) \ge 0$ by non-negativity.
+    Thus, $\mu(A) \le \mu(B)$, which implies monotonicity.
+\end{proof}
+
+\begin{proposition}\label{thm:premeasure-is-countably-subadditive}
+    A pre-measure $\mu$ on a ring $\mathcal A$ is countably sub-additive.
+\end{proposition}
+\begin{proof}
+    For any countable set $\{A_i\}$ where $A_i \in \mathcal A$, define $\{B_i\}$ such that $B_1 = A_1$, and $B_n = A_n \setminus \bigcup_{i=1}^{n-1} A_i$ for $n > 1$.
+    By definition of ring, every $B_i \in \mathcal A$.
+    Clearly, $\bigcup_i A_i = \bigcup_i B_i$, so $\mu(\bigcup_i A_i) = \mu(\bigcup_i B_i)$.
+    Since $\{B_i\}$ are disjoint, by countable additivity, $\mu(\bigcup_i B_i) = \sum_i \mu(B_i)$.
+    Since $B_i \subseteq A_i$ by construction, due to Proposition~\ref{thm:premeasure-is-monotonic}, $\sum_i \mu(B_i) \le \sum_i \mu(A_i)$.
+    Finally, joining all these together, we reach our claim $\mu(\bigcup_i A_i) = \mu(\bigcup_i B_i) = \sum_i \mu(B_i) \le \sum_i \mu(A_i)$.
+\end{proof}
+
+\begin{definition}[outer measure]
+    For a pre-measure $\mu$ on some ring $\mathcal A$, we have an outer measure
+
+    \[
+        \mu^\ast(E) = \inf \sum_i \mu(A_i)\,,\quad\forall E \subseteq \Omega
+    \]
+
+    \noindent
+    where the infimum is taken over all finite or countable collections of $A_i \in \mathcal A$ such that $E \subseteq \bigcup_i A_i$.
+    Note that, here, we follow the convention that the infimum over an empty set is $\infty$.
+\end{definition}
+
+The idea is that although we may not be able to measure $E$ with $\mu$, we can cover $E$ with a bunch of sets $A_i$ from the ring, which we're able to measure, and take the sum of the measures of those sets.
+The infimum of all such sums is called a outer measure of $E$, a way to define measure in a more general sense.
+
+Can we effectively outer measure any $E \subseteq \Omega$?
+Not necessarily.
+So we introduce the set of subsets which $\mu^\ast$ can outer measure.
+
+\begin{definition}[$\mu^\ast$-measurable set]
+    $B \subseteq \Omega$ is said to be $\mu^\ast$-measurable when
+
+    \[
+        \mu^\ast(E \cap B) + \mu^\ast(E \cap B^\complement) = \mu^\ast(E)
+    \]
+    
+    \noindent
+    for all $E \subseteq \Omega$.
+    We denote the set of all such $B$ by $\mathcal M$.
+\end{definition}
+
+$E \cap B$ is the part of $E$ in $B$, and $E \cap B^\complement$ is the part of $E$ not in $B$.
+Intuitively, this means that $B$ is nice enough to cut up any subset of $\Omega$ and the values make sense.
+
+\begin{proposition}\label{thm:outer-measure-properties}
+    For an outer measure $\mu^\ast$ defined on $\Omega$:
+    \begin{enumerate*}[label=(\arabic*)]
+        \item $\forall B \subseteq \Omega$, $\mu^\ast(B) \ge 0$,
+        \item $\mu^\ast(\emptyset) = 0$,
+        \item $\mu^\ast$ is monotone,
+        \item $\mu^\ast$ is countably sub-additive.
+    \end{enumerate*}
+\end{proposition}
+\begin{proof}
+    Since $\mu^\ast$ is an infimum of sums of nonnegative values (due to the fact that $\mu$ is a pre-measure), it's itself nonnegative.
+
+    Since $\emptyset \subseteq \emptyset$ and $\mu(\emptyset) = 0$, $\mu^\ast(\emptyset) \le 0$; but $\forall B \subseteq \Omega$, $\mu^\ast(B) \ge 0$, thus $\mu^\ast(\emptyset) = 0$.
+
+    Let $B_1 \subset B_2 \subseteq \Omega$, then $\forall \{A_i\}$ where $A_i \in \mathcal A$ s.t.\@ $B_2 \subseteq \bigcup_i A_i$, $B_1 \subseteq \bigcup_i A_i$.
+    Therefore, $\mu^\ast(B_1) \le \inf \sum_i \mu(A_i) = \mu^\ast(B_2)$, or $\mu^\ast$ is monotone.
+
+    For $\{B_i\}_{i=1}^\infty$ where $B_i \subseteq \Omega$ and a given $\epsilon > 0$, let $B_i \subseteq \bigcup_i A_{ij}$ for $A_{ij} \in \mathcal A$.
+    There exists a set $\{A_{ij}\}$ such that $\sum_j \mu(A_{ij}) \le \mu^\ast(B_i) + \epsilon 2^{-i}$.
+    This happens because we have slightly loosened the lower bound on the right hand side.
+    As $\bigcup_i B_i \subseteq \bigcup_{ij} A_{ij}$, by definition $\mu^\ast(\bigcup_i B_i) \le \mu(\bigcup_{i,j} A_{ij})$.
+    As $\mu$ is countably sub-additive by Proposition~\ref{thm:premeasure-is-countably-subadditive}, $\mu(\bigcup_{i,j} A_{ij}) \le \sum_{i,j}\mu(A_{ij}) \le \sum_i(\mu^\ast(B_i) + \epsilon 2^{-i}) = \sum_i \mu^\ast(B_i) + \epsilon$, where the second inequality was shown just now.
+    Note that the sum is taken to infinity, so $\sum_i 2^{-i} = 1$.
+    Pushing $\epsilon \rightarrow 0$, we get $\mu^\ast(\bigcup_i B_i) \le \sum_i \mu^\ast(B_i)$.
+\end{proof}
+
+\begin{lemma}
+    $\forall A \in \mathcal A$, $\mu(A) = \mu^\ast(A)$.
+\end{lemma}
+\begin{proof}
+    Since $A \subseteq A$, by definition, $\mu^\ast(A) \le \mu(A)$.
+    If for any possible covering of $A$ by $\{A_i\}$, $A \subset \bigcup_i A_i$ (finite or countable union), then $A \subset A \cap (\bigcup_i A_i) = \bigcup_i (A \cap A_i)$.
+    By countable sub-additivity of $\mu$, $\mu(A) \le \sum_i \mu(A \cap A_i)$.
+    Since $A \cap A_i \subset A_i$, by monotonicity of $\mu$, we have $\sum_i \mu(A \cap A_i) \le \sum_i \mu(A_i)$.
+    But $\mu^\ast(A) = \inf \sum_i \mu(A_i)$, i.e.\@ a particular way of covering.
+    Therefore, $\mu(A) \le \mu^\ast(A)$.
+    Putting these two inequalities together, $\mu(A) = \mu^\ast(A)$.
+\end{proof}
+
+\begin{lemma}
+    The ring $\mathcal A \subset \mathcal M$, the set of $\mu^\ast$-measurable sets.
+    That is, $\forall A \in \mathcal A$, $\forall E \subseteq \Omega$, $\mu^\ast(E) = \mu^\ast(E \cap A) + \mu^\ast(E \cap A^\complement)$.
+\end{lemma}
+\begin{proof}
+    Basically, we want to show that every element of the ring is $\mu^\ast$-measurable.
+    Firstly, since $E \subseteq (E \cap A) \cup (E \cap A^\complement)$, by the sub-additivity of $\mu^\ast$, we have $\mu^\ast(E) \le \mu^\ast(E \cap A) + \mu^\ast(E \cap A^\complement)$.
+    Next, the reverse direction, for some $\epsilon > 0$, choose a covering $\{A_i\}$ s.t.\@ $E \subseteq \bigcup_i A_i$.
+    Applying again the infimum-$\epsilon$ trick, $\sum_i \mu(A_i) \le \mu^\ast(E) + \epsilon$.
+    Furthermore, it follows from $E \subseteq \bigcup_i A_i$ that $E \cap A \subseteq \bigcup_i (A \cap A_i)$, and similarly, $E \cap A^\complement = \bigcup_i (A^\complement \cap A_i)$.
+    By definition of outer measure, $\mu^\ast(E \cap A) \le \sum_i \mu(A \cap A_i)$, $\mu^\ast(E \cap A^\complement) \le \sum_i \mu(A^\complement \cap A_i)$.
+    Since $(A \cap A_i) \cap (A^\complement \cap A_i) = \emptyset$, by additivity of $\mu$, $\sum_i \mu(A \cap A_i) + \sum_i \mu(A^\complement \cap A_i) = \sum_i \mu(A_i)$.
+    By our $\epsilon$ formulation before, it follows that $\mu^\ast(E \cap A) + \mu^\ast(E \cap A^\complement) \le \sum_i \mu(A_i) \le \mu^\ast(E) + \epsilon$.
+    Pushing $\epsilon \rightarrow 0$ concludes the proof.
+\end{proof}
+
+\begin{lemma}\label{thm:outer-measurable-is-sigma-field}
+    The set of $\mu^\ast$-measurable sets, $\mathcal M$, is a $\sigma$-field.
+\end{lemma}
+\begin{proof}
+    $\emptyset \in \mathcal M$, because $\emptyset \in \mathcal A$, and $A \subset \mathcal M$.
+
+    $\Omega \in \mathcal M$, because $\mu^\ast(E \cap \Omega) + \mu^\ast(E \cap \emptyset) = \mu^\ast(E) + \mu^\ast(\emptyset) = \mu^\ast(E)$ for any $E \subseteq \Omega$.
+
+    $\mathcal M$ is closed under intersection.
+    For $B_1, B_2 \in \mathcal M$ and any $E \subseteq \Omega$, by definition of $\mu^\ast$-measurable, $\mu^\ast(E) = \mu^\ast(B_1 \cap E) + \mu^\ast(B_1^\complement \cap E) = \mu^\ast(B_2 \cap B_1 \cap E) + \mu^\ast(B_2^\complement \cap B_1 \cap E) + \mu^\ast(B_2 \cap B_1^\complement \cap E) + \mu^\ast(B_2^\complement \cap B_1^\complement \cap E)$.
+    The second equality holds because $B_1 \cap E, B_1^\complement \cap E \subseteq \Omega$, and so we can apply the definition again on them in terms of $B_2$.
+    By sub-additivity of $\mu^\ast$, $\mu^\ast(B_2^\complement \cap B_1 \cap E) + \mu^\ast(B_2 \cap B_1^\complement \cap E) + \mu^\ast(B_2^\complement \cap B_1^\complement \cap E) \ge \mu^\ast((B_2^\complement \cap B_1 \cap E) \cup (B_2 \cap B_1^\complement \cap E) \cup (B_2^\complement \cap B_1^\complement \cap E)) = \mu^\ast(((B_2^\complement \cap B_1) \cup (B_2 \cap B_1^\complement) \cup (B_2^\complement \cap B_1^\complement)) \cap E) = \mu^\ast((B_1 \cap B_2)^\complement \cap E)$.
+    Thus, $\mu^\ast(E) \ge \mu^\ast(B_2 \cap B_1 \cap E) + \mu^\ast((B_2 \cap B_1)^\complement \cap E) \ge \mu^\ast(E)$, where in the second inequality we have applied the sub-additivity of $\mu^\ast$ again.
+    It follows immediately that $\mu^\ast((B_2 \cap B_1) \cap E) + \mu^\ast((B_2 \cap B_1)^\complement \cap E) = \mu^\ast(E)$, showing that $\mathcal M$ is closed under intersection.
+
+    $\mathcal M$ is closed under set difference.
+    Let $B_1, B_2 \in \mathcal M$.
+    It trivially follows the definition of $\mu^\ast$-measurability that $B_2^\complement \in \mathcal M$, because $\mu^\ast(E \cap B_2^\complement) + \mu^\ast(E \cap (B_2^\complement)^\complement) = \mu^\ast(E \cap B_2^\complement) + \mu^\ast(E \cap B_2) = \mu^\ast(E)$.
+    But $B_1 \setminus B_2 = B_1 \cap B_2^\complement$, and we have shown that $\mathcal M$ is closed under intersection.
+    Hence, $\mathcal M$ is also closed under set difference.
+
+    $\mathcal M$ is closed under union.
+    This follows directly from its closeness under intersection and set difference: for any $B_1, B_2 \in \mathcal M$, $B_1 \cup B_2 = (B_1^\complement \cap B_2^\complement)^\complement$ by De Morgan's law.
+
+    Now we have proved that $\mathcal M$ is a field.
+    Let $\{B_i\}_{i=1}^n$ be a pairwise disjoint collection of $B_i \in \mathcal M$.
+    Let $B = \lim_{n \rightarrow \infty}\bigcup_{i=1}^n B_i$.
+    Then, by definition of $\mu^\ast$-measurability we have $\mu^\ast(E) = \mu^\ast(E \cap B_1) + \mu^\ast(E \cap B_1^\complement) = \mu^\ast(E \cap B_1) + \mu^\ast(E \cap B_2 \cap B_1^\complement) + \mu^\ast(E \cap B_2^\complement \cap B_1^\complement)$.
+    The second equality again comes from applying the definition on $\mu^\ast(E \cap B_1^\complement)$ in terms of $B_2$.
+    However, since $B_1 \cap B_2 = \emptyset$, $B_2 \subseteq B_1^\complement$, and so that $\mu^\ast(E) = \mu^\ast(E \cap B_1) + \mu^\ast(E \cap B_1^\complement) = \mu^\ast(E \cap B_1) + \mu^\ast(E \cap B_2) + \mu^\ast(E \cap B_2^\complement \cap B_1^\complement)$.
+    So on so forth, and we get $\mu^\ast(E) = \sum_{i=1}^n \mu^\ast(E \cap B_i) + \mu^\ast(E \cap \bigcap_{i=1}^n B_i^\complement)$.
+    Since $\bigcup_{i=1}^n B_i \subset B$, $B^\complement \subset (\bigcup_{i=1}^n B_i)^\complement = \bigcap_{i=1}^n B_i^\complement$ where the equality holds due to De Morgan's law.
+    By monotonicity and taking $n \rightarrow \infty$, we have $\mu^\ast(E \cap \bigcap_{i=1}^n B_i^\complement) \ge \mu^\ast(E \cap B^\complement)$, and so $\mu^\ast(E) \ge \sum_{i=1}^\infty \mu^\ast(E \cap B_i) + \mu^\ast(E \cap B^{c})$.
+    By sub-additivity, $\sum_{i=1}^\infty \mu^\ast(E \cap B_i) \ge \mu^\ast(\bigcup_{i=1}^\infty (E \cap B_i)) = \mu^\ast(E \cap \bigcup_{i=1}^\infty B_i) = \mu^\ast(E \cap B)$.
+    Again by sub-additivity, $\mu^\ast(E \cap B) + \mu^\ast(E \cap B^\complement) \ge \mu^\ast(E)$
+    This means that $\mu^\ast(E \cap B) + \mu^\ast(E \cap B^\complement) = \mu^\ast(E)$, and equivalently, $\mathcal M$ is closed under countable union.
+\end{proof}
+
+\begin{lemma}
+    $\mu^\ast$ is a measure on $\mathcal M$.
+\end{lemma}
+\begin{proof}
+    $\mu^\ast$ is countably additive on $\mathcal M$.
+    Following notation in Lemma~\ref{thm:outer-measurable-is-sigma-field}, this is because $\mu^\ast(B) = \sum_{i=1}^\infty \mu^\ast(B \cap B_i) = \sum_{i=1}^\infty \mu^\ast(B_i)$, where we have plugged in $E = B$.
+    We have already proved that $\mu^\ast(\emptyset) = 0$ and $\mathcal M$ is a $\sigma$-field.
+    Therefore, $\mu^\ast$ is a measure on $\mathcal M$.
+\end{proof}
+
+\begin{definition}[generated $\sigma$-field]
+    Let $\mathcal A$ be a non-empty collection of subsets of $\Omega$.
+    The smallest $\sigma$-field containing all the sets of $\mathcal A$ is called the $\sigma$-field generated by the collection $\mathcal A$, denoted as $\sigma(\mathcal A)$.
+\end{definition}
+
+\begin{lemma}
+    If $G$ is any non-empty collection of $\sigma$-fields of subsets of $\Omega$, then their intersection $\bigcap G$ is also a $\sigma$-field of subsets of $\Omega$.
+\end{lemma}
+\begin{proof}
+    Let $G = \{\mathcal F_i\}$.
+    For any $\sigma$-field $\mathcal F$, $\Omega \in \mathcal F$; and thus $\Omega \in \bigcap G$.
+    Since the same closeness (under complementation and countable union) applies to every $\mathcal F_i$, they also apply to $\bigcap G$.
+\end{proof}
+
+\begin{proposition}
+    Let $\mathcal A$ be a set of subsets of $\Omega$.
+    Let $G_{\mathcal A}$ be the collection of all $\sigma$-fields containing the sets of $\mathcal A$.
+    Then $\sigma(\mathcal A) = \bigcap G_{\mathcal A}$.
+\end{proposition}
+\begin{proof}
+    First, notice that $\mathcal P(\Omega)$ is a $\sigma$-field and $\mathcal A \subseteq \mathcal P(\Omega)$.
+    Thus, $\mathcal P(\Omega) \in G_{\mathcal A}$, and so $G_{\mathcal A}$ is not empty.
+    Therefore, $\bigcap G_{\mathcal A}$ is a $\sigma$-field.
+    It's the smallest, since $\forall \mathcal F \in G_{\mathcal A}$, $\bigcap G_{\mathcal A} \subseteq \mathcal F$.
+\end{proof}
+
+\begin{proposition}
+    For a ring $\mathcal A$, by including $\Omega$ and countable union of sets from $\mathcal A$, we get $\sigma(\mathcal A)$.
+\end{proposition}
+\begin{proof}
+    By Proposition~\ref{thm:sigmafield-is-field-with-countable-union}, we know that after the inclusion, it's a $\sigma$-field.
+    And by construction, it's the smallest.
+\end{proof}
+
+\begin{theorem}[Carath\'eodory's extension theorem]
+    Let $\mathcal A$ be a ring\footnote{In fact, it can also be a $\pi$-system (see Section~\ref{sec:uniqueness}), and the proof follows similarly as when it is a ring.} on $\Omega$ and $\mu$ be a pre-measure, then $\mu$ extends to a measure on $\sigma(\mathcal A)$.
+    Here, $\sigma(\mathcal A)$ is the $\sigma$-field that comes from extending $\mathcal A$ by including countable unions and $\Omega$ itself; and the ``correct'' extension is the outer measure.
+\end{theorem}
+\begin{proof}
+    To being with, we assert that $\sigma(\mathcal A) \subseteq \mathcal M$.
+    To prove this, we need to prove that for any element in $\sigma(\mathcal A)$, it's also contained in $\mathcal M$.
+    First, $\Omega \in \sigma(\mathcal A)$, which is also in $\mathcal M$, as we've already proved it.
+    Second, for any $A_i \in \mathcal A$, since $A \subset \mathcal M$, $A_i \in \mathcal M$.
+    Third, for any $\bigcup_{i=1}^\infty A_i \in \mathcal \sigma(\mathcal A)$, since $\mathcal M$ is closed under countable union, $\bigcup_{i=1}^\infty A_i \in \mathcal M$.
+
+    In conclusion, $\mu^\ast$ is a set function $\mathcal P(\Omega) \rightarrow \mathbb R^+$, but it's also a measure on $\mathcal M$.
+    Since $\sigma(\mathcal A) \subseteq \mathcal M$, it's also a measure on $\sigma(\mathcal A)$.
+\end{proof}
+
+Note, sometimes $\sigma(\mathcal A) \subset \mathcal M$.
+An example is the Lebesgue measure, which we'll save to the following lectures.

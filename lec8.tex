@@ -1,0 +1,211 @@
+%!TEX root = notes.tex
+\section{Product Measure \& Fubini-Tonelli}
+\begin{lemma}\label{thm:swap-order-integral-finite-measures}
+    Let $(\mathbb X, \mathcal X, \mu)$ and $(\mathbb Y, \mathcal Y, \nu)$ be \ul{finite} measure spaces.
+    Let $\mathcal F = \{E \subseteq \mathbb X \times \mathbb Y: \iint \indicatorfunc_E(x, y)\,\mathrm d\mu(x)\,\mathrm d\nu(y) = \iint \indicatorfunc_E(x,y)\,\mathrm d\nu(y) \,\mathrm d\mu(x)\}$.
+    Then $\mathcal X \times \mathcal Y \subseteq \mathcal F$.
+\end{lemma}
+
+Remark before our proof:
+For a ``good'' product space $(\mathbb X \times \mathbb Y, \mathcal X \times \mathcal Y)$, we want it to be equivalent to its swapped version $(\mathbb Y \times \mathbb X, \mathcal Y \times \mathcal X)$.
+
+\begin{proof}
+    First, let $E = A \times B$ for $A \in \mathcal X$ and $B \in \mathcal Y$, i.e.\@ $E \in \mathcal R$.
+    We want to show that $E \in \mathcal F$.
+    Since $E$ is a rectangle, its indicator factorizes: $\indicatorfunc_E(x,y) = \indicatorfunc_A(x) \indicatorfunc_B(y)$.
+    Then, since multiplication is commutative, we have $\iint \indicatorfunc_E(x,y) \,\mathrm d\mu(x) \,\mathrm d\nu(y) = \mu(A) \nu(B) = \nu(B) \mu(A) = \iint \indicatorfunc_E(x,y) \,\mathrm d\nu(y) \,\mathrm d\mu(x)$.
+    See also the remark of Theorem~\ref{thm:existence-uniqueness-product-measure}.
+    Therefore, $\mathcal R \subset \mathcal F$.
+
+    Next, for disjoint $R_1, R_2 \in \mathcal R$, we can write $\indicatorfunc_{R_1 \cup R_2} = \indicatorfunc_{R_1} + \indicatorfunc_{R_2}$.
+    Thus, it follows that $\mathcal F$ contains finite disjoint unions of $R \in \mathcal R$.
+    By \cite{dudley2018real} Proposition 3.2.3, which states that for a semi-ring like $\mathcal R$, the collection of all finite disjoint unions of elements of $\mathcal R$ is a ring.
+    Furthermore, $\mathbb X \times \mathbb Y \in \mathcal R$.
+    Therefore, $\mathcal A \subset \mathcal F$.
+
+    Next, consider a countably infinite collection $\{E_i\}$ such that $E_i \in \mathcal F$.
+    If $E_i \uparrow E$, then $\indicatorfunc_{E_i} \uparrow \indicatorfunc_E$.
+    Then by Monotone Convergence Theorem~\ref{thm:monotone-convergence},
+
+    \begin{equation*}
+        \begin{aligned}
+            \underbrace{\iint \indicatorfunc_{E_i}(x,y)\,\mathrm d\mu(x)\,\mathrm d\nu(y)}_{\circled{1}} &\uparrow \iint \indicatorfunc_E(x,y)\,\mathrm d\mu(x)\,\mathrm d\nu(y)\,;\\
+            \underbrace{\iint \indicatorfunc_{E_i}(x,y)\,\mathrm d\nu(y)\,\mathrm d\mu(x)}_{\circled{2}} &\uparrow \iint \indicatorfunc_E(x,y)\,\mathrm d\nu(y)\,\mathrm d\mu(x)\,.\\
+        \end{aligned}
+    \end{equation*}
+    
+    \noindent
+    Since $E_i \in \mathcal F$, the terms \circled{1} and \circled{2} are equal; hence, the right hand sides must also be equal.
+    Thus, $E \in \mathcal F$.
+    The same holds for $E_i \downarrow E$.
+    Therefore, $\mathcal F$ is a monotone class.
+    By Monotone Class Theroem~\ref{thm:monotone-class}, $\mathcal X \times \mathcal Y = \sigma(\mathcal A) \subseteq \mathcal F$, which completes the proof.
+\end{proof}
+
+Note that we didn't show the extension of $\pi(A \times B)$ to $\iint \indicatorfunc_E(x,y)\,\mathrm d\mu(x)\,\mathrm d\nu(y)$ is unique, just that the order of the double integral can be swapped.
+
+We're now ready to prove the existence and uniqueness of produce measures.
+
+\begin{proof}[Proof of Theorem~\ref{thm:existence-uniqueness-product-measure}]
+    First, we consider $\mu, \nu$ to be finite measures and $\pi(A \times B) = \mu(A) \nu(B)$.
+    Then we extend to a set function such that $\forall E \in \mathcal X \times \mathcal Y$:
+
+    \begin{equation*}
+        \pi(E) \coloneqq \iint \indicatorfunc_E(x,y)\,\mathrm d\mu(x)\,\mathrm d\nu(y)\,,
+    \end{equation*}
+    
+    \noindent
+    and Lemma~\ref{thm:swap-order-integral-finite-measures} says such definition makes sense.
+    Since integrals are linear, $\pi$ is finitely additive.
+    Let $\{E_i\}$ be a countable collection of pairwise disjoint sets such that $E_i \in \mathcal X \times \mathcal Y$.
+    Define $E^n \coloneqq \bigcup_{i=1}^n E_i$.
+    Then $\pi(E^n) = \sum_{i=1}^n \pi(E_i)$, as $\indicatorfunc_{E^n} = \sum_{i=1}^n \indicatorfunc_{E_i}$.
+    Since $E^n \uparrow \bigcup_i E_i$, we have $\pi(E^n) \uparrow \pi(\bigcup_i E_i)$.
+    Thus, this implies that $\pi$ is countably additive.
+    Therefore, $\pi$ is a measure on $\mathcal X \times \mathcal Y$.
+
+    To show that $\pi$ is unique, let $\rho$ be some other set function such that $\rho(A \times B) = \mu(A) \nu(B)$.
+    Let $\mathcal M = \{E \subset \mathbb X \times \mathbb Y: \pi(E) = \rho(E)\}$.
+    Immediately, $\mathcal R \subset \mathcal M$.
+    We want to show $\mathcal M$ is a monotone class, such that by Monotone Class Theorem~\ref{thm:monotone-class}, $\mathcal X \times \mathcal Y = \sigma(\mathcal R) \subseteq \mathcal M$.
+    Let $E_i \uparrow E = \bigcup_{i=1}^\infty E_i$, and let $E_i \in \mathcal M$.
+    Write $D_1 = E_1$ and $D_i = E_i \setminus E_{i-1}$ for $i \ge 2$ such that $\{D_i\}_{i=1}^\infty$ are disjoint.
+    Then for any $n$, $\sum_{i=1}^n \pi(D_i) = \pi(E_n) = \rho(E_n) = \sum_{i=1}^n \rho(D_i)$.
+    Thus, by countably additivity, $\pi(E) = \sum_{i=1}^\infty \pi(D_i) = \sum_{i=1}^\infty \rho(D_i) = \rho(E)$; and hence, $E \in \mathcal M$.
+    For the case where $E_i \downarrow E$, first note that $\mathbb X \times \mathbb Y \in \mathcal R$, and that if $E \in \mathcal M$, then $E^\complement \in \mathcal M$, as $\pi(E^\complement) = \pi(\mathbb X \times \mathbb Y) - \pi(E) = \rho(\mathbb X \times \mathbb Y) - \rho(E) = \rho(E^\complement)$; and so we have $E_i^\complement \uparrow E^\complement$.
+    Arguing similarly concludes that $\mathcal M$ is a monotone class.
+    And we have uniqueness for \emph{finite} measure spaces.
+
+    Now let $\mu$ and $\nu$ be $\sigma$-finite measures, and let $\{A_i\}_{i=1}^\infty$ and $\{B_i\}_{i=1}^\infty$ be disjoint partitions of $\mathbb X$ and $\mathbb Y$ respectively, such that $\mu(A_i),\nu(B_i) < \infty$.
+    Then, $\forall E \in \mathcal X \times \mathcal Y$, we define $E_{ij} \coloneqq E \cap (A_i \times B_j)$.
+    Basically, we partition $E$ into disjoint pieces $\{E_{ij}\}$ of finite measure.
+    From the finite case,
+
+    \begin{equation*}
+        \iint \indicatorfunc_{E_{ij}} \,\mathrm d\mu\,\mathrm d\nu = \iint \indicatorfunc_{E_{ij}}\,\mathrm d\nu\,\mathrm d\mu\,.
+    \end{equation*}
+    
+    \noindent
+    Now, sum over all $i$ and $j$, and apply Monotone Convergence Theorem\footnote{Again, consider the sequence of partial unions $\bigcup_{i=1}^m\bigcup_{j=1}^n E_{ij} \uparrow E$ as in Lemma~\ref{thm:swap-order-integral-finite-measures}.}.
+    This gives us:
+
+    \begin{equation*}
+        \pi(E) = \iint \indicatorfunc_E\,\mathrm d\mu\,\mathrm d\nu = \iint \indicatorfunc_E\,\mathrm d\nu\,\mathrm d\mu\,.
+    \end{equation*}
+    
+    \noindent
+    We can show as in the finite case that $\pi$ is countably additive by Monotone Convergence Theorem using $E_{ij} \in \mathcal X \times \mathcal Y$.
+    Thus, $\pi$ is a measure on $\mathcal X \times \mathcal Y$.
+    For any other $\rho$ such that $\rho(A \times B) = \mu(A) \nu(B)$, by countably additivity and the uniqueness shown for finite measures above, $\forall E \in \mathcal X \times \mathcal Y$,
+
+    \begin{equation*}
+        \pi(E) = \sum_{i,j} \pi(E_{ij}) = \sum_{i,j} \rho(E_{ij}) = \rho(E)\,.
+    \end{equation*}
+\end{proof}
+
+\begin{theorem}[Fubini-Tonelli]\label{thm:fubini-tonelli}
+    Let $(\mathbb X, \mathcal X, \mu)$ and $(\mathbb Y, \mathcal Y, \nu)$ be $\sigma$-finite measure spaces.
+    Let $f: \mathbb X \times \mathbb Y \rightarrow \mathbb R$ be $(\mathcal X \times \mathcal Y)$-measurable that is either:
+    (1) non-negative $f \ge 0$; or (2) absolute-integrable $\iint |f|\,\mathrm d(\mu \times \nu) < \infty$.\footnote{Here, we have denoted by $\mu \times \nu$ the unique extension of set function $\mu(A)\nu(B)$ to the product space $(\mathbb X \times \mathbb Y, \mathcal X \times \mathcal Y)$.}
+    Then,
+
+    \begin{equation*}
+        \int f\,\mathrm d(\mu \times \nu) = \iint f(x,y)\,\mathrm d\mu(x) \,\mathrm d\nu(y) = \iint f(x,y)\,\mathrm d\nu(y)\,\mathrm d\mu(x)\,.
+    \end{equation*}
+\end{theorem}
+\begin{proof}
+    We have this for indicator functions, which are non-negative, from above.
+    It follows that we have the result for simple functions as well, since integrals are linear, and simple functions are finite linear combinations of indicator functions.
+    Then, applying the monotone convergence theorem to simple functions implies the above holds for non-negative measurable functions.
+
+    Alternatively, we assume that $f$ is absolute-integrable.
+    Writing $f = f^+ - f^-$, we know the above holds for $f^+$ and $f^-$ since they are non-negative measurable functions.
+    \questionulmar{That is,}{How does the previous statement lead to this conclusion? Is it because $\iint f^\pm\,\mathrm d(\mu \times \nu) < \infty$ and hence $\int f^\pm \,\mathrm d\mu < \infty$ $\nu$-a.e.?} both $\int f^+(x,y)\,\mathrm d\mu(x) < \infty$ for $\nu$-a.e.\@ $y$ and $\int f^+(x,y)\,\mathrm d\nu(y) < \infty$ for $\mu$-a.e.\@ $x$, and similarly for $f^-$.
+    Therefore, $\mu$-a.e.,
+
+    \begin{equation*}
+        \int |f|(x,y)\,\mathrm d\nu(y) = \int f^+(x,y)\,\mathrm d\nu(y) + \int f^-(x,y)\,\mathrm d\nu(y) < \infty\,,
+    \end{equation*}
+    
+    \noindent
+    and thus
+
+    \begin{equation*}
+        \int f(x,y)\,\mathrm d\nu(y) = \int f^+(x,y)\,\mathrm d\nu(y) - \int f^-(x,y)\,\mathrm d\nu(y) < \infty\,.
+    \end{equation*}
+    
+    \noindent
+    By Theorem~\ref{thm:aeeq-func-imply-eqint}, we can integrate both sides and get equality:
+
+    \begin{equation*}
+        \iint f(x,y)\,\mathrm d\nu(y)\,\mathrm d\mu(x) = \iint f^+(x,y)\,\mathrm d\nu(y)\,\mathrm d\mu(x) - \iint f^-(x,y)\,\mathrm d\nu(y)\,\mathrm d\mu(x)\,.
+    \end{equation*}
+    
+    \noindent
+    Swapping the role of $\mu$ and $\nu$ concludes the theorem.
+\end{proof}
+
+\begin{theorem}
+    Let $(\mathbb X, \mathcal X, \mu)$ and $(\mathbb Y, \mathcal Y, \nu)$ be $\sigma$-finite measure spaces.
+    Let $f: \mathbb X \times \mathbb Y \rightarrow \mathbb R$ be $(\mathcal X \times \mathcal Y)$-measurable that is either:
+    (1) non-negative $f \ge 0$; or (2) absolute-integrable $\iint |f|\,\mathrm d(\mu \times \nu) < \infty$.
+    Then, $\int f(x,y)\,\mathrm d\mu(x)$ is $\mathcal Y$-measurable, and $\int f(x,y)\,\mathrm d\nu(y)$ is $\mathcal X$-measurable.
+\end{theorem}
+\begin{proof}
+    Let $f(x,y)$ be an indicator function $\indicatorfunc_E(x,y)$ where $E \in \mathcal X \times \mathcal Y$.
+    Let $\mathcal F = \{E \in \mathcal X \times \mathcal Y: \int \indicatorfunc_E(x,y)\,\mathrm d\mu(x)\text{ is }\mathcal{Y}\text{-measurable}\}$.
+    First, let $E = A \times B$ for $A \in \mathcal X$ and $B \in \mathcal Y$, i.e.\@ $E \in \mathcal R$, a rectangle.
+    Then $\int f(x,y)\,\mathrm d\mu(x) = \mu(A) \indicatorfunc_B(y)$.
+    Obviously, the function is $\mathcal Y$-measurable, since $\indicatorfunc_B$ is $\mathcal Y$-measurable.
+    Thus, $R \subset \mathcal F$.
+    Second, let $E$ be a finite disjoint union of rectangles $\bigcup_i A_i \times B_i$.
+    It follows that $\int f(x,y)\,\mathrm d\mu(x) = \sum_i \mu(A_i)\indicatorfunc_{B_i}(y)$, and so it's $\mathcal Y$-measurable.
+    Furthermore, $\mathbb X \times \mathbb Y$ is a rectangle.
+    Thus, the minimal field $\mathcal A$ containing $\mathcal R$ is contained in $\mathcal F$.
+    Third, notice that $\int \indicatorfunc_E(x,y)\,\mathrm d\mu(x) = \mu(E_y)$ where $E_y \coloneqq \{x \in \mathbb X: (x,y) \in E\}$ and $\{E_y: E \in \mathcal X \times \mathcal Y\}$ is a $\sigma$-field.
+    Then, for a countable collection of $\{E_i\}$ such that $E_i \in \mathcal F$ and $E_i \uparrow E = \bigcup_i E_i$, since $E_i \in \mathcal F$, $E_i$ is $\mu$-measurable, and hence $E$ is also $\mu$-measurable.
+    Thus, if we denote $g_i(y) = \int \indicatorfunc_{E_i}(x,y)\,\mathrm d\mu(x) = \mu((E_i)_y)$, then $\lim_{i \to \infty} g_i(y)$ exists and equals $g(y) = \mu(E_y)$.
+    Since the limit of measurable functions is measurable by Proposition~\ref{thm:operators-preserve-measurability-of-func}, $g(y)$ is measurable.
+    Hence, $E \in \mathcal F$.
+    Doing the same to $E_i \downarrow E$ shows that $\mathcal F$ is a monotone class.
+    By the monotone class theorem, $\sigma(\mathcal A) = \mathcal X \times \mathcal Y \subseteq \mathcal F$.
+    Therefore, $\forall E \in \mathcal X \times \mathcal Y$, $\int \indicatorfunc_E(x,y)\,\mathrm d\mu(x)$ is $\mathcal Y$-measurable.
+
+    Next, it follows that for measurable simple functions $f(x,y)$ the same argument holds as these are finite linear combinations of measurable indicator functions.
+    Then, noticing that the function $g(y) = \int f(x,y)\,\mathrm d\mu(x)$ can be written pointwisely as $g(y') = \iint f\,\mathrm d\mu\,\mathrm d\nu_{y'}$ where $\nu_{y'}$ has a all its mass at point $y'$, applying Fubini-Tonelli theorem (for the existence) and Proposition~\ref{thm:operators-preserve-measurability-of-func} (for the measurability) concludes that the same argument holds for non-negative or absolute-integrable measurable functions.
+
+    Finally, by symmetry, $\int f(x,y)\,\mathrm d\nu(y)$ is $\mathcal X$-measurable.
+\end{proof}
+
+We can easily extend the above theorems to any finite $N$ product of $\sigma$-finite measure spaces by induction.
+
+\subsection{Infinite products of probability spaces}
+Let $(\Omega_n, \mathcal F_n, p_n)$, $n \in \mathbb N$, be a sequence of probability spaces.
+Then, $\Omega = \bigotimes_{n=1}^\infty \Omega_n \coloneqq \Omega_1 \times \Omega_2 \times \dots$ consists of sequences like $\{\omega_i\}_{i=1}^\infty$ such that $\omega_i \in \Omega_i$.
+Let $\mathcal R$ be the collections of \emph{finite} dimension rectangles in $\Omega$; i.e.\@ if $R \in \mathcal R$, then $R = \bigotimes_{n=1}^\infty A_n$ for $A_n \in \mathcal F_n$ s.t.\@ there exists a finite $N$, $\forall n > N$, $A_n = \Omega_n$.
+In other words, there's only a finite number of $n$ where something interesting is happening, and the infinite tail will be just a bunch of $\Omega_n$'s.
+
+\begin{proposition}
+    $\mathcal R$ is a semi-ring.
+\end{proposition}
+
+We denote $\mathcal S$ to be the field generated by $\mathcal R$ by including finite unions.
+
+Next, we define $p$ to be a set function on $\mathcal R$ such that $p(R) = \prod_{n=1}^\infty p_n(A_n) \in [0, \infty]$ as eventually $p(A_n) = p(\Omega_n) = 1$ for $n > N$.
+
+Next, define $\mathcal F$ to be a $\sigma$-field on $\Omega$, such that for projections $\varpi_n: \Omega \rightarrow \Omega_n$ (where $\varpi_n\big((\omega_1, \omega_2,\dots)\big) = \omega_n$), $\mathcal F$ is the smallest $\sigma$-field s.t.\@ $\varpi_n$ are measurable $\forall n \in \mathbb N$.
+That is, $\mathcal F$ contains sets of form $\varpi_n^{-1}(A_n)$ where $A_n \in \mathcal F_n$.
+
+Finally, for the product space $(\mathbb X \times \mathbb Y, \mathcal X \times \mathcal Y, \pi)$ and $A \in \mathcal X \times \mathcal Y$, $x \in \mathbb X$, define the slice $A_x \coloneqq \{y \in \mathbb Y: (x, y) \in A\}$.
+Note, $A_x \in \mathcal Y$ for any  $x \in \mathbb X$.
+
+\begin{theorem}[Existence and uniqueness of infinite products of probability measure]
+    The set function $p$ extends uniquely from $\mathcal R$ to a probability measure on $\mathcal F$.
+\end{theorem}
+
+\begin{lemma}
+    Let $\mu$ be a finitely additive set function on a field $\mathcal S$.
+    Then $\mu$ is countably additive, iff for any sequence $A_i \downarrow \emptyset$ with $A_i \in \mathcal S$, $\mu(A_i) \rightarrow 0$.
+\end{lemma}
+
+% TODO 后面实在听不懂了，概念太多，而且每个概念都和太多其它概念牵扯在一起。
